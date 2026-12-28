@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.lunar-radio",
+  "name": "月面电台",
+  "enName": "Lunar Horizon",
+  "version": "1.2.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "一道银白弧光从月面升起，映在淡紫和烟蓝交融的天际。（经典左栏 · 去框排版）",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "inject": [],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "provides": [],
+  "overrides": [],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "regions": [],
+    "statusbar": [],
+    "views": [],
+    "commands": [],
+    "menus": {},
+    "aiTools": [],
+    "themes": [
+      {
+        "id": "lunar-radio",
+        "name": "月面电台",
+        "enName": "Lunar Horizon",
+        "category": "minimal",
+        "badge": "月面弧光",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "strip",
+        "scene": "none",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/orbit-vista.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "solid",
+          "headerSurface": "flat",
+          "workbenchSurface": "docked",
+          "chatWidth": "standard",
+          "execRailStyle": "minimal",
+          "composerStyle": "floating"
+        },
+        "description": "一道银白弧光从月面升起，映在淡紫和烟蓝交融的天际。",
+        "layoutHint": "经典左栏 · 去框排版",
+        "liveFxLabel": "月面弧光",
+        "themeColorLight": "#ffffff",
+        "themeColorDark": "#161618",
+        "preview": {
+          "canvas": "#ffffff",
+          "surface": "#ffffff",
+          "sidebar": "#ffffff",
+          "accent": "#111215",
+          "accentSoft": "rgba(17,18,21,0.08)",
+          "text": "#18181b",
+          "border": "rgba(24,24,27,0.14)"
+        },
+        "tokens": {
+          "light": {
+            "--live-accent": "#111215",
+            "--live-accent-fg": "#ffffff"
+          },
+          "dark": {
+            "--live-accent": "#f4f4f5",
+            "--live-accent-fg": "#18181b"
+          }
+        }
+      }
+    ],
+    "shaders": [],
+    "configuration": []
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "月面弧光",
+      "minimal",
+      "lunar-radio"
+    ],
+    "screenshots": [],
+    "previewPreset": "workspace-chat"
+  }
+}

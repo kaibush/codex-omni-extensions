@@ -1,0 +1,36 @@
+{
+  "name": "codex-omni-extensions",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Official & community themes and plugins repository for Codex Omni, with automated .omni-pkg packaging and hot-publishing to Codex Omni Studio.",
+  "scripts": {
+    "postinstall": "node scripts/link-sdk.mjs",
+    "sdk:sync": "node scripts/link-sdk.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "ext:list": "node scripts/omni-ext.mjs list",
+    "ext:check": "node scripts/omni-ext.mjs check",
+    "ext:pack": "node scripts/omni-ext.mjs pack",
+    "ext:publish": "node scripts/omni-ext.mjs publish",
+    "ext:push": "node scripts/omni-ext.mjs push",
+    "ext:new": "node scripts/omni-ext.mjs new"
+  },
+  "devDependencies": {
+    "@types/node": "^24.2.1",
+    "@types/react": "^19.1.1",
+    "@types/react-dom": "^19.1.1",
+    "esbuild": "^0.25.0",
+    "lucide-react": "^1.96.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "typescript": "^5.9.2",
+    "vitest": "^3.2.4",
+    "zod": "^4.0.0"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 3,
+  "id": "official.background-tuner",
+  "name": "背景调光台",
+  "enName": "Background Tuner",
+  "version": "1.1.0",
+  "kind": "ui-region",
+  "author": "Omni Core Team",
+  "description": "在工作台「更多 → 插件工具」或状态栏打开，手机和电脑均可拖动、折叠，实时调节壁纸与动态场景背景的透明度、明亮度、对比度、饱和度与柔焦模糊。支持按住对比原图、一键快捷预设与浅/深色分套记忆，不修改微内核，停用即无损还原。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "inject": [
+    "omni.theme"
+  ],
+  "optionalInject": [],
+  "provides": [],
+  "overrides": [],
+  "permissions": [
+    "ui:theme",
+    "ui:statusbar",
+    "ui:workbench"
+  ],
+  "entrypoints": {
+    "client": "dist/client.mjs"
+  },
+  "contributes": {
+    "regions": [],
+    "statusbar": [
+      {
+        "id": "bg-tuner-trigger",
+        "label": "背景调光",
+        "alignment": "right",
+        "priority": 0
+      }
+    ],
+    "views": [],
+    "commands": [
+      {
+        "command": "bg-tuner.toggle",
+        "title": "背景调光台：打开 / 关闭悬浮面板",
+        "keybinding": "Mod+Shift+B",
+        "slash": "/bg-tune"
+      }
+    ],
+    "menus": {},
+    "aiTools": [],
+    "themes": [],
+    "shaders": [],
+    "configuration": [
+      {
+        "key": "opacity",
+        "label": "背景透明度 (%)",
+        "type": "number",
+        "default": 100,
+        "min": 0,
+        "max": 100
+      },
+      {
+        "key": "brightness",
+        "label": "明亮度 (%)",
+        "type": "number",
+        "default": 100,
+        "min": 40,
+        "max": 160
+      },
+      {
+        "key": "contrast",
+        "label": "对比度 (%)",
+        "type": "number",
+        "default": 100,
+        "min": 60,
+        "max": 150
+      },
+      {
+        "key": "saturate",
+        "label": "饱和度 (%)",
+        "type": "number",
+        "default": 100,
+        "min": 0,
+        "max": 180
+      },
+      {
+        "key": "blur",
+        "label": "柔焦模糊 (px)",
+        "type": "number",
+        "default": 0,
+        "min": 0,
+        "max": 24
+      },
+      {
+        "key": "separatePolarity",
+        "label": "浅色 / 深色分别记忆",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "workbench-tool",
+    "tags": [
+      "背景调光",
+      "悬浮窗",
+      "透明度",
+      "明亮度",
+      "壁纸增强"
+    ],
+    "screenshots": [],
+    "previewPreset": "workspace-chat"
+  }
+}

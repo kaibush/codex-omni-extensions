@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.meadow-rail",
+  "name": "山间小站",
+  "enName": "Mountain Mist",
+  "version": "1.2.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "灰蓝的山峦隐入晨雾，山谷上方透出柔和的暖光。（经典左栏 · 去框排版）",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "inject": [],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "provides": [],
+  "overrides": [],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "regions": [],
+    "statusbar": [],
+    "views": [],
+    "commands": [],
+    "menus": {},
+    "aiTools": [],
+    "themes": [
+      {
+        "id": "meadow-rail",
+        "name": "山间小站",
+        "enName": "Mountain Mist",
+        "category": "minimal",
+        "badge": "山间晨雾",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "strip",
+        "scene": "none",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/rail-vista.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "solid",
+          "headerSurface": "flat",
+          "workbenchSurface": "docked",
+          "chatWidth": "standard",
+          "execRailStyle": "minimal",
+          "composerStyle": "floating"
+        },
+        "description": "灰蓝的山峦隐入晨雾，山谷上方透出柔和的暖光。",
+        "layoutHint": "经典左栏 · 去框排版",
+        "liveFxLabel": "山间晨雾",
+        "themeColorLight": "#ffffff",
+        "themeColorDark": "#161618",
+        "preview": {
+          "canvas": "#ffffff",
+          "surface": "#ffffff",
+          "sidebar": "#ffffff",
+          "accent": "#111215",
+          "accentSoft": "rgba(17,18,21,0.08)",
+          "text": "#18181b",
+          "border": "rgba(24,24,27,0.14)"
+        },
+        "tokens": {
+          "light": {
+            "--live-accent": "#111215",
+            "--live-accent-fg": "#ffffff"
+          },
+          "dark": {
+            "--live-accent": "#f4f4f5",
+            "--live-accent-fg": "#18181b"
+          }
+        }
+      }
+    ],
+    "shaders": [],
+    "configuration": []
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "山间晨雾",
+      "minimal",
+      "meadow-rail"
+    ],
+    "screenshots": [],
+    "previewPreset": "workspace-chat"
+  }
+}

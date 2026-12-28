@@ -1,0 +1,24 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "exactOptionalPropertyTypes": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"]
+  },
+  "include": [
+    "plugins/**/*.ts",
+    "plugins/**/*.tsx",
+    "themes/**/*.ts",
+    "themes/**/*.tsx"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist-packages",
+    ".studio-sdk"
+  ]
+}

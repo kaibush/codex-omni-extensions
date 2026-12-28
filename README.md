@@ -1,0 +1,97 @@
+# Codex Omni Extensions (`codex-omni-extensions`)
+
+**Codex Omni** 官方与社区主题、扩展插件独立研发与自动化热发布仓库。
+
+通过本仓库开发主题或功能扩展，配合 **Codex Omni Studio** 的包内资源热读取与热发布接口，**修改壁纸、升级插件或上架新作品均无需修改 Studio 源码、无需重建 Docker 镜像**。
+
+## 目录结构
+
+```text
+codex-omni-extensions/
+├── themes/                         # 主题包（每个子目录独立对应一个 .omni-pkg）
+│   ├── rain-pond/                  # 听雨小池（柔焦雨窗散景 + 动态微雨）
+│   ├── wind-meadow/                # 风过草甸
+│   ├── tide-post/                  # 潮汐邮局
+│   ├── lunar-radio/                # 月面电台
+│   ├── meadow-rail/                # 山间小站
+│   ├── wild-bend/                  # 旷野回湾
+│   └── glacier-cyber-3d-suite/     # 冰原行者（3D 巡航探索 + 壁纸）
+├── plugins/                        # 功能扩展插件（TSX + Vitest 单元测试）
+│   ├── background-tuner/           # 背景调光台（悬浮实时调节透明度/明亮度/模糊度）
+│   ├── recent-sessions-pro/        # 最近对话增强
+│   └── session-radar/              # 会话雷达
+├── scripts/
+│   ├── link-sdk.mjs                # 自动同步并链接 @codex-omni/plugin-sdk 与 @omni-studio/packager
+│   ├── omni-ext.mjs                # 校验 / 打包 / 热发布 / 真机热推 / 脚手架 CLI
+│   └── render-wallpapers.py        # 自然光影壁纸渲染脚本
+└── .github/workflows/
+    ├── validate.yml                # PR / Push 自动类型检查、单测与打包校验
+    └── publish.yml                 # 合并 main 后自动打包并热发布变更作品到线上 Studio
+```
+
+## 快速开始
+
+```bash
+pnpm install        # 自动安装依赖并链接 @codex-omni/plugin-sdk 与 packager
+pnpm ext:list       # 查看仓库内所有主题与插件
+pnpm typecheck      # 全量 TypeScript 严格检查
+pnpm test           # 使用真实 OmniKernel 运行全部插件单元测试
+pnpm ext:check      # 校验全部 manifest.json、编译 TSX、校验资产路径与 SHA-256
+pnpm ext:pack       # 打包全部 .omni-pkg 到 dist-packages/ 并生成 SHA256SUMS
+```
+
+> SDK 自动解析顺序：`OMNI_STUDIO_SDK_ROOT` 环境变量 -> 同级目录 `../codex-omni-studio` -> 自动浅克隆 `codex-omni-studio` 到 `.studio-sdk/`。本地开发与 GitHub Actions 均开箱即用。
+
+## 开发新主题或新插件
+
+### 1. 一键生成脚手架
+
+```bash
+# 新建壁纸主题
+pnpm ext:new theme autumn-mist
+
+# 新建功能插件
+pnpm ext:new plugin quick-notes
+```
+
+### 2. 本地校验与真机热连调
+
+```bash
+# 仅校验或打包单个目录
+pnpm ext:check themes/rain-pond
+pnpm ext:pack themes/rain-pond
+
+# 热推到运行中的 Codex Omni 宿主实时调试
+pnpm ext:push plugins/background-tuner \
+  --host https://your-omni.example.com \
+  --token "$CODEX_OMNI_PLUGIN_DEV_TOKEN"
+```
+
+### 3. 免重启热发布到 Codex Omni Studio
+
+```bash
+# 发布指定主题或插件
+pnpm ext:publish themes/rain-pond \
+  --registry https://your-studio.example.com \
+  --token "$OMNI_STUDIO_PUBLISH_TOKEN"
+
+# 仅发布相对上一次提交有变动的目录
+pnpm ext:publish --changed HEAD~1 \
+  --registry https://your-studio.example.com \
+  --token "$OMNI_STUDIO_PUBLISH_TOKEN"
+```
+
+也可以将 `pnpm ext:pack` 生成的 `.omni-pkg` 直接在 Studio 网页「插件市场 → 上传 `.omni-pkg`」中上传发布。
+
+## 配置 GitHub Actions 自动热发布
+
+在 GitHub 仓库 `Settings -> Secrets and variables -> Actions` 中配置以下两个 Secret：
+
+| Secret 名称 | 说明 |
+| --- | --- |
+| `OMNI_STUDIO_REGISTRY_URL` | 线上 Studio 服务地址，例如 `https://space.lvyrix.com/omni-studio` |
+| `OMNI_STUDIO_PUBLISH_TOKEN` | 与 Studio 容器环境变量 `OMNI_STUDIO_PUBLISH_TOKEN` 一致的发布令牌 |
+
+配置完成后：
+- 提交 PR 会自动触发 `validate.yml` 执行类型检查、单测与全量打包校验；
+- 合并到 `main` 分支修改 `themes/**` 或 `plugins/**` 时，`publish.yml` 会自动对变更包编译、打包并热发布到线上 Studio 市场（也可在 Actions 页面手动 `workflow_dispatch` 指定单个目录发布）。

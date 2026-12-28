@@ -1,0 +1,9 @@
+node_modules/
+dist-packages/
+.studio-sdk/
+.DS_Store
+*.omni-pkg
+__pycache__/
+*.pyc
+.env
+.env.local

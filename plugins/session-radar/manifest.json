@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 3,
+  "id": "official.session-radar",
+  "name": "会话雷达",
+  "enName": "Session Radar",
+  "version": "1.0.0",
+  "kind": "workbench",
+  "author": "Omni Core Team",
+  "description": "搜索已加载的会话，点雷达编号直接跳转，也可切换工程。底栏优先打开刚停止运行的后台会话，再轮换查看运行中的任务。仅跟踪当前加载的会话，刷新或停用即清空提醒。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "inject": [
+    "omni.projects",
+    "omni.sessions",
+    "omni.router"
+  ],
+  "optionalInject": [],
+  "provides": [],
+  "overrides": [],
+  "permissions": [
+    "workspace:read",
+    "ui:workbench",
+    "ui:statusbar"
+  ],
+  "entrypoints": {
+    "client": "dist/client.mjs"
+  },
+  "contributes": {
+    "regions": [],
+    "statusbar": [
+      {
+        "id": "radar-jump",
+        "label": "会话跳转",
+        "alignment": "right",
+        "priority": 0
+      }
+    ],
+    "views": [
+      {
+        "id": "session-radar",
+        "container": "workbench.right",
+        "title": "会话雷达"
+      }
+    ],
+    "commands": [],
+    "menus": {},
+    "aiTools": [],
+    "themes": [],
+    "shaders": [],
+    "configuration": []
+  },
+  "marketplace": {
+    "category": "workbench-tool",
+    "tags": [
+      "工程切换",
+      "会话搜索",
+      "运行提醒",
+      "状态栏"
+    ],
+    "screenshots": [],
+    "previewPreset": "workspace-chat"
+  }
+}

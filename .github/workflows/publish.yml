@@ -1,0 +1,73 @@
+name: Hot Publish to Codex Omni Studio
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "themes/**"
+      - "plugins/**"
+  workflow_dispatch:
+    inputs:
+      target:
+        description: "可选：指定目录（例如 themes/rain-pond），留空则发布全部"
+        required: false
+        default: ""
+      dry_run:
+        description: "仅打包不推送线上市场"
+        type: boolean
+        default: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Install dependencies and link Studio SDK
+        run: pnpm install
+
+      - name: Typecheck & test before publishing
+        run: |
+          pnpm typecheck
+          pnpm test
+
+      - name: Pack .omni-pkg artifacts
+        run: |
+          if [ -n "${{ inputs.target }}" ]; then
+            pnpm ext:pack "${{ inputs.target }}"
+          else
+            pnpm ext:pack
+          fi
+
+      - name: Upload packed .omni-pkg artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: omni-packages
+          path: dist-packages/
+
+      - name: Hot-publish changed extensions to Studio Marketplace
+        if: ${{ !inputs.dry_run && secrets.OMNI_STUDIO_REGISTRY_URL != '' && secrets.OMNI_STUDIO_PUBLISH_TOKEN != '' }}
+        env:
+          OMNI_STUDIO_REGISTRY_URL: ${{ secrets.OMNI_STUDIO_REGISTRY_URL }}
+          OMNI_STUDIO_PUBLISH_TOKEN: ${{ secrets.OMNI_STUDIO_PUBLISH_TOKEN }}
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            if [ -n "${{ inputs.target }}" ]; then
+              pnpm ext:publish "${{ inputs.target }}"
+            else
+              pnpm ext:publish
+            fi
+          else
+            pnpm ext:publish --changed HEAD~1
+          fi
