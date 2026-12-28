@@ -195,6 +195,9 @@ export default defineClientPlugin({
       emit();
     };
 
+    // The theme service has no subscription API; keep profiles in sync without a statusbar item.
+    ctx.setInterval(() => syncPolarity(theme.resolvedPolarity), 500);
+
     const setValues = (next: BackgroundTunerValues, persist = true) => {
       const normalized = normalizeTunerValues(next as unknown as Record<string, unknown>);
       if (separatePolarity) {
@@ -276,6 +279,7 @@ export default defineClientPlugin({
       id: "bg-tuner-menu",
       menuId: "header/more",
       label: "背景调光台",
+      icon: "sliders-horizontal",
       command: "bg-tuner.toggle"
     });
 
@@ -283,9 +287,9 @@ export default defineClientPlugin({
       void removeCss();
     });
 
-    function StatusTrigger(props: { isDark?: boolean }) {
+    function FloatingPanel(props: { isDark?: boolean }) {
       const [, forceUpdate] = React.useReducer((n: number) => n + 1, 0);
-      const btnRef = React.useRef<HTMLButtonElement | null>(null);
+      const anchorRef = React.useRef<HTMLSpanElement | null>(null);
       const panelRef = React.useRef<HTMLDivElement | null>(null);
       const [hostContainer, setHostContainer] = React.useState<HTMLElement | null>(null);
       const [inSimulator, setInSimulator] = React.useState(false);
@@ -315,7 +319,7 @@ export default defineClientPlugin({
 
       React.useEffect(() => {
         if (typeof document === "undefined") return;
-        const sim = btnRef.current?.closest(".sim-host-frame") as HTMLElement | null;
+        const sim = anchorRef.current?.closest(".sim-host-frame") as HTMLElement | null;
         if (sim) {
           setHostContainer(sim);
           setInSimulator(true);
@@ -330,6 +334,15 @@ export default defineClientPlugin({
       const dark = typeof props.isDark === "boolean" ? props.isDark : polarity === "dark";
       const active = getActiveValues();
       const customized = !isDefaultTunerValues(active);
+
+      React.useEffect(() => {
+        if (!open || !hostContainer) return;
+        const previousFocus = document.activeElement;
+        panelRef.current?.focus();
+        return () => {
+          if (previousFocus instanceof HTMLElement && previousFocus.isConnected) previousFocus.focus();
+        };
+      }, [open, hostContainer]);
 
       React.useLayoutEffect(() => {
         const panel = panelRef.current;
@@ -396,12 +409,12 @@ export default defineClientPlugin({
               <div
                 ref={panelRef}
                 role="dialog"
+                tabIndex={-1}
                 data-compact={compact}
                 onKeyDown={event => {
                   if (event.key === "Escape") {
                     event.stopPropagation();
                     setOpen(false);
-                    btnRef.current?.focus();
                   }
                 }}
                 aria-label="背景调光悬浮面板"
@@ -539,47 +552,14 @@ export default defineClientPlugin({
 
       return (
         <>
-          <button
-            ref={btnRef}
-            type="button"
-            onClick={() => setOpen(!open)}
-            aria-expanded={open}
-            title="打开或收起悬浮背景调光面板 (Mod+Shift+B)"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: "5px",
-              border: 0,
-              background: "none",
-              color: "inherit",
-              font: "inherit",
-              padding: "0 2px",
-              whiteSpace: "nowrap",
-              cursor: "pointer"
-            }}
-          >
-            <span
-              aria-hidden="true"
-              style={{
-                width: "6px",
-                height: "6px",
-                borderRadius: "999px",
-                background: customized ? "#3b82f6" : "currentColor",
-                opacity: customized ? 1 : 0.45
-              }}
-            />
-            <span>{customized ? `调光 ${active.opacity}%` : "背景调光"}</span>
-          </button>
+          <span ref={anchorRef} hidden aria-hidden="true" />
           {floatingPanel}
         </>
       );
     }
 
-    ctx.ui.registerStatusbarItem({
-      id: "bg-tuner-trigger",
-      alignment: "right",
-      tooltip: "悬浮微调背景透明度与明亮度",
-      component: StatusTrigger
+    ctx.ui.wrapRegion<{ isDark?: boolean }>("shell.overlays", (Inner) => function BackgroundTunerOverlay(props) {
+      return <><Inner {...props} /><FloatingPanel {...props} /></>;
     });
   }
 });
