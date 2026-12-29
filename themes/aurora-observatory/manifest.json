@@ -1,0 +1,185 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.aurora-observatory",
+  "name": "极光星台",
+  "enName": "Aurora Observatory",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "光时六境终章 · 昼静夜澜。白昼是北欧冰晶晴空与精密黄铜星盘秩序，入夜则化作北极观测穹顶、流动翡翠极光与可自由连星的交互式天文星台。（经典左栏 · 去框排版）",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "inject": [],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "provides": [],
+  "overrides": [],
+  "permissions": [
+    "ui:theme",
+    "ui:regions:override"
+  ],
+  "entrypoints": {
+    "client": "dist/client.mjs"
+  },
+  "contributes": {
+    "regions": [
+      {
+        "region": "theme.explore:aurora-observatory",
+        "mode": "replace",
+        "description": "交互式极光星台观测舱（Canvas2D 苍穹星盘、自由连星与极光指挥台）"
+      }
+    ],
+    "statusbar": [],
+    "views": [],
+    "commands": [],
+    "menus": {},
+    "aiTools": [],
+    "themes": [
+      {
+        "id": "aurora-observatory",
+        "name": "极光星台",
+        "enName": "Aurora Observatory",
+        "category": "spatial",
+        "badge": "昼静夜澜",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "strip",
+        "scene": "none",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/aurora-observatory.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "solid",
+          "headerSurface": "flat",
+          "workbenchSurface": "docked",
+          "chatWidth": "standard",
+          "execRailStyle": "minimal",
+          "composerStyle": "floating"
+        },
+        "description": "昼为北欧冰晶晴空与黄铜星盘秩序，夜化北极观测台与流光极光星帷；打开「观测星台」可实时指挥极光、自由连星并召唤流星雨。",
+        "layoutHint": "经典左栏 · 昼静夜澜",
+        "liveFxLabel": "极光星帷",
+        "themeColorLight": "#f4fbff",
+        "themeColorDark": "#080f1d",
+        "preview": {
+          "canvas": "#f4fbff",
+          "surface": "#ffffff",
+          "sidebar": "#edf7fc",
+          "accent": "#0891b2",
+          "accentSoft": "rgba(8,145,178,0.12)",
+          "text": "#112233",
+          "border": "rgba(17,34,51,0.14)",
+          "isDarkBias": false
+        },
+        "tokens": {
+          "light": {
+            "--background": "#f4fbff",
+            "--foreground": "#112233",
+            "--card": "rgba(255,255,255,0.92)",
+            "--card-foreground": "#112233",
+            "--popover": "#ffffff",
+            "--popover-foreground": "#112233",
+            "--primary": "#0891b2",
+            "--primary-foreground": "#ffffff",
+            "--secondary": "#e4f3fa",
+            "--secondary-foreground": "#16324a",
+            "--muted": "#e7f4fb",
+            "--muted-foreground": "#47657d",
+            "--accent": "#ddf2f6",
+            "--accent-foreground": "#0d5d6b",
+            "--border": "rgba(17,34,51,0.14)",
+            "--input": "rgba(8,145,178,0.24)",
+            "--ring": "#0284c7",
+            "--sidebar": "#edf7fc",
+            "--sidebar-foreground": "#163047",
+            "--sidebar-accent": "#dceff8",
+            "--sidebar-accent-foreground": "#085d75",
+            "--sidebar-border": "rgba(17,34,51,0.11)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(255,255,255,0.90)",
+            "--studio-user-bg": "rgba(244,251,255,0.90)",
+            "--studio-user-border": "rgba(8,145,178,0.20)",
+            "--live-accent": "#0891b2",
+            "--live-accent-fg": "#ffffff",
+            "--live-accent-soft": "rgba(8,145,178,0.12)",
+            "--live-accent-border": "rgba(13,148,136,0.32)",
+            "--aurora-mint": "#0d9488",
+            "--aurora-brass": "#b45309"
+          },
+          "dark": {
+            "--background": "#080f1d",
+            "--foreground": "#e2eef8",
+            "--card": "rgba(13,24,43,0.88)",
+            "--card-foreground": "#e2eef8",
+            "--popover": "#0e1a30",
+            "--popover-foreground": "#e2eef8",
+            "--primary": "#2dd4bf",
+            "--primary-foreground": "#06131f",
+            "--secondary": "#13223b",
+            "--secondary-foreground": "#d4e6f5",
+            "--muted": "#111f36",
+            "--muted-foreground": "#8ea9c4",
+            "--accent": "#192a47",
+            "--accent-foreground": "#99f6e4",
+            "--border": "rgba(167,139,250,0.20)",
+            "--input": "rgba(45,212,191,0.28)",
+            "--ring": "#2dd4bf",
+            "--sidebar": "#0a1426",
+            "--sidebar-foreground": "#d8e7f5",
+            "--sidebar-accent": "#162640",
+            "--sidebar-accent-foreground": "#5eead4",
+            "--sidebar-border": "rgba(226,238,248,0.12)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(13,24,43,0.86)",
+            "--studio-user-bg": "rgba(19,34,59,0.88)",
+            "--studio-user-border": "rgba(45,212,191,0.24)",
+            "--live-accent": "#2dd4bf",
+            "--live-accent-fg": "#06131f",
+            "--live-accent-soft": "rgba(45,212,191,0.14)",
+            "--live-accent-border": "rgba(167,139,250,0.34)",
+            "--aurora-violet": "#a78bfa",
+            "--aurora-brass": "#f59e0b"
+          }
+        }
+      }
+    ],
+    "shaders": [
+      {
+        "id": "aurora-celestial-dome",
+        "name": "极光 · 苍穹星帷",
+        "enName": "Aurora Celestial Dome",
+        "category": "cosmic",
+        "vibe": "昼静冰晕与夜澜体积极光交织的北欧观测穹顶，呈现多层流动极光帷幕、星光散景与峡湾倒影",
+        "swatch": [
+          "#2dd4bf",
+          "#a78bfa"
+        ],
+        "is3D": false,
+        "includeCommon": false,
+        "fragmentShader": "precision highp float;\n\nvarying vec2 v_uv;\nuniform vec2 u_resolution;\nuniform float u_time;\nuniform float u_dark;\nuniform float u_energy;\nuniform vec2 u_pointer;\n\nmat2 rot2(float a) {\n  float s = sin(a);\n  float c = cos(a);\n  return mat2(c, -s, s, c);\n}\n\nfloat hash12(vec2 p) {\n  vec3 p3 = fract(vec3(p.xyx) * 0.1031);\n  p3 += dot(p3, p3.yzx + 33.33);\n  return fract((p3.x + p3.y) * p3.z);\n}\n\nvec2 hash22(vec2 p) {\n  vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));\n  p3 += dot(p3, p3.yzx + 33.33);\n  return fract((p3.xx + p3.yz) * p3.zy);\n}\n\nfloat vnoise(vec2 p) {\n  vec2 i = floor(p);\n  vec2 f = fract(p);\n  f = f * f * (3.0 - 2.0 * f);\n  return mix(\n    mix(hash12(i + vec2(0.0, 0.0)), hash12(i + vec2(1.0, 0.0)), f.x),\n    mix(hash12(i + vec2(0.0, 1.0)), hash12(i + vec2(1.0, 1.0)), f.x),\n    f.y\n  );\n}\n\nfloat fbm(vec2 p) {\n  float sum = 0.0;\n  float amp = 0.5;\n  mat2 m = mat2(0.80, 0.60, -0.60, 0.80);\n  for (int i = 0; i < 4; i++) {\n    sum += amp * vnoise(p);\n    p = m * p * 2.03 + vec2(1.7, 9.2);\n    amp *= 0.5;\n  }\n  return sum;\n}\n\nfloat ign(vec2 fragCoord) {\n  vec3 magic = vec3(0.06711056, 0.00583715, 52.9829189);\n  return fract(magic.z * fract(dot(fragCoord, magic.xy)));\n}\n\nvec3 acesTone(vec3 x) {\n  const float a = 2.51;\n  const float b = 0.03;\n  const float c = 2.43;\n  const float d = 0.59;\n  const float e = 0.14;\n  return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);\n}\n\nvec3 evalAurora(vec2 uv, float aspect, float t, float dark, float energy, vec2 ptr) {\n  vec3 accum = vec3(0.0);\n  float horizonMask = smoothstep(0.08, 0.34, uv.y) * (1.0 - smoothstep(0.72, 1.06, uv.y));\n  if (horizonMask <= 0.001) return accum;\n\n  float px = (uv.x - 0.5) * aspect;\n  float ptrInfl = exp(-pow((uv.x - ptr.x) * 2.4, 2.0)) * (0.14 + 0.16 * energy);\n\n  for (int i = 0; i < 5; i++) {\n    float fi = float(i);\n    float depth = 0.72 + fi * 0.28;\n    float speed = t * (0.12 + energy * 0.09) * (1.0 - fi * 0.09);\n    vec2 au = vec2(px * (1.05 + fi * 0.22) + (ptr.x - 0.5) * 0.18 / depth, uv.y * 1.45);\n\n    float warp = fbm(vec2(au.x * 1.15 + speed * 0.45 + fi * 2.3, fi * 1.9 - speed * 0.22));\n    float ribbonY = 0.44 + fi * 0.085\n      + sin(au.x * (1.55 + fi * 0.28) + speed + fi * 1.4) * 0.085\n      + (warp - 0.5) * 0.24\n      + (ptr.y - 0.5) * 0.07 * exp(-fi * 0.35);\n\n    float dy = uv.y - ribbonY;\n    float lowerEdge = smoothstep(-0.045, 0.014, dy);\n    float upperFade = exp(-max(dy, 0.0) * (5.6 - energy * 1.15 - fi * 0.35));\n    float coreGlow = exp(-dy * dy * 280.0) * 0.65;\n\n    float rayFreq = 26.0 + fi * 9.0;\n    float rays = 0.48 + 0.52 * pow(0.5 + 0.5 * sin(au.x * rayFreq + warp * 8.5 - speed * 1.7), 2.2);\n    float micro = 0.65 + 0.35 * vnoise(vec2(au.x * 18.0 - speed * 0.8, dy * 6.0 + fi * 3.1));\n\n    float density = (lowerEdge * upperFade * 0.88 + coreGlow) * rays * micro;\n    float altGrad = clamp(dy * 3.8 + 0.12, 0.0, 1.0);\n\n    vec3 nightCol = mix(vec3(0.18, 0.88, 0.74), vec3(0.22, 0.74, 0.96), smoothstep(0.15, 0.55, altGrad));\n    nightCol = mix(nightCol, vec3(0.65, 0.54, 0.98), smoothstep(0.42, 0.95, altGrad));\n\n    vec3 dayCol = mix(vec3(0.05, 0.58, 0.66), vec3(0.08, 0.62, 0.56), smoothstep(0.15, 0.65, altGrad));\n    dayCol = mix(dayCol, vec3(0.06, 0.52, 0.82), smoothstep(0.55, 1.0, altGrad));\n\n    vec3 bandCol = mix(dayCol, nightCol, dark);\n    float layerWeight = (1.0 - fi * 0.14) * (1.0 + ptrInfl);\n    accum += bandCol * density * layerWeight * 0.42;\n  }\n\n  return accum * horizonMask;\n}\n\nfloat fjordRidge(float x) {\n  float m1 = 0.085 + 0.032 * sin(x * 3.6 + 0.4) + 0.018 * sin(x * 8.4 - 1.1);\n  float m2 = 0.025 * abs(sin(x * 5.2 + 2.1));\n  float domeSlope = 0.048 * exp(-pow((x - 0.84) * 7.5, 2.0));\n  return m1 + m2 + domeSlope;\n}\n\nvoid main() {\n  float aspect = u_resolution.x / max(1.0, u_resolution.y);\n  vec2 uv = v_uv;\n  vec2 p = (uv - 0.5) * vec2(aspect, 1.0);\n  vec2 ptr = clamp(u_pointer, vec2(0.0), vec2(1.0));\n  float dark = clamp(u_dark, 0.0, 1.0);\n  float energy = clamp(u_energy, 0.0, 2.0);\n  float t = u_time;\n\n  vec3 dayTop = vec3(0.81, 0.92, 0.98);\n  vec3 dayMid = vec3(0.957, 0.984, 1.00);\n  vec3 dayHor = vec3(0.86, 0.955, 0.975);\n  vec3 skyDay = mix(dayHor, dayMid, smoothstep(0.08, 0.52, uv.y));\n  skyDay = mix(skyDay, dayTop, smoothstep(0.52, 1.0, uv.y));\n\n  vec3 nightTop = vec3(0.018, 0.036, 0.075);\n  vec3 nightMid = vec3(0.031, 0.059, 0.114);\n  vec3 nightHor = vec3(0.055, 0.145, 0.225);\n  vec3 skyNight = mix(nightHor, nightMid, smoothstep(0.06, 0.48, uv.y));\n  skyNight = mix(skyNight, nightTop, smoothstep(0.48, 1.0, uv.y));\n\n  vec3 col = mix(skyDay, skyNight, dark);\n\n  vec2 sunCenter = vec2(0.30 * aspect, 0.24) + (ptr - 0.5) * 0.04;\n  float rSun = length(p - sunCenter);\n  float iceHalo = exp(-abs(rSun - 0.21) * 58.0) * 0.14 + exp(-rSun * 4.5) * 0.12;\n  col += vec3(0.88, 0.96, 1.0) * iceHalo * (1.0 - dark);\n  col += vec3(0.71, 0.33, 0.04) * exp(-abs(rSun - 0.216) * 110.0) * 0.06 * (1.0 - dark);\n\n  vec3 aurora = evalAurora(uv, aspect, t, dark, energy, ptr);\n  vec3 dayBlended = mix(col, mix(col, aurora * 1.15 + vec3(0.55, 0.78, 0.86), 0.28), clamp(length(aurora) * 0.52, 0.0, 0.34));\n  vec3 nightBlended = col + aurora * (0.95 + energy * 0.28);\n  col = mix(dayBlended, nightBlended, dark);\n\n  float skyOpen = smoothstep(0.14, 0.38, uv.y);\n  for (int k = 0; k < 3; k++) {\n    float fk = float(k);\n    float scale = 14.0 + fk * 11.0;\n    vec2 drift = vec2(t * (0.008 + fk * 0.004), -t * 0.003) + (ptr - 0.5) * (0.04 + fk * 0.02);\n    vec2 grid = (p + drift) * scale;\n    vec2 cell = floor(grid);\n    vec2 gv = fract(grid) - 0.5;\n    float h = hash12(cell + fk * 47.3);\n    float thresh = k == 0 ? 0.90 : 0.84;\n    if (h > thresh) {\n      vec2 jitter = (hash22(cell + fk * 19.1) - 0.5) * 0.62;\n      float d = length(gv - jitter);\n      float twinkle = 0.58 + 0.42 * sin(t * (1.6 + h * 3.4) + h * 62.0);\n      float sharpStar = exp(-d * d * (k == 0 ? 180.0 : 420.0));\n      float bokeh = (1.0 - smoothstep(0.06, 0.24, d)) * 0.22 * (k == 0 ? 1.0 : 0.35);\n      vec3 starTint = mix(vec3(0.89, 0.94, 0.98), vec3(0.96, 0.66, 0.14), step(0.965, h));\n      starTint = mix(starTint, vec3(0.45, 0.92, 0.85), step(0.935, h) * (1.0 - step(0.965, h)));\n      float intensity = (sharpStar + bokeh) * twinkle * skyOpen;\n      col += starTint * intensity * mix(0.08, 0.95, dark);\n    }\n  }\n\n  float meteorCycle = mod(t * 0.11 + 0.35, 1.0);\n  if (dark > 0.1 && meteorCycle < 0.22) {\n    float mp = meteorCycle / 0.22;\n    vec2 mStart = vec2(-0.18 * aspect, 0.38);\n    vec2 mDir = normalize(vec2(0.84, -0.38));\n    vec2 mHead = mStart + mDir * (mp * 0.95);\n    vec2 relM = p - mHead;\n    float along = dot(relM, -mDir);\n    float perp = length(relM + mDir * along);\n    float trail = (1.0 - smoothstep(0.0, 0.24, along)) * step(0.0, along) * exp(-perp * 480.0);\n    float fadeM = sin(mp * 3.14159);\n    col += mix(vec3(0.18, 0.84, 0.75), vec3(1.0), 1.0 - smoothstep(0.0, 0.16, along)) * trail * fadeM * dark * 1.25;\n  }\n\n  vec2 astroC = vec2(0.30 * aspect, 0.24);\n  vec2 ap = p - astroC;\n  float ar = length(ap);\n  float ang = atan(ap.y, ap.x) + t * 0.035;\n  float ringOuter = exp(-abs(ar - 0.24) * 380.0);\n  float ringInner = exp(-abs(ar - 0.175) * 420.0) * 0.65;\n  float ticks = exp(-abs(ar - 0.246) * 180.0) * smoothstep(0.86, 0.98, cos(ang * 24.0)) * 0.85;\n  vec3 brassCol = mix(vec3(0.706, 0.325, 0.035), vec3(0.961, 0.620, 0.043), dark);\n  float astroMask = (ringOuter + ringInner + ticks) * mix(0.22, 0.42, dark);\n  col = mix(col, brassCol, clamp(astroMask, 0.0, 0.65));\n\n  float waterLine = 0.145;\n  float ridgeY = fjordRidge(uv.x);\n  if (uv.y < waterLine) {\n    float wy = waterLine - uv.y;\n    float ripple = sin(wy * 220.0 - t * 2.2 + uv.x * 16.0) * 0.0045;\n    vec2 reflUv = vec2(uv.x + ripple, waterLine + wy * 1.9 + 0.18);\n    vec3 reflAur = evalAurora(reflUv, aspect, t, dark, energy, ptr);\n    vec3 waterBase = mix(vec3(0.80, 0.91, 0.96), vec3(0.028, 0.075, 0.135), dark);\n    vec3 waterCol = waterBase + reflAur * mix(0.20, 0.58, dark);\n    float glint = smoothstep(0.75, 1.0, vnoise(vec2(uv.x * 28.0 + t * 0.3, wy * 90.0)));\n    waterCol += mix(vec3(1.0), vec3(0.22, 0.85, 0.78), dark) * glint * 0.08 * (1.0 - wy / waterLine);\n    col = waterCol;\n  } else if (uv.y < ridgeY + waterLine * 0.55) {\n    float edgeDist = (ridgeY + waterLine * 0.55) - uv.y;\n    vec3 mtnCol = mix(vec3(0.44, 0.66, 0.78), vec3(0.032, 0.072, 0.135), dark);\n    float rim = exp(-edgeDist * 260.0) * mix(0.28, 0.52, dark);\n    col = mtnCol + mix(vec3(1.0), vec3(0.18, 0.84, 0.75), dark) * rim;\n  }\n\n  float vig = 1.0 - dot(p * 0.34, p * 0.34) * mix(0.06, 0.24, dark);\n  col *= vig;\n  col = mix(col, acesTone(col * 1.08), dark * 0.65);\n  col += (ign(gl_FragCoord.xy + fract(t) * 19.0) - 0.5) * 0.008;\n\n  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);\n}\n"
+      }
+    ],
+    "configuration": []
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "光时六境",
+      "昼静夜澜",
+      "极光星台",
+      "spatial",
+      "aurora-observatory"
+    ],
+    "screenshots": [],
+    "previewPreset": "workspace-chat"
+  }
+}

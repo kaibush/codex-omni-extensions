@@ -1,0 +1,1786 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <title>春樱电车 · Sakura Tram</title>
+  <desc>光时六境第三境：晴空春樱与薄荷双节电车驶过海湾石桥；夜幕时化作夜樱灯火、星月与暖金车窗。</desc>
+  <style>
+    /* Mode switching: default &amp; #day show Kyoto Spring Daylight; #night &amp; #night-live show Yozakura Twilight */
+    .night { display: none }
+    #night:target ~ .day, #night-live:target ~ .day,
+    #night:target ~ .scene .day, #night-live:target ~ .scene .day { display: none }
+    #night:target ~ .night, #night-live:target ~ .night,
+    #night:target ~ .scene .night, #night-live:target ~ .scene .night { display: inline }
+
+    /* Shared semantic tokens seamlessly transitioning Day &lt;-&gt; Night */
+    .scene {
+      --branch: #4d2e40;
+      --branch-rim: #87556e;
+      --cloud-a: #fbcfe8;
+      --cloud-b: #f9a8d4;
+      --puff-l: #fff2f8;
+      --puff-m: #fbcfe8;
+      --puff-r: #f472b6;
+      --grove-b: #f9a8d4;
+      --grove-m: #fbcfe8;
+      --grove-l: #fff4f9;
+      --trunk: #5c3b4d;
+      --pole: #6c7f9b;
+      --wire: #5b6f8e;
+      --insulator: #f8fafc;
+      --signal-box: #334155;
+      --petal-op: .92;
+      --canopy-back-op: .58;
+      --leaf-op: .88;
+    }
+    #night:target ~ .scene, #night-live:target ~ .scene {
+      --branch: #191129;
+      --branch-rim: #4b3161;
+      --cloud-a: #68255d;
+      --cloud-b: #8d306d;
+      --puff-l: #b94e87;
+      --puff-m: #7c2c61;
+      --puff-r: #461c47;
+      --grove-b: #3e1c47;
+      --grove-m: #62285d;
+      --grove-l: #943d78;
+      --trunk: #1e1530;
+      --pole: #483e6a;
+      --wire: #6c5e97;
+      --insulator: #c4b5fd;
+      --signal-box: #1d1832;
+      --petal-op: .82;
+      --canopy-back-op: .62;
+      --leaf-op: .36;
+    }
+
+    .branch-bark { fill: var(--branch) }
+    .branch-rim { fill: none; stroke: var(--branch-rim); stroke-width: 2.2; stroke-linecap: round; opacity: .52 }
+    .cloud-puff-a { fill: var(--cloud-a); opacity: var(--canopy-back-op) }
+    .cloud-puff-b { fill: var(--cloud-b); opacity: var(--canopy-back-op) }
+    .blossom-puff-light { fill: var(--puff-l); opacity: .78 }
+    .blossom-puff-mid { fill: var(--puff-m); opacity: .72 }
+    .blossom-puff-rose { fill: var(--puff-r); opacity: .48 }
+    .grove-back { fill: var(--grove-b); opacity: .78 }
+    .grove-mid { fill: var(--grove-m); opacity: .88 }
+    .grove-lit { fill: var(--grove-l); opacity: .86 }
+    .grove-trunk { stroke: var(--trunk); stroke-width: 3.4; fill: none; stroke-linecap: round }
+    .canopy-leaves { opacity: var(--leaf-op) }
+    .pole-body { fill: var(--pole); opacity: .82 }
+    .pole-base { fill: var(--pole); opacity: .92 }
+    .pole-stroke { stroke: var(--pole); stroke-linecap: round; opacity: .84 }
+    .insulator { fill: var(--insulator) }
+    .wire-main { stroke: var(--wire); fill: none; opacity: .54 }
+    .wire-sub { stroke: var(--wire); fill: none; opacity: .34 }
+    .signal-box { fill: var(--signal-box) }
+    .petals-layer { opacity: var(--petal-op) }
+
+    #night:target ~ .scene .canopy-hero, #night-live:target ~ .scene .canopy-hero { opacity: .88 }
+    #night:target ~ .scene .blossom-petal-bright, #night-live:target ~ .scene .blossom-petal-bright { fill: #fbcfe8; stroke: #f472b6 }
+    #night:target ~ .scene .blossom-petal-soft, #night-live:target ~ .scene .blossom-petal-soft { fill: #e076ad; stroke: #be185d }
+    #night:target ~ .scene .blossom-petal-rose, #night-live:target ~ .scene .blossom-petal-rose { fill: #bd4884; stroke: #831843 }
+    #night:target ~ .scene .blossom-core, #night-live:target ~ .scene .blossom-core { fill: #fde68a }
+
+    /* Hero tram resting position (right of center, clear of left rail &amp; open reading canvas) */
+    .tram-stage { transform: translateX(1235px) }
+    .canopy-left-wrap { transform-origin: 0px 0px; transform: translate(0px, 0px) }
+    .canopy-right-wrap { transform-origin: 1920px 0px; transform: translate(0px, 0px) }
+    .celestial-wrap { transform: translate(0px, 0px) }
+
+    /* Responsive framing for narrow &amp; portrait screens (brings both sakura canopies, moon &amp; tram inward) */
+    @media (max-width: 960px), (max-aspect-ratio: 11/10) {
+      .canopy-left-wrap { transform: translate(225px, -12px) scale(.86) }
+      .canopy-right-wrap { transform: translate(-225px, -12px) scale(.86) }
+      .celestial-wrap { transform: translate(-185px, 16px) }
+      .tram-stage { transform: translateX(1040px) }
+    }
+    @media (max-width: 640px), (max-aspect-ratio: 3/4) {
+      .canopy-left-wrap { transform: translate(420px, -16px) scale(.76) }
+      .canopy-right-wrap { transform: translate(-420px, -16px) scale(.76) }
+      .celestial-wrap { transform: translate(-355px, 28px) }
+      .tram-stage { transform: translateX(960px) }
+    }
+
+    /* Poetic motion: active ONLY in #live / #night-live with prefers-reduced-motion: no-preference */
+    @media (prefers-reduced-motion: no-preference) {
+      :target[id$="live"] ~ .scene .tram-runner {
+        animation: tram-glide 38s linear -21.5s infinite;
+      }
+      :target[id$="live"] ~ .scene .tram-body-sway {
+        animation: tram-hum 2.4s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .scene .cloud-drift-slow {
+        animation: cloud-drift 42s ease-in-out infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .cloud-drift-slower {
+        animation: cloud-drift 58s ease-in-out -18s infinite alternate-reverse;
+      }
+      :target[id$="live"] ~ .scene .canopy-sway-l {
+        animation: branch-sway-l 11s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .scene .canopy-sway-r {
+        animation: branch-sway-r 12.5s ease-in-out -4s infinite;
+      }
+      :target[id$="live"] ~ .scene .shimmer-a {
+        animation: water-shimmer 7.2s ease-in-out infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .shimmer-b {
+        animation: water-shimmer 9.4s ease-in-out -3.6s infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .shimmer-c {
+        animation: water-glint 5.6s ease-in-out -1.8s infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .lantern-sway.sway-a {
+        animation: lantern-swing 7.6s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .scene .lantern-sway.sway-b {
+        animation: lantern-swing 9.2s ease-in-out -3.4s infinite;
+      }
+      :target[id$="live"] ~ .scene .lantern-glow {
+        animation: lantern-pulse 4.8s ease-in-out infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .star-a {
+        animation: star-twinkle 4.6s ease-in-out infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .star-b {
+        animation: star-twinkle 6.2s ease-in-out -2.4s infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .star-c {
+        animation: star-twinkle 5.4s ease-in-out -4.1s infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .petal-far-1 {
+        animation-name: petal-fall-far-1;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      :target[id$="live"] ~ .scene .petal-far-2 {
+        animation-name: petal-fall-far-2;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      :target[id$="live"] ~ .scene .petal-mid-1 {
+        animation-name: petal-fall-mid-1;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      :target[id$="live"] ~ .scene .petal-mid-2 {
+        animation-name: petal-fall-mid-2;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      :target[id$="live"] ~ .scene .petal-near-1 {
+        animation-name: petal-fall-near-1;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+      :target[id$="live"] ~ .scene .petal-near-2 {
+        animation-name: petal-fall-near-2;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+      }
+
+      @keyframes tram-glide {
+        0% { transform: translateX(-1540px) }
+        100% { transform: translateX(1060px) }
+      }
+      @keyframes tram-hum {
+        0%, 100% { transform: translateY(0px) }
+        50% { transform: translateY(-0.7px) }
+      }
+      @keyframes cloud-drift {
+        from { transform: translateX(-22px) }
+        to { transform: translateX(26px) }
+      }
+      @keyframes branch-sway-l {
+        0%, 100% { transform: rotate(0deg) }
+        50% { transform: rotate(1.15deg) }
+      }
+      @keyframes branch-sway-r {
+        0%, 100% { transform: rotate(0deg) }
+        50% { transform: rotate(-1.1deg) }
+      }
+      @keyframes water-shimmer {
+        from { opacity: .42; transform: translateX(-8px) }
+        to { opacity: .94; transform: translateX(10px) }
+      }
+      @keyframes water-glint {
+        from { opacity: .24; transform: scale(.86) }
+        to { opacity: .96; transform: scale(1.12) }
+      }
+      @keyframes lantern-swing {
+        0%, 100% { transform: rotate(-2.4deg) }
+        50% { transform: rotate(2.4deg) }
+      }
+      @keyframes lantern-pulse {
+        from { opacity: .66 }
+        to { opacity: 1 }
+      }
+      @keyframes star-twinkle {
+        from { opacity: .28 }
+        to { opacity: 1 }
+      }
+      @keyframes petal-fall-far-1 {
+        0% { transform: translate(-110px, -95px) rotate(0deg); opacity: 0 }
+        12% { opacity: .70 }
+        52% { transform: translate(26px, 42px) rotate(165deg); opacity: .64 }
+        88% { opacity: .60 }
+        100% { transform: translate(165px, 185px) rotate(340deg); opacity: 0 }
+      }
+      @keyframes petal-fall-far-2 {
+        0% { transform: translate(-95px, -110px) rotate(25deg); opacity: 0 }
+        14% { opacity: .64 }
+        55% { transform: translate(42px, 38px) rotate(-135deg); opacity: .58 }
+        86% { opacity: .54 }
+        100% { transform: translate(180px, 195px) rotate(-295deg); opacity: 0 }
+      }
+      @keyframes petal-fall-mid-1 {
+        0% { transform: translate(-165px, -145px) rotate(-15deg); opacity: 0 }
+        10% { opacity: .90 }
+        48% { transform: translate(18px, 52px) rotate(195deg); opacity: .86 }
+        86% { opacity: .80 }
+        100% { transform: translate(240px, 270px) rotate(410deg); opacity: 0 }
+      }
+      @keyframes petal-fall-mid-2 {
+        0% { transform: translate(-140px, -160px) rotate(35deg); opacity: 0 }
+        12% { opacity: .86 }
+        54% { transform: translate(55px, 48px) rotate(-165deg); opacity: .82 }
+        88% { opacity: .76 }
+        100% { transform: translate(265px, 285px) rotate(-360deg); opacity: 0 }
+      }
+      @keyframes petal-fall-near-1 {
+        0% { transform: translate(-220px, -190px) rotate(-20deg); opacity: 0 }
+        10% { opacity: .96 }
+        50% { transform: translate(35px, 78px) rotate(215deg); opacity: .92 }
+        88% { opacity: .86 }
+        100% { transform: translate(320px, 360px) rotate(460deg); opacity: 0 }
+      }
+      @keyframes petal-fall-near-2 {
+        0% { transform: translate(-195px, -210px) rotate(40deg); opacity: 0 }
+        12% { opacity: .94 }
+        52% { transform: translate(65px, 68px) rotate(-190deg); opacity: .88 }
+        86% { opacity: .82 }
+        100% { transform: translate(340px, 380px) rotate(-420deg); opacity: 0 }
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- ===== PAINTERLY ATMOSPHERIC FILTERS ===== -->
+    <filter id="sakura-wash" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+    <filter id="soft-feather" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="5.5"/>
+    </filter>
+    <filter id="water-blur" x="-25%" y="-35%" width="150%" height="170%">
+      <feGaussianBlur stdDeviation="20 4.5"/>
+    </filter>
+    <filter id="glow-soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8"/>
+    </filter>
+
+    <!-- ===== DAY ATMOSPHERE GRADIENTS ===== -->
+    <linearGradient id="sky-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6ac8fa"/>
+      <stop offset="16%" stop-color="#9edbfa"/>
+      <stop offset="34%" stop-color="#d8f1fe"/>
+      <stop offset="53%" stop-color="#f8f5fc"/>
+      <stop offset="69%" stop-color="#fffafc"/>
+      <stop offset="82%" stop-color="#ffeef6"/>
+      <stop offset="93%" stop-color="#ffebd8"/>
+      <stop offset="100%" stop-color="#fde4ef"/>
+    </linearGradient>
+
+    <radialGradient id="sun-bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+      <stop offset="18%" stop-color="#fffdf4" stop-opacity=".86"/>
+      <stop offset="44%" stop-color="#fef3c7" stop-opacity=".34"/>
+      <stop offset="72%" stop-color="#fbcfe8" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="sun-ray" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="55%" stop-color="#fff5fa" stop-opacity=".08"/>
+      <stop offset="100%" stop-color="#fff5fa" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="cloud-day-top" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="62%" stop-color="#fff9fc"/>
+      <stop offset="100%" stop-color="#fce8f3"/>
+    </linearGradient>
+
+    <linearGradient id="cloud-day-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fff6fa" stop-opacity=".92"/>
+      <stop offset="55%" stop-color="#e3f1fd" stop-opacity=".82"/>
+      <stop offset="100%" stop-color="#f7edf6" stop-opacity=".38"/>
+    </linearGradient>
+
+    <linearGradient id="cloud-day-shadow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d4eafc" stop-opacity=".72"/>
+      <stop offset="58%" stop-color="#bddcf6" stop-opacity=".60"/>
+      <stop offset="100%" stop-color="#ebe4f8" stop-opacity=".24"/>
+    </linearGradient>
+
+    <linearGradient id="ridge-far-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#acd4f2" stop-opacity=".82"/>
+      <stop offset="52%" stop-color="#d6e7fa" stop-opacity=".68"/>
+      <stop offset="100%" stop-color="#f9edf5" stop-opacity=".24"/>
+    </linearGradient>
+
+    <linearGradient id="ridge-mid-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8cd6c4" stop-opacity=".88"/>
+      <stop offset="48%" stop-color="#c0ebe0" stop-opacity=".78"/>
+      <stop offset="100%" stop-color="#f5eef6" stop-opacity=".38"/>
+    </linearGradient>
+
+    <linearGradient id="bank-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5eead4"/>
+      <stop offset="35%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#6ee7b7"/>
+    </linearGradient>
+
+    <linearGradient id="water-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="22%" stop-color="#d2f1fa"/>
+      <stop offset="48%" stop-color="#ebf6fc"/>
+      <stop offset="74%" stop-color="#fcebf4"/>
+      <stop offset="100%" stop-color="#fff6fa"/>
+    </linearGradient>
+
+    <linearGradient id="viaduct-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fffbfd"/>
+      <stop offset="24%" stop-color="#f3ecf4"/>
+      <stop offset="100%" stop-color="#d6d1e3"/>
+    </linearGradient>
+
+    <linearGradient id="soffit-day" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#96a3bf"/>
+      <stop offset="100%" stop-color="#c8c5da"/>
+    </linearGradient>
+
+    <!-- ===== NIGHT ATMOSPHERE GRADIENTS (YOZAKURA TWILIGHT) ===== -->
+    <linearGradient id="sky-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b0918"/>
+      <stop offset="22%" stop-color="#141224"/>
+      <stop offset="48%" stop-color="#201a3c"/>
+      <stop offset="70%" stop-color="#352452"/>
+      <stop offset="86%" stop-color="#562b59"/>
+      <stop offset="100%" stop-color="#6e3661"/>
+    </linearGradient>
+
+    <radialGradient id="moon-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fef9c3" stop-opacity=".76"/>
+      <stop offset="24%" stop-color="#fde68a" stop-opacity=".34"/>
+      <stop offset="54%" stop-color="#a78bfa" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#141224" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="cloud-night-rim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#6c569c" stop-opacity=".56"/>
+      <stop offset="28%" stop-color="#3a2c5f" stop-opacity=".76"/>
+      <stop offset="70%" stop-color="#241c40" stop-opacity=".84"/>
+      <stop offset="100%" stop-color="#1b1533" stop-opacity=".38"/>
+    </linearGradient>
+
+    <linearGradient id="cloud-night-deep" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2d234d" stop-opacity=".78"/>
+      <stop offset="100%" stop-color="#191430" stop-opacity=".44"/>
+    </linearGradient>
+
+    <linearGradient id="ridge-far-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#261e46"/>
+      <stop offset="100%" stop-color="#3b2857" stop-opacity=".55"/>
+    </linearGradient>
+
+    <linearGradient id="ridge-mid-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a1632"/>
+      <stop offset="65%" stop-color="#241c40"/>
+      <stop offset="100%" stop-color="#31224b"/>
+    </linearGradient>
+
+    <linearGradient id="bank-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#192a3b"/>
+      <stop offset="100%" stop-color="#13192d"/>
+    </linearGradient>
+
+    <linearGradient id="water-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2a1e44"/>
+      <stop offset="22%" stop-color="#1b1634"/>
+      <stop offset="58%" stop-color="#141126"/>
+      <stop offset="100%" stop-color="#0e0c1c"/>
+    </linearGradient>
+
+    <linearGradient id="viaduct-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#372d57"/>
+      <stop offset="24%" stop-color="#251e3e"/>
+      <stop offset="100%" stop-color="#171329"/>
+    </linearGradient>
+
+    <linearGradient id="soffit-night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d0b1a"/>
+      <stop offset="100%" stop-color="#1f1936"/>
+    </linearGradient>
+
+    <!-- ===== TRAM &amp; LANTERN GRADIENTS ===== -->
+    <linearGradient id="tram-cream-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f6eef3"/>
+    </linearGradient>
+    <linearGradient id="tram-mint-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+    <linearGradient id="tram-glass-day" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#e0f2fe"/>
+      <stop offset="55%" stop-color="#93d5fa"/>
+      <stop offset="100%" stop-color="#60a5fa"/>
+    </linearGradient>
+    <linearGradient id="tram-win-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fef9c3"/>
+      <stop offset="55%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+    <linearGradient id="headlight-beam" x1="0" y1="0.5" x2="1" y2="0.5">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity=".76"/>
+      <stop offset="30%" stop-color="#fbbf24" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#fbbf24" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="tram-water-glow-night" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity=".64"/>
+      <stop offset="48%" stop-color="#f472b6" stop-opacity=".24"/>
+      <stop offset="100%" stop-color="#141224" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tram-water-glow-day" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#6ee7b7" stop-opacity=".34"/>
+      <stop offset="58%" stop-color="#fbcfe8" stop-opacity=".20"/>
+      <stop offset="100%" stop-color="#fffafc" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="lantern-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity=".68"/>
+      <stop offset="28%" stop-color="#f472b6" stop-opacity=".38"/>
+      <stop offset="65%" stop-color="#c084fc" stop-opacity=".14"/>
+      <stop offset="100%" stop-color="#141224" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lantern-halo-small" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fbbf24" stop-opacity=".72"/>
+      <stop offset="45%" stop-color="#f472b6" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#141224" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="lantern-paper" cx="46%" cy="46%" r="56%">
+      <stop offset="0%" stop-color="#fffbeb"/>
+      <stop offset="42%" stop-color="#fde047"/>
+      <stop offset="76%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#be185d"/>
+    </radialGradient>
+    <radialGradient id="mint-signal-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34d399" stop-opacity=".9"/>
+      <stop offset="100%" stop-color="#34d399" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Petal gradients -->
+    <linearGradient id="petal-grad-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff5f9"/>
+      <stop offset="50%" stop-color="#fbcfe8"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+    <linearGradient id="petal-grad-2" x1="0" y1="0" x2="0.8" y2="1">
+      <stop offset="0%" stop-color="#ffe4f0"/>
+      <stop offset="60%" stop-color="#f472b6"/>
+      <stop offset="100%" stop-color="#db2777"/>
+    </linearGradient>
+
+    <!-- ===== REUSABLE BOTANICAL &amp; LANTERN SYMBOLS ===== -->
+    <path id="one-notched-petal" d="M0 0 C-4.8 -4.5 -7.2 -11.5 -4.2 -16.8 C-2.4 -19.2 -0.8 -17.6 0 -14.8 C0.8 -17.6 2.4 -19.2 4.2 -16.8 C7.2 -11.5 4.8 -4.5 0 0 Z"/>
+
+    <g id="sakura-flower-bright">
+      <g class="blossom-petal-bright" fill="#fff5fa" stroke="#f9a8d4" stroke-width=".55">
+        <use href="#one-notched-petal"/>
+        <use href="#one-notched-petal" transform="rotate(72)"/>
+        <use href="#one-notched-petal" transform="rotate(144)"/>
+        <use href="#one-notched-petal" transform="rotate(216)"/>
+        <use href="#one-notched-petal" transform="rotate(288)"/>
+      </g>
+      <circle r="3.4" class="blossom-core" fill="#ec4899" opacity=".78"/>
+      <g fill="#fde047">
+        <circle cx="0" cy="-5.2" r="1"/><circle cx="4.8" cy="-1.6" r="1"/>
+        <circle cx="3" cy="4.2" r="1"/><circle cx="-3" cy="4.2" r="1"/>
+        <circle cx="-4.8" cy="-1.6" r="1"/>
+      </g>
+    </g>
+
+    <g id="sakura-flower-soft">
+      <g class="blossom-petal-soft" fill="#fce1ee" stroke="#f472b6" stroke-width=".5">
+        <use href="#one-notched-petal"/>
+        <use href="#one-notched-petal" transform="rotate(72)"/>
+        <use href="#one-notched-petal" transform="rotate(144)"/>
+        <use href="#one-notched-petal" transform="rotate(216)"/>
+        <use href="#one-notched-petal" transform="rotate(288)"/>
+      </g>
+      <circle r="3" class="blossom-core" fill="#db2777" opacity=".74"/>
+      <circle r="1.4" fill="#fef08a"/>
+    </g>
+
+    <g id="sakura-flower-rose">
+      <g class="blossom-petal-rose" fill="#f9b4d4" stroke="#ec4899" stroke-width=".45">
+        <use href="#one-notched-petal"/>
+        <use href="#one-notched-petal" transform="rotate(72)"/>
+        <use href="#one-notched-petal" transform="rotate(144)"/>
+        <use href="#one-notched-petal" transform="rotate(216)"/>
+        <use href="#one-notched-petal" transform="rotate(288)"/>
+      </g>
+      <circle r="2.8" class="blossom-core" fill="#be185d" opacity=".78"/>
+      <circle r="1.3" fill="#fde68a"/>
+    </g>
+
+    <!-- Fresh coastal mint cherry leaf sprig -->
+    <g id="mint-leaf">
+      <path d="M0 0 C5 -8 15 -10 24 -4 C17 5 8 7 0 0 Z" fill="#34d399"/>
+      <path d="M0 0 C5 -5 14 -6 22 -4" fill="none" stroke="#a7f3d0" stroke-width=".9" stroke-linecap="round"/>
+      <path d="M2 1 C6 5 11 10 15 14 C8 13 3 8 2 1 Z" fill="#6ee7b7"/>
+    </g>
+
+    <!-- 3 handcrafted drifting single sakura petals -->
+    <g id="petal-a">
+      <path d="M0 -8 C4.8 -5.8 6.4 1.5 3.6 6.8 C1.8 9.2 0.5 7.4 0 5.4 C-0.5 7.4 -1.8 9.2 -3.6 6.8 C-6.4 1.5 -4.8 -5.8 0 -8 Z" fill="url(#petal-grad-1)"/>
+    </g>
+    <g id="petal-b">
+      <path d="M-1 -7.5 C4.2 -6.2 7.5 -0.2 4.6 5.6 C2.6 8.2 0.8 6.2 0 4.6 C-1.4 6.6 -3.8 7.2 -5.2 4.4 C-7 -0.8 -4.8 -6.4 -1 -7.5 Z" fill="url(#petal-grad-2)"/>
+    </g>
+    <g id="petal-c">
+      <path d="M0 -6.8 C4.6 -4.6 5.6 1.8 2.4 6.2 C0.9 7.8 0 6.2 -0.3 4.8 C-1.2 6.6 -2.8 7.4 -4.2 5 C-6 1 -4.2 -5.2 0 -6.8 Z" fill="#ffd9ec"/>
+    </g>
+
+    <!-- Glowing Yozakura pleated paper lantern (Chochin) -->
+    <g id="yozakura-lantern">
+      <circle cx="0" cy="24" r="108" fill="url(#lantern-halo)" class="lantern-glow"/>
+      <rect x="-8" y="0" width="16" height="4.5" rx="1.5" fill="#231a38"/>
+      <ellipse cx="0" cy="24" rx="18" ry="22" fill="url(#lantern-paper)"/>
+      <path d="M-16 14 Q0 17 16 14 M-18 22 Q0 25 18 22 M-17 30 Q0 33 17 30 M-13 38 Q0 40 13 38" fill="none" stroke="#9d174d" stroke-width=".9" opacity=".36"/>
+      <ellipse cx="-4" cy="21" rx="7" ry="11" fill="#fffbeb" opacity=".48"/>
+      <rect x="-7.5" y="44.5" width="15" height="4" rx="1.5" fill="#231a38"/>
+      <line x1="0" y1="48.5" x2="0" y2="62" stroke="#f472b6" stroke-width="1.6" stroke-linecap="round"/>
+      <circle cx="0" cy="53" r="2" fill="#fbbf24"/>
+    </g>
+
+    <path id="water-star" d="M-14 0 Q-2 -.9 0 -8 Q2 -.9 14 0 Q2 .9 0 8 Q-2 .9 -14 0 Z"/>
+  </defs>
+
+  <!-- ===== REQUIRED TARGET ANCHORS BEFORE RENDERED ELEMENTS ===== -->
+  <g id="day"/><g id="live"/><g id="night"/><g id="night-live"/>
+
+  <!-- ===== LAYER 1: ATMOSPHERIC SKY BACKDROP ===== -->
+  <rect class="day" width="1920" height="1200" fill="url(#sky-day)"/>
+  <rect class="night" width="1920" height="1200" fill="url(#sky-night)"/>
+
+  <!-- ===== MAIN INTERACTIVE SCENE ===== -->
+  <g class="scene">
+
+    <!-- CELESTIAL SUN / MOON &amp; TWILIGHT STARS -->
+    <g class="celestial-wrap">
+      <!-- Day Sun Bloom, Diagonal Shinkai Light Shafts &amp; Cinema Bokeh -->
+      <g class="day">
+        <circle cx="1445" cy="205" r="350" fill="url(#sun-bloom)"/>
+        <circle cx="1445" cy="205" r="36" fill="#ffffff" opacity=".90"/>
+        <polygon points="1370,130 1495,130 1090,940 910,940" fill="url(#sun-ray)" opacity=".36"/>
+        <polygon points="1455,155 1545,155 1290,920 1180,920" fill="url(#sun-ray)" opacity=".26"/>
+        <circle cx="1290" cy="318" r="18" fill="#ffffff" opacity=".20"/>
+        <circle cx="1225" cy="378" r="10" fill="#fce7f3" opacity=".28"/>
+        <circle cx="1174" cy="424" r="24" fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".18"/>
+      </g>
+
+      <!-- Night Crescent Moon &amp; Halo -->
+      <g class="night">
+        <circle cx="1445" cy="205" r="240" fill="url(#moon-halo)"/>
+        <circle cx="1445" cy="205" r="82" fill="url(#moon-halo)" opacity=".88"/>
+        <path d="M1454 166 A39 39 0 1 0 1482 224 A31 31 0 1 1 1454 166 Z" fill="#fef9c3"/>
+        <path d="M1454 166 A39 39 0 1 0 1482 224 A31 31 0 1 1 1454 166 Z" fill="#ffffff" opacity=".32" transform="translate(-1,-1)"/>
+      </g>
+    </g>
+
+    <!-- Night Starfield (twinkles gently in #night-live) -->
+    <g class="night">
+      <g class="star-a" transform="translate(1514.4,32.4)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fffbeb" transform="scale(0.6)" opacity="0.9"/></g>
+      <circle class="star-b" cx="1373.8" cy="148.1" r="2.1" fill="#e0f2fe" opacity="0.6"/>
+      <circle class="star-c" cx="1203.3" cy="131.9" r="1.5" fill="#fce7f3" opacity="0.4"/>
+      <circle class="star-a" cx="631.4" cy="511" r="1.6" fill="#ede9fe" opacity="0.7"/>
+      <circle class="star-b" cx="1458.5" cy="332.1" r="1" fill="#fffbeb" opacity="0.7"/>
+      <circle class="star-c" cx="1550.1" cy="195.5" r="1.5" fill="#e0f2fe" opacity="0.6"/>
+      <g class="star-a" transform="translate(1168.1,127.3)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fce7f3" transform="scale(0.8)" opacity="0.9"/></g>
+      <circle class="star-b" cx="813.5" cy="384.3" r="1.3" fill="#ede9fe" opacity="0.6"/>
+      <circle class="star-c" cx="1755.2" cy="281.9" r="1.9" fill="#fffbeb" opacity="0.4"/>
+      <circle class="star-a" cx="1620" cy="554.7" r="1.9" fill="#e0f2fe" opacity="0.8"/>
+      <circle class="star-b" cx="1768.3" cy="225.8" r="2" fill="#fce7f3" opacity="0.9"/>
+      <circle class="star-c" cx="1025.1" cy="297.4" r="2.2" fill="#ede9fe" opacity="0.9"/>
+      <g class="star-a" transform="translate(1323.4,321.5)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fffbeb" transform="scale(0.8)" opacity="0.9"/></g>
+      <circle class="star-b" cx="669.8" cy="302.1" r="1.8" fill="#e0f2fe" opacity="0.8"/>
+      <circle class="star-c" cx="1822.7" cy="554.7" r="1.7" fill="#fce7f3" opacity="0.4"/>
+      <circle class="star-a" cx="141.1" cy="86.9" r="1" fill="#ede9fe" opacity="0.5"/>
+      <circle class="star-b" cx="510.3" cy="492.5" r="1.6" fill="#fffbeb" opacity="0.9"/>
+      <circle class="star-c" cx="1882.5" cy="492.2" r="1.9" fill="#e0f2fe" opacity="0.6"/>
+      <g class="star-a" transform="translate(272.3,128.2)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fce7f3" transform="scale(0.7)" opacity="0.8"/></g>
+      <circle class="star-b" cx="78.3" cy="373.7" r="1.9" fill="#ede9fe" opacity="0.7"/>
+      <circle class="star-c" cx="1077" cy="465.7" r="1.5" fill="#fffbeb" opacity="0.8"/>
+      <circle class="star-a" cx="1154.3" cy="26.3" r="1.1" fill="#e0f2fe" opacity="0.5"/>
+      <circle class="star-b" cx="1351.9" cy="138.2" r="1.8" fill="#fce7f3" opacity="0.6"/>
+      <circle class="star-c" cx="1768.4" cy="90.8" r="1.9" fill="#ede9fe" opacity="0.6"/>
+      <g class="star-a" transform="translate(1229.9,265.8)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fffbeb" transform="scale(0.6)" opacity="0.8"/></g>
+      <circle class="star-b" cx="1561.2" cy="509" r="1" fill="#e0f2fe" opacity="0.7"/>
+      <circle class="star-c" cx="292.2" cy="121.4" r="1.8" fill="#fce7f3" opacity="0.5"/>
+      <circle class="star-a" cx="168.8" cy="168.1" r="1.8" fill="#ede9fe" opacity="0.5"/>
+      <circle class="star-b" cx="287.9" cy="52.9" r="1.6" fill="#fffbeb" opacity="0.5"/>
+      <circle class="star-c" cx="339.2" cy="183.5" r="1.2" fill="#e0f2fe" opacity="0.7"/>
+      <g class="star-a" transform="translate(945.6,124.9)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fce7f3" transform="scale(0.6)" opacity="0.7"/></g>
+      <circle class="star-b" cx="1602.7" cy="352.1" r="1.4" fill="#ede9fe" opacity="0.6"/>
+      <circle class="star-c" cx="85.5" cy="501.8" r="1.2" fill="#fffbeb" opacity="0.7"/>
+      <circle class="star-a" cx="1156.9" cy="322.4" r="1.5" fill="#e0f2fe" opacity="0.8"/>
+      <circle class="star-b" cx="800.1" cy="40.7" r="2" fill="#fce7f3" opacity="0.5"/>
+      <circle class="star-c" cx="46.9" cy="430.9" r="2" fill="#ede9fe" opacity="0.7"/>
+      <g class="star-a" transform="translate(705.8,334.6)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fffbeb" transform="scale(0.8)" opacity="0.8"/></g>
+      <circle class="star-b" cx="289.4" cy="345.5" r="1.1" fill="#e0f2fe" opacity="0.4"/>
+      <circle class="star-c" cx="1359.8" cy="409.1" r="1.5" fill="#fce7f3" opacity="0.5"/>
+      <circle class="star-a" cx="1047.1" cy="114.1" r="1.5" fill="#ede9fe" opacity="0.7"/>
+      <circle class="star-b" cx="250.7" cy="104.8" r="1.3" fill="#fffbeb" opacity="0.8"/>
+      <circle class="star-c" cx="689.3" cy="103.7" r="2.1" fill="#e0f2fe" opacity="0.7"/>
+      <g class="star-a" transform="translate(346.1,379.5)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fce7f3" transform="scale(1)" opacity="0.9"/></g>
+      <circle class="star-b" cx="571.9" cy="152.3" r="1.2" fill="#ede9fe" opacity="0.7"/>
+      <circle class="star-c" cx="1000.4" cy="275.5" r="2.2" fill="#fffbeb" opacity="0.9"/>
+      <circle class="star-a" cx="1666.5" cy="145.2" r="1.5" fill="#e0f2fe" opacity="0.4"/>
+      <circle class="star-b" cx="746.6" cy="183.2" r="1" fill="#fce7f3" opacity="0.7"/>
+      <circle class="star-c" cx="280.4" cy="517.2" r="2.2" fill="#ede9fe" opacity="0.9"/>
+      <g class="star-a" transform="translate(1139.8,367.3)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fffbeb" transform="scale(0.6)" opacity="0.9"/></g>
+      <circle class="star-b" cx="630" cy="513.4" r="1" fill="#e0f2fe" opacity="0.5"/>
+      <circle class="star-c" cx="675.9" cy="25.1" r="1.6" fill="#fce7f3" opacity="0.9"/>
+      <circle class="star-a" cx="1525.2" cy="182.9" r="2" fill="#ede9fe" opacity="0.6"/>
+      <circle class="star-b" cx="190.3" cy="317.5" r="1" fill="#fffbeb" opacity="0.4"/>
+      <circle class="star-c" cx="1728.3" cy="322.8" r="1.3" fill="#e0f2fe" opacity="0.6"/>
+      <g class="star-a" transform="translate(419.1,207.4)"><path d="M0 -8 Q0.8 -1 8 0 Q0.8 1 0 8 Q-0.8 1 -8 0 Q-0.8 -1 0 -8 Z" fill="#fce7f3" transform="scale(0.8)" opacity="0.8"/></g>
+      <circle class="star-b" cx="1264.4" cy="295.5" r="1.7" fill="#ede9fe" opacity="0.6"/>
+      <circle class="star-c" cx="1540" cy="33" r="1.6" fill="#fffbeb" opacity="0.8"/>
+      <circle class="star-a" cx="874.5" cy="87.8" r="1" fill="#e0f2fe" opacity="0.6"/>
+    </g>
+
+    <!-- ===== LAYER 2: SHINKAI VOLUMETRIC CUMULUS CLOUDS (FLANKING CLEAR CENTER) ===== -->
+    <!-- Day Cumulus Cloud Banks &amp; High Cirrus -->
+    <g class="day">
+      <g class="cloud-drift-slower" opacity=".54" filter="url(#soft-feather)">
+        <path d="M470 205 Q640 182 830 198 Q710 214 520 218 Z" fill="#ffffff"/>
+        <path d="M975 250 Q1140 230 1310 242 Q1180 258 1015 260 Z" fill="#ffffff" opacity=".82"/>
+        <path d="M675 312 Q840 294 995 306 Q875 318 705 320 Z" fill="#ffffff" opacity=".66"/>
+      </g>
+
+      <!-- Left Volumetric Cumulus Bank -->
+      <g class="cloud-drift-slow">
+        <path d="M-90 775 L-90 542 C-20 502 42 518 74 552 C106 488 186 468 248 514 C290 482 362 490 390 544 C438 530 494 562 506 612 C552 614 588 652 590 706 L590 775 Z" fill="url(#cloud-day-top)"/>
+        <path d="M-80 775 C-10 660 66 614 148 626 C188 574 274 564 330 606 C384 586 456 610 486 664 C532 666 574 704 590 775 Z" fill="url(#cloud-day-mid)"/>
+        <path d="M-60 775 C10 726 76 704 148 708 C186 672 264 662 318 694 C368 674 440 688 474 724 C518 716 560 738 586 775 Z" fill="url(#cloud-day-shadow)"/>
+      </g>
+
+      <!-- Right Towering Shinkai Cumulus Bank -->
+      <g class="cloud-drift-slower">
+        <path d="M1255 770 C1270 704 1324 666 1384 670 C1412 604 1486 568 1556 594 C1588 508 1680 462 1766 500 C1816 452 1902 458 1958 510 L1995 538 L1995 770 Z" fill="url(#cloud-day-top)"/>
+        <path d="M1275 770 C1324 696 1396 672 1464 686 C1516 620 1608 590 1686 622 C1748 572 1844 576 1908 628 L1990 676 L1990 770 Z" fill="url(#cloud-day-mid)"/>
+        <path d="M1290 770 C1344 724 1412 712 1474 724 C1526 672 1612 652 1684 684 C1746 648 1836 654 1896 696 L1985 732 L1985 770 Z" fill="url(#cloud-day-shadow)"/>
+      </g>
+    </g>
+
+    <!-- Night Moonlit Evening Clouds (layered volumetric rim-light, zero harsh outlines!) -->
+    <g class="night">
+      <g class="cloud-drift-slow">
+        <path d="M-90 775 L-90 578 C-10 544 64 558 112 592 C158 544 244 540 296 582 C356 572 428 604 458 656 C514 664 558 704 572 775 Z" fill="url(#cloud-night-rim)"/>
+        <path d="M-90 775 L-90 618 C-10 588 74 596 134 628 C186 590 264 588 318 624 C382 618 446 654 480 712 L556 775 Z" fill="url(#cloud-night-deep)"/>
+      </g>
+      <g class="cloud-drift-slower">
+        <path d="M1288 770 C1310 712 1372 678 1434 684 C1472 620 1556 588 1626 610 C1670 538 1766 510 1848 544 C1902 518 1956 528 1995 562 L1995 770 Z" fill="url(#cloud-night-rim)"/>
+        <path d="M1318 770 C1364 714 1432 696 1492 706 C1542 648 1626 624 1698 648 C1758 594 1854 582 1924 618 L1995 654 L1995 770 Z" fill="url(#cloud-night-deep)"/>
+      </g>
+    </g>
+
+    <!-- ===== LAYER 3: LAYERED KYOTO WATERCOLOR RIDGES &amp; COASTAL SILHOUETTE ===== -->
+    <path class="day" d="M-40 870 L-40 726 C115 688 240 676 378 708 C515 740 638 778 784 788 C942 798 1086 756 1235 724 C1382 692 1524 654 1682 674 C1790 688 1868 712 1960 704 L1960 870 Z" fill="url(#ridge-far-day)"/>
+    <path class="night" d="M-40 870 L-40 726 C115 688 240 676 378 708 C515 740 638 778 784 788 C942 798 1086 756 1235 724 C1382 692 1524 654 1682 674 C1790 688 1868 712 1960 704 L1960 870 Z" fill="url(#ridge-far-night)"/>
+
+    <!-- Mid-Distance Kyoto Hills + Distant Five-Story Pagoda Silhouette -->
+    <g class="day">
+      <path d="M-40 878 L-40 756 C94 742 222 762 368 804 C490 838 618 854 745 868 L-40 878 Z" fill="url(#ridge-mid-day)"/>
+      <path d="M1110 872 C1256 848 1396 802 1538 764 C1662 732 1796 734 1960 756 L1960 878 Z" fill="url(#ridge-mid-day)"/>
+      <!-- Soft distant hillside sakura groves (feathered watercolor blossom washes) -->
+      <g filter="url(#soft-feather)">
+        <ellipse cx="184" cy="792" rx="76" ry="20" fill="#fbcfe8" opacity=".76"/>
+        <ellipse cx="322" cy="822" rx="64" ry="16" fill="#f9a8d4" opacity=".58"/>
+        <ellipse cx="1518" cy="792" rx="74" ry="19" fill="#fbcfe8" opacity=".78"/>
+        <ellipse cx="1645" cy="774" rx="88" ry="22" fill="#f9a8d4" opacity=".64"/>
+        <ellipse cx="1812" cy="778" rx="92" ry="20" fill="#fbcfe8" opacity=".72"/>
+      </g>
+      <!-- Delicate distant Kyoto Five-Story Pagoda silhouette on right hill -->
+      <g transform="translate(1672,764)" fill="#7da7ae" opacity=".82">
+        <rect x="-1.2" y="-44" width="2.4" height="12"/>
+        <path d="M-8 -30 Q0 -34 8 -30 L5 -26 H-5 Z"/>
+        <path d="M-11 -22 Q0 -26 11 -22 L7 -18 H-7 Z"/>
+        <path d="M-13 -14 Q0 -18 13 -14 L9 -10 H-9 Z"/>
+        <path d="M-15 -6 Q0 -10 15 -6 L11 -2 H-11 Z"/>
+        <path d="M-18 2 Q0 -2 18 2 L13 6 H-13 Z"/>
+        <rect x="-8" y="6" width="16" height="12"/>
+      </g>
+    </g>
+
+    <g class="night">
+      <path d="M-40 878 L-40 756 C94 742 222 762 368 804 C490 838 618 854 745 868 L-40 878 Z" fill="url(#ridge-mid-night)"/>
+      <path d="M1110 872 C1256 848 1396 802 1538 764 C1662 732 1796 734 1960 756 L1960 878 Z" fill="url(#ridge-mid-night)"/>
+      <g transform="translate(1672,764)" fill="#16112b">
+        <rect x="-1.2" y="-44" width="2.4" height="12"/>
+        <path d="M-8 -30 Q0 -34 8 -30 L5 -26 H-5 Z"/>
+        <path d="M-11 -22 Q0 -26 11 -22 L7 -18 H-7 Z"/>
+        <path d="M-13 -14 Q0 -18 13 -14 L9 -10 H-9 Z"/>
+        <path d="M-15 -6 Q0 -10 15 -6 L11 -2 H-11 Z"/>
+        <path d="M-18 2 Q0 -2 18 2 L13 6 H-13 Z"/>
+        <rect x="-8" y="6" width="16" height="12"/>
+      </g>
+      <rect x="1455" y="818" width="3.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.6"/>
+      <rect x="1478" y="822" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.7"/>
+      <rect x="1502" y="812" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.9"/>
+      <rect x="1526" y="825" width="2.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.8"/>
+      <rect x="1548" y="816" width="3.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.6"/>
+      <rect x="1572" y="808" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.7"/>
+      <rect x="1594" y="822" width="2.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.9"/>
+      <rect x="1618" y="802" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.7"/>
+      <rect x="1642" y="795" width="3.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.9"/>
+      <rect x="1660" y="812" width="2.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.8"/>
+      <rect x="1686" y="805" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.6"/>
+      <rect x="1714" y="816" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.8"/>
+      <rect x="1742" y="802" width="3.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.6"/>
+      <rect x="1768" y="814" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.6"/>
+      <rect x="1796" y="806" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.8"/>
+      <rect x="1824" y="818" width="2.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.8"/>
+      <rect x="1852" y="812" width="3.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.7"/>
+      <rect x="145" y="814" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.9"/>
+      <rect x="176" y="820" width="2.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.7"/>
+      <rect x="212" y="812" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.7"/>
+      <rect x="248" y="826" width="3.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.6"/>
+      <rect x="294" y="822" width="2.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.7"/>
+      <rect x="338" y="830" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.6"/>
+      <rect x="382" y="836" width="2.2" height="2.2" rx="0.8" fill="#fde68a" opacity="0.6"/>
+      <rect x="416" y="842" width="3.2" height="2.2" rx="0.8" fill="#f9a8d4" opacity="0.6"/>
+      <ellipse cx="1672" cy="762" rx="34" ry="26" fill="url(#lantern-halo-small)" opacity="0.58"/>
+    </g>
+
+    <!-- ===== LAYER 4: SPARKLING SPRING BAY / RIVER &amp; PAINTERLY WATER REFLECTIONS ===== -->
+    <rect class="day" x="0" y="866" width="1920" height="334" fill="url(#water-day)"/>
+    <rect class="night" x="0" y="866" width="1920" height="334" fill="url(#water-night)"/>
+
+    <!-- Day Water Reflections &amp; Shimmering Sun Glints -->
+    <g class="day">
+      <!-- Soft blurred ambient sky, sun &amp; cherry-blossom reflections -->
+      <g filter="url(#water-blur)">
+        <ellipse cx="1445" cy="968" rx="260" ry="38" fill="#ffffff" opacity=".52"/>
+        <ellipse cx="1445" cy="1054" rx="340" ry="44" fill="#fff5f9" opacity=".46"/>
+        <ellipse cx="120" cy="996" rx="210" ry="26" fill="#fbcfe8" opacity=".42"/>
+        <ellipse cx="145" cy="1030" rx="165" ry="18" fill="#f9a8d4" opacity=".24"/>
+        <ellipse cx="1800" cy="996" rx="220" ry="26" fill="#fbcfe8" opacity=".42"/>
+        <ellipse cx="1775" cy="1030" rx="170" ry="18" fill="#f9a8d4" opacity=".24"/>
+        <g fill="#8ab3d4" opacity=".24">
+          <path d="M-16 980 H16 L23 1050 H-23 Z"/>
+      <path d="M176 980 H208 L215 1050 H169 Z"/>
+      <path d="M368 980 H400 L407 1050 H361 Z"/>
+      <path d="M560 980 H592 L599 1050 H553 Z"/>
+      <path d="M752 980 H784 L791 1050 H745 Z"/>
+      <path d="M944 980 H976 L983 1050 H937 Z"/>
+      <path d="M1136 980 H1168 L1175 1050 H1129 Z"/>
+      <path d="M1328 980 H1360 L1367 1050 H1321 Z"/>
+      <path d="M1520 980 H1552 L1559 1050 H1513 Z"/>
+      <path d="M1712 980 H1744 L1751 1050 H1705 Z"/>
+      <path d="M1904 980 H1936 L1943 1050 H1897 Z"/>
+        </g>
+      </g>
+      <!-- Animated horizontal sunlit water shimmers -->
+      <g class="shimmer-a" fill="#ffffff" opacity=".82">
+        <rect x="420" y="998" width="128" height="2.8" rx="1.4"/>
+        <rect x="860" y="1018" width="164" height="3" rx="1.5"/>
+        <rect x="1310" y="994" width="190" height="3.2" rx="1.6"/>
+        <rect x="1360" y="1034" width="142" height="2.8" rx="1.4"/>
+        <rect x="1080" y="1082" width="175" height="3" rx="1.5"/>
+        <rect x="240" y="1074" width="118" height="2.6" rx="1.3"/>
+      </g>
+      <g class="shimmer-b" fill="#fff1f7" opacity=".86">
+        <rect x="595" y="1048" width="152" height="3" rx="1.5"/>
+        <rect x="1195" y="1056" width="168" height="3.2" rx="1.6"/>
+        <rect x="1485" y="1076" width="136" height="2.8" rx="1.4"/>
+        <rect x="745" y="1118" width="196" height="3.2" rx="1.6"/>
+        <rect x="1335" y="1132" width="158" height="2.8" rx="1.4"/>
+        <rect x="330" y="1142" width="144" height="2.6" rx="1.3"/>
+      </g>
+      <g class="shimmer-c" fill="#ffffff">
+        <use href="#water-star" transform="translate(1392,1004) scale(.85)"/>
+        <use href="#water-star" transform="translate(1476,1046) scale(1.0)"/>
+        <use href="#water-star" transform="translate(1348,1084) scale(.72)"/>
+        <use href="#water-star" transform="translate(968,1028) scale(.68)"/>
+        <use href="#water-star" transform="translate(642,1062) scale(.62)"/>
+        <use href="#water-star" transform="translate(1158,1112) scale(.78)"/>
+      </g>
+    </g>
+
+    <!-- Night Water Reflections: Soft Tapered Moonlight Column, Lantern Glows &amp; Rippling Ribbons -->
+    <g class="night">
+      <!-- Blurred atmospheric mirror reflections (pier shadows, tapered moonlight column &amp; bank lantern blooms) -->
+      <g filter="url(#water-blur)">
+        <g fill="#080612" opacity=".58">
+          <path d="M-16 980 H16 L23 1050 H-23 Z"/>
+      <path d="M176 980 H208 L215 1050 H169 Z"/>
+      <path d="M368 980 H400 L407 1050 H361 Z"/>
+      <path d="M560 980 H592 L599 1050 H553 Z"/>
+      <path d="M752 980 H784 L791 1050 H745 Z"/>
+      <path d="M944 980 H976 L983 1050 H937 Z"/>
+      <path d="M1136 980 H1168 L1175 1050 H1129 Z"/>
+      <path d="M1328 980 H1360 L1367 1050 H1321 Z"/>
+      <path d="M1520 980 H1552 L1559 1050 H1513 Z"/>
+      <path d="M1712 980 H1744 L1751 1050 H1705 Z"/>
+      <path d="M1904 980 H1936 L1943 1050 H1897 Z"/>
+        </g>
+        <!-- Soft tapered vertical moonlight reflection column under x=1445 -->
+        <ellipse cx="1445" cy="1002" rx="112" ry="18" fill="#fef3c7" opacity=".26"/>
+        <ellipse cx="1442" cy="1036" rx="92" ry="20" fill="#fde68a" opacity=".20"/>
+        <ellipse cx="1448" cy="1078" rx="76" ry="22" fill="#c4b5fd" opacity=".17"/>
+        <ellipse cx="1443" cy="1126" rx="58" ry="22" fill="#a78bfa" opacity=".13"/>
+        <!-- Soft warm lantern glow reflections on water near both embankments -->
+        <ellipse cx="110" cy="1004" rx="78" ry="16" fill="#f472b6" opacity=".32"/>
+        <ellipse cx="118" cy="1026" rx="58" ry="13" fill="#fbbf24" opacity=".22"/>
+        <ellipse cx="228" cy="1004" rx="48" ry="12" fill="#fbbf24" opacity=".24"/>
+        <ellipse cx="1698" cy="1004" rx="52" ry="12" fill="#fbbf24" opacity=".26"/>
+        <ellipse cx="1822" cy="1004" rx="82" ry="16" fill="#f472b6" opacity=".34"/>
+        <ellipse cx="1814" cy="1026" rx="60" ry="13" fill="#fbbf24" opacity=".22"/>
+      </g>
+      <!-- Delicate fine horizontal moon-ripple threads -->
+      <g class="shimmer-a">
+        <rect x="1396" y="1002" width="96" height="2.6" rx="1.3" fill="#fef3c7" opacity=".52"/>
+        <rect x="1384" y="1018" width="118" height="2.2" rx="1.1" fill="#fde68a" opacity=".42"/>
+        <rect x="1408" y="1036" width="76" height="2" rx="1" fill="#c4b5fd" opacity=".38"/>
+        <rect x="1390" y="1056" width="108" height="2.2" rx="1.1" fill="#fde68a" opacity=".34"/>
+        <rect x="1414" y="1080" width="64" height="1.8" rx=".9" fill="#c4b5fd" opacity=".30"/>
+        <rect x="1386" y="1106" width="114" height="2" rx="1" fill="#fef3c7" opacity=".26"/>
+        <rect x="1404" y="1136" width="84" height="1.8" rx=".9" fill="#c4b5fd" opacity=".22"/>
+      </g>
+      <g class="shimmer-b">
+        <rect x="86" y="1012" width="56" height="2" rx="1" fill="#f9a8d4" opacity=".42"/>
+        <rect x="1792" y="1014" width="62" height="2" rx="1" fill="#f9a8d4" opacity=".44"/>
+        <rect x="520" y="1036" width="118" height="2" rx="1" fill="#a78bfa" opacity=".28"/>
+        <rect x="920" y="1066" width="146" height="2" rx="1" fill="#f472b6" opacity=".24"/>
+        <rect x="1160" y="1026" width="128" height="2" rx="1" fill="#fde68a" opacity=".26"/>
+      </g>
+      <g class="shimmer-c" fill="#fef9c3">
+        <use href="#water-star" transform="translate(1442,1008) scale(.76)"/>
+        <use href="#water-star" transform="translate(1468,1062) scale(.62)"/>
+        <use href="#water-star" transform="translate(1424,1112) scale(.54)"/>
+        <use href="#water-star" transform="translate(1820,1020) scale(.50)" fill="#f9a8d4"/>
+      </g>
+    </g>
+
+    <!-- ===== LAYER 5: NEAR COASTAL EMBANKMENTS &amp; RIVERSIDE SAKURA GROVES ===== -->
+    <g>
+      <g filter="url(#soft-feather)">
+        <path d="M99.1 822 Q113.4 841.3 82.1 850 Q83.2 876 50.1 875.3 Q24 884.4 -2.6 876.3 Q-35.4 876.2 -36 850.9 Q-64 841 -54.6 822 Q-62.9 803.3 -47.5 787.6 Q-29.7 773 3.1 779.4 Q24 757.5 45.2 778.8 Q84.5 766.8 79.9 795.1 Q116.2 802.1 99.1 822 Z" class="grove-back"/>
+        <path d="M161.9 834 Q174.6 850.7 147.3 858.4 Q146.5 879.5 118.1 878.4 Q96 893 73.6 879.1 Q42.7 882 42.6 859.4 Q15.1 851.2 25.5 834 Q12 816.1 46.7 810.6 Q45.4 788.4 73 787.7 Q96 778.9 118.5 788.8 Q147.5 787.7 160 803.6 Q181 815.9 161.9 834 Z" class="grove-back"/>
+        <path d="M224.9 844 Q241.1 859.3 224.2 870.3 Q212.8 883.6 187.6 882.7 Q168 891.3 146.6 886.4 Q123.8 883.1 125.2 864 Q94.3 859.4 99.9 844 Q95.1 828.8 114.9 819.2 Q124.7 805.7 147.8 804 Q168 792.9 187.6 805.2 Q210.9 806 212.4 823.3 Q241.8 828.6 224.9 844 Z" class="grove-back"/>
+        <path d="M290.9 856 Q294.1 868.8 274.7 875.4 Q272.3 890.5 249.1 886.4 Q234 898.7 219.7 884.8 Q196.3 889.9 194.5 874.8 Q171.9 869.2 179 856 Q172.2 842.9 194.5 837.2 Q196.1 821.8 216.9 821.7 Q234 816 248.5 826.9 Q270.3 823.3 280.6 833.9 Q290.3 844 290.9 856 Z" class="grove-back"/>
+        <path d="M332.2 868 Q339.2 878 325.6 884 Q319.7 892.9 303.3 890.8 Q292 897.8 281.3 889.5 Q265.1 892.2 264.7 881 Q247.5 877.5 250.3 868 Q249 858.9 264.3 854.8 Q263.4 842.2 280.7 845.3 Q292 837.8 303.4 845.1 Q321.6 841.4 324 852.8 Q334.8 858.9 332.2 868 Z" class="grove-back"/>
+        <path d="M1680.1 864 Q1686.5 874.8 1672.6 881.9 Q1664.7 891.3 1645.5 889.2 Q1632 899.3 1618.5 889.3 Q1600 890.7 1597 879.4 Q1577.1 874.8 1592.8 864 Q1576.5 853 1595.5 847.9 Q1599.6 836.9 1619.9 841.4 Q1632 830.5 1645.9 838 Q1663.2 838 1668.5 847.9 Q1682.1 854.1 1680.1 864 Z" class="grove-back"/>
+        <path d="M1765.7 848 Q1770.2 862.4 1754.2 872.8 Q1742.5 884.9 1717 881.1 Q1700 892 1683.6 879.9 Q1658.7 883.9 1658.2 867.1 Q1628.1 862.7 1636.1 848 Q1628.7 833.4 1654.8 827.3 Q1658.8 812.3 1680.2 809.5 Q1700 802.8 1716.8 815.4 Q1744.8 809.1 1754 823.3 Q1770.6 833.5 1765.7 848 Z" class="grove-back"/>
+        <path d="M1841.2 836 Q1855.7 852.5 1834.3 862.8 Q1829.8 882.6 1798.8 877.9 Q1778 893.1 1754.7 883 Q1729.2 879.9 1723.2 862.1 Q1691.3 854.4 1717 836 Q1691.9 817.7 1726.5 811.5 Q1728.3 791.3 1754.4 788.5 Q1778 778.5 1798 795.7 Q1832.2 787.2 1833.8 809.5 Q1860.5 818.5 1841.2 836 Z" class="grove-back"/>
+        <path d="M1943.1 822 Q1943.7 840.1 1919.2 851.2 Q1911.6 870.7 1878.5 866.1 Q1856 883.6 1828.7 875.4 Q1797.8 873 1794.3 850.5 Q1761.2 841.6 1771.2 822 Q1759.8 802.1 1796.1 794.3 Q1795.9 769.4 1834.7 780.4 Q1856 756.9 1878.8 777.3 Q1912.8 772.2 1912.1 796.1 Q1950.2 802.5 1943.1 822 Z" class="grove-back"/>
+        <path d="M1986.6 816 Q2001.5 833.3 1969.1 839.3 Q1973.2 863.9 1938.7 853.6 Q1920 872.4 1895.5 865.3 Q1871.2 859.9 1869.7 839.9 Q1833.1 834.5 1851.4 816 Q1838.8 798.8 1856.6 785.9 Q1871.7 772.5 1900.9 777.6 Q1920 761.9 1940.4 775 Q1970.2 770.8 1975.8 789.5 Q2007 797.5 1986.6 816 Z" class="grove-back"/>
+      </g>
+      <path d="M37.4 888 Q39 865 41 842 M40 854 L31 844 M40 856 L50 845" class="grove-trunk"/>
+      <path d="M101.4 890 Q103 869 105 848 M104 860 L95 850 M104 862 L114 851" class="grove-trunk"/>
+      <path d="M169.4 892 Q171 873 173 854 M172 866 L163 856 M172 868 L182 857" class="grove-trunk"/>
+      <path d="M233.4 892 Q235 879 237 866 M236 878 L227 868 M236 880 L246 869" class="grove-trunk"/>
+      <path d="M1637.4 892 Q1639 880 1641 868 M1640 880 L1631 870 M1640 882 L1650 871" class="grove-trunk"/>
+      <path d="M1707.4 890 Q1709 872 1711 854 M1710 866 L1701 856 M1710 868 L1720 857" class="grove-trunk"/>
+      <path d="M1783.4 888 Q1785 866 1787 844 M1786 856 L1777 846 M1786 858 L1796 847" class="grove-trunk"/>
+      <path d="M1861.4 886 Q1863 860 1865 834 M1864 846 L1855 836 M1864 848 L1874 837" class="grove-trunk"/>
+      <path d="M95.8 819 Q94 835.4 78.2 848.3 Q64.3 864 34.9 858.8 Q10.5 868.4 -5.5 851.9 Q-33.3 850 -43.4 834.8 Q-55 819 -30.7 806.2 Q-33.9 787.7 -10.2 780.8 Q9.9 767.6 34.6 780.3 Q63.2 775.2 76.6 790.5 Q99.1 801.4 95.8 819 Z" class="grove-mid"/>
+      <path d="M69.9 810 Q77.6 823.3 55.1 828.3 Q41.6 839.5 20.7 833.4 Q-2 833.1 -8.1 820.6 Q-18.6 810 -3.4 800.7 Q-2.4 786.5 19.8 784.3 Q42.1 779.2 54.8 791.9 Q76.4 797 69.9 810 Z" class="grove-lit"/>
+      <path d="M160.5 831 Q160.3 845.9 140.7 854.8 Q130.4 868.9 107 870.6 Q84.4 872.8 69.8 859.8 Q40.3 860.7 35.6 845 Q25.2 831 38.9 817.8 Q44.7 803.6 68.4 800.6 Q83.8 787.1 106.6 792.7 Q130.5 793 134 810.7 Q165.1 815 160.5 831 Z" class="grove-mid"/>
+      <path d="M138.6 823.4 Q140.5 834.2 123.5 839.4 Q110.9 847.4 92.4 845.7 Q71.9 844.5 67 832.9 Q55.5 823.4 70.4 815 Q74.4 804.2 92.5 801.6 Q111 799.1 122.7 808.1 Q140.3 812.7 138.6 823.4 Z" class="grove-lit"/>
+      <path d="M214.4 841 Q226.6 854.3 208.4 862.2 Q198.3 873.8 177.8 875.8 Q157.3 879 140.6 870.6 Q118.9 866.7 122 851.5 Q103.8 841 127.6 831.8 Q120.7 816.2 142.7 813.6 Q157.8 805 175.7 813.9 Q197.9 808.7 209.6 819.2 Q222.5 828.6 214.4 841 Z" class="grove-mid"/>
+      <path d="M200.8 834.9 Q210.7 845.2 193.7 849.7 Q181.5 856.8 164.9 853.9 Q146.5 853.3 141.3 843.4 Q134.2 834.9 141 826.3 Q148.6 818 164.6 815.1 Q181.5 813.1 192.2 821.1 Q209.9 824.8 200.8 834.9 Z" class="grove-lit"/>
+      <path d="M275.3 853 Q281 863.9 264.3 869.2 Q259.1 880.7 240.1 875.1 Q224.8 886.1 211.8 877.5 Q195.4 873.6 197.2 861.5 Q180.6 853 198.6 844.8 Q194.9 832.1 211.7 828.4 Q225.6 822.7 241.8 824.7 Q258.8 825.7 264.7 836.6 Q280.9 842.1 275.3 853 Z" class="grove-mid"/>
+      <path d="M265.8 848.3 Q267.7 856.5 253.3 859.4 Q245.6 867.7 231.7 863.7 Q216.4 863.7 210.9 855.7 Q203.2 848.3 211 840.9 Q217.4 833.7 232 833.6 Q245.3 829.7 252.6 837.7 Q269.7 839.6 265.8 848.3 Z" class="grove-lit"/>
+      <path d="M323.7 865 Q327.4 873.2 316.9 878.3 Q310 884.8 296.7 882.1 Q285.2 889.4 276.9 881.6 Q264.1 879.9 263.1 871.7 Q252.1 865 260.1 857.6 Q263 849.5 278.1 849.7 Q285.1 840.3 297.3 846 Q310.3 844.9 313.2 853.7 Q329.3 856.4 323.7 865 Z" class="grove-mid"/>
+      <path d="M316.9 862.2 Q317.6 868.5 307.1 871 Q300.5 876.3 290.9 872.2 Q279.6 873.2 279.1 866.6 Q268.5 862.2 277.9 857.6 Q278.6 850.6 290.1 850.3 Q300.3 848.5 307.2 853.4 Q318.6 855.7 316.9 862.2 Z" class="grove-lit"/>
+      <path d="M1669.8 861 Q1672.9 869.8 1661.7 875.7 Q1655 884.5 1638.8 883.9 Q1624.3 886.9 1612.4 881 Q1597.6 878 1598.8 868.1 Q1588.7 861 1598.7 853.8 Q1598 844.1 1614.7 843.3 Q1624.5 835.8 1639.1 837.4 Q1655.4 837.1 1657.2 848.5 Q1676.3 851.5 1669.8 861 Z" class="grove-mid"/>
+      <path d="M1656.5 857.8 Q1660.8 864.3 1650.5 867.8 Q1641.5 872.1 1629.8 870.8 Q1617 870 1616.6 862.6 Q1606.1 857.8 1611.5 851.7 Q1617.8 846.1 1629.5 844.1 Q1641.8 842.8 1650.4 847.8 Q1660.4 851.4 1656.5 857.8 Z" class="grove-lit"/>
+      <path d="M1754.2 845 Q1753.1 856.9 1740.3 865.7 Q1730.9 877.8 1708 873 Q1689.2 882.7 1677.5 868.9 Q1657.1 867.1 1649.8 856.2 Q1641.7 845 1651.2 834.1 Q1656.8 822.8 1675.5 819 Q1689.3 807.8 1707.2 819.9 Q1728.3 814.9 1732.9 828.1 Q1755.5 832.6 1754.2 845 Z" class="grove-mid"/>
+      <path d="M1731.5 839.4 Q1740.6 848.9 1723.8 852.7 Q1713.4 860.9 1697.9 855.3 Q1680.9 855.7 1672.8 847.8 Q1666.4 839.4 1672.4 830.9 Q1680.4 822.7 1696.6 820.4 Q1713.1 818.6 1723.5 826.2 Q1741.3 829.6 1731.5 839.4 Z" class="grove-lit"/>
+      <path d="M1841.5 833 Q1845.4 848.6 1822.9 857 Q1813.5 872.1 1787 865.3 Q1765.7 877.4 1745.6 868.6 Q1727.1 860.1 1719.4 846.6 Q1706.2 833 1727.1 821.2 Q1726.4 805.5 1750.7 803 Q1765.6 788.1 1788.6 794.8 Q1812 795.6 1817.7 811.8 Q1841.9 818.2 1841.5 833 Z" class="grove-mid"/>
+      <path d="M1824 825.4 Q1824.5 836.8 1808.3 843.3 Q1793.2 850.3 1774.9 846.4 Q1754.5 846.1 1746.2 835.6 Q1736.4 825.4 1746.4 815.3 Q1755.4 805.4 1774.1 802.5 Q1793.7 799.4 1804.5 810.2 Q1826.1 813.7 1824 825.4 Z" class="grove-lit"/>
+      <path d="M1924.3 819 Q1932.9 836.3 1911.8 848 Q1896.4 862.3 1867.2 858.2 Q1843.2 864.1 1821.6 855.9 Q1797.4 849.4 1798.5 831.9 Q1776.3 819 1798.2 806 Q1794.3 787 1821.2 781.8 Q1841.4 767.8 1868.2 776.1 Q1895.3 776.9 1899.7 796.3 Q1934.4 801.3 1924.3 819 Z" class="grove-mid"/>
+      <path d="M1904.8 810.5 Q1910.5 823.5 1888.3 828.8 Q1873.3 838.2 1852.9 832.4 Q1828.4 833.9 1819.8 821.8 Q1812.9 810.5 1825.9 800.8 Q1828.9 787.5 1852 786.4 Q1872.9 783.8 1887.1 792.9 Q1909.1 797.8 1904.8 810.5 Z" class="grove-lit"/>
+      <path d="M1969.6 813 Q1983.3 827.6 1969.6 839.4 Q1954.2 850.7 1928.9 844.9 Q1907.3 858.9 1889 847.1 Q1865 842.4 1862.2 826.4 Q1849.3 813 1866.5 800.6 Q1866.9 784.7 1891 781 Q1907.3 767.3 1929.3 779.4 Q1957 772.2 1958.8 792.3 Q1989.2 797 1969.6 813 Z" class="grove-mid"/>
+      <path d="M1965.7 805.4 Q1968.5 817.3 1946.2 820.4 Q1935.9 832.1 1917.3 825.3 Q1895 827.2 1892.9 814.4 Q1881.3 805.4 1893.4 796.7 Q1895 783.7 1917.3 785.5 Q1935.3 780.4 1946.7 790.1 Q1967.3 793.9 1965.7 805.4 Z" class="grove-lit"/>
+    </g>
+    <path class="day" d="M-20 886 C75 866 196 868 334 892 L360 912 H-20 Z" fill="url(#bank-day)"/>
+    <path class="day" d="M1568 912 L1596 890 C1724 868 1842 864 1940 884 V912 Z" fill="url(#bank-day)"/>
+    <path class="night" d="M-20 886 C75 866 196 868 334 892 L360 912 H-20 Z" fill="url(#bank-night)"/>
+    <path class="night" d="M1568 912 L1596 890 C1724 868 1842 864 1940 884 V912 Z" fill="url(#bank-night)"/>
+
+    <!-- Riverside Festival Paper Lanterns (Night only) -->
+    <g class="night">
+      <g transform="translate(108,836)"><g class="lantern-sway sway-a" style="animation-delay:-0.8s"><line x1="0" y1="0" x2="0" y2="12" stroke="#392a54" stroke-width="1.4"/><g transform="translate(0,12) scale(0.4)"><use href="#yozakura-lantern"/></g></g></g>
+      <g transform="translate(228,850)"><g class="lantern-sway sway-b" style="animation-delay:-3.1s"><line x1="0" y1="0" x2="0" y2="10" stroke="#392a54" stroke-width="1.4"/><g transform="translate(0,10) scale(0.4)"><use href="#yozakura-lantern"/></g></g></g>
+      <g transform="translate(1698,846)"><g class="lantern-sway sway-a" style="animation-delay:-2.1s"><line x1="0" y1="0" x2="0" y2="10" stroke="#392a54" stroke-width="1.4"/><g transform="translate(0,10) scale(0.4)"><use href="#yozakura-lantern"/></g></g></g>
+      <g transform="translate(1822,832)"><g class="lantern-sway sway-b" style="animation-delay:-4.4s"><line x1="0" y1="0" x2="0" y2="12" stroke="#392a54" stroke-width="1.4"/><g transform="translate(0,12) scale(0.4)"><use href="#yozakura-lantern"/></g></g></g>
+    </g>
+
+    <!-- ===== LAYER 6: RAILWAY CATENARY POLES &amp; OVERHEAD WIRES ===== -->
+    <g class="catenary">
+      <path d="M-192 758 Q0 784 192 758 Q384 784 576 758 Q768 784 960 758 Q1152 784 1344 758 Q1536 784 1728 758 Q1920 784 2112 758" stroke-width="1.35" class="wire-main"/>
+      <path d="M-20 790 H1940" stroke-width="1.5" class="wire-main"/>
+      <path d="M0 771 V790 M61.4 769.7 V790 M122.9 765.7 V790 M261.1 765.7 V790 M322.6 769.7 V790 M384 771 V790 M445.4 769.7 V790 M506.9 765.7 V790 M645.1 765.7 V790 M706.6 769.7 V790 M768 771 V790 M829.4 769.7 V790 M890.9 765.7 V790 M1029.1 765.7 V790 M1090.6 769.7 V790 M1152 771 V790 M1213.4 769.7 V790 M1274.9 765.7 V790 M1413.1 765.7 V790 M1474.6 769.7 V790 M1536 771 V790 M1597.4 769.7 V790 M1658.9 765.7 V790 M1797.1 765.7 V790 M1858.6 769.7 V790 M1920 771 V790" stroke-width=".8" class="wire-sub"/>
+      <g transform="translate(192,0)"><path d="M-3.1 874 L-1.7 744 H1.7 L3.1 874 Z" class="pole-body"/><rect x="-4.5" y="865" width="9" height="9" rx="1" class="pole-base"/><line x1="-18" y1="758" x2="26" y2="758" stroke-width="2" class="pole-stroke"/><line x1="0" y1="780" x2="22" y2="758" stroke-width="1.35" class="pole-stroke"/><line x1="-14" y1="790" x2="18" y2="790" stroke-width="1.25" class="pole-stroke"/><circle cx="19" cy="758" r="2.1" class="insulator"/><circle cx="-13" cy="758" r="1.7" class="insulator"/></g>
+      <g transform="translate(576,0)"><path d="M-3.1 874 L-1.7 744 H1.7 L3.1 874 Z" class="pole-body"/><rect x="-4.5" y="865" width="9" height="9" rx="1" class="pole-base"/><line x1="-18" y1="758" x2="26" y2="758" stroke-width="2" class="pole-stroke"/><line x1="0" y1="780" x2="22" y2="758" stroke-width="1.35" class="pole-stroke"/><line x1="-14" y1="790" x2="18" y2="790" stroke-width="1.25" class="pole-stroke"/><circle cx="19" cy="758" r="2.1" class="insulator"/><circle cx="-13" cy="758" r="1.7" class="insulator"/></g>
+      <g transform="translate(960,0)"><path d="M-3.1 874 L-1.7 744 H1.7 L3.1 874 Z" class="pole-body"/><rect x="-4.5" y="865" width="9" height="9" rx="1" class="pole-base"/><line x1="-18" y1="758" x2="26" y2="758" stroke-width="2" class="pole-stroke"/><line x1="0" y1="780" x2="22" y2="758" stroke-width="1.35" class="pole-stroke"/><line x1="-14" y1="790" x2="18" y2="790" stroke-width="1.25" class="pole-stroke"/><circle cx="19" cy="758" r="2.1" class="insulator"/><circle cx="-13" cy="758" r="1.7" class="insulator"/></g>
+      <g transform="translate(1344,0)"><path d="M-3.1 874 L-1.7 744 H1.7 L3.1 874 Z" class="pole-body"/><rect x="-4.5" y="865" width="9" height="9" rx="1" class="pole-base"/><line x1="-18" y1="758" x2="26" y2="758" stroke-width="2" class="pole-stroke"/><line x1="0" y1="780" x2="22" y2="758" stroke-width="1.35" class="pole-stroke"/><line x1="-14" y1="790" x2="18" y2="790" stroke-width="1.25" class="pole-stroke"/><circle cx="19" cy="758" r="2.1" class="insulator"/><circle cx="-13" cy="758" r="1.7" class="insulator"/></g>
+      <g transform="translate(1728,0)"><path d="M-3.1 874 L-1.7 744 H1.7 L3.1 874 Z" class="pole-body"/><rect x="-4.5" y="865" width="9" height="9" rx="1" class="pole-base"/><line x1="-18" y1="758" x2="26" y2="758" stroke-width="2" class="pole-stroke"/><line x1="0" y1="780" x2="22" y2="758" stroke-width="1.35" class="pole-stroke"/><line x1="-14" y1="790" x2="18" y2="790" stroke-width="1.25" class="pole-stroke"/><circle cx="19" cy="758" r="2.1" class="insulator"/><circle cx="-13" cy="758" r="1.7" class="insulator"/></g>
+      <g transform="translate(1353, 796)"><rect x="-4" y="-12" width="8" height="20" rx="4" class="signal-box"/><circle cx="0" cy="-6" r="2.4" fill="#34d399"/><circle cx="0" cy="-6" r="10" fill="url(#mint-signal-glow)" class="night"/><circle cx="0" cy="2" r="1.9" fill="#3b3650" opacity="0.7"/></g>
+    </g>
+
+    <!-- ===== LAYER 7: HERO ANIMATED MINIATURE TWO-CAR SPRING TRAM ===== -->
+    <rect class="day" x="-20" y="871.5" width="1960" height="2.4" fill="#8b9ab4" opacity=".76"/>
+    <rect class="night" x="-20" y="871.5" width="1960" height="2.4" fill="#685b8e" opacity=".72"/>
+
+    <g class="tram-stage">
+      <g class="tram-runner">
+        <!-- Synchronized water reflection gliding directly beneath the tram -->
+        <g class="day" transform="translate(0, 1004)" filter="url(#water-blur)">
+          <ellipse cx="0" cy="0" rx="164" ry="16" fill="url(#tram-water-glow-day)"/>
+          <rect x="-112" y="-2" width="224" height="3.5" rx="1.7" fill="#ffffff" opacity=".52"/>
+        </g>
+        <g class="night" transform="translate(0, 1008)">
+          <g filter="url(#water-blur)">
+            <ellipse cx="14" cy="2" rx="192" ry="26" fill="url(#tram-water-glow-night)"/>
+          </g>
+          <rect x="-118" y="-4" width="236" height="3.4" rx="1.7" fill="#fbbf24" opacity=".52"/>
+          <rect x="-92" y="7" width="188" height="2.4" rx="1.2" fill="#fde68a" opacity=".34"/>
+          <rect x="-64" y="17" width="136" height="2" rx="1" fill="#f472b6" opacity=".26"/>
+        </g>
+
+        <!-- Two-Car Vintage-Modern Kyoto Spring Tram -->
+        <g class="tram-body-sway">
+          <!-- Night headlight beam &amp; warm parapet spill glow -->
+          <g class="night">
+            <polygon points="145,854 348,832 348,882 145,863" fill="url(#headlight-beam)"/>
+            <ellipse cx="146" cy="856" rx="10" ry="7" fill="#fef9c3" opacity=".82" filter="url(#glow-soft)"/>
+            <ellipse cx="0" cy="876" rx="146" ry="8" fill="#fbbf24" opacity=".22" filter="url(#glow-soft)"/>
+            <ellipse cx="-146" cy="856" rx="7" ry="6" fill="#fb7185" opacity=".70" filter="url(#glow-soft)"/>
+          </g>
+
+          <!-- Folding Diamond Pantograph (kisses contact wire at y=790) -->
+          <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+            <g class="day" stroke="#53637d">
+              <path d="M58 820 L46 806 L64 792 L82 806 L70 820" stroke-width="1.6"/>
+              <line x1="50" y1="791" x2="78" y2="791" stroke-width="2.2"/>
+              <rect x="55" y="819" width="18" height="3" rx="1" fill="#64748b" stroke="none"/>
+              <path d="M-84 820 L-70 813 L-56 820" stroke-width="1.4"/>
+            </g>
+            <g class="night" stroke="#9b8fc4">
+              <path d="M58 820 L46 806 L64 792 L82 806 L70 820" stroke-width="1.6"/>
+              <line x1="50" y1="791" x2="78" y2="791" stroke-width="2.2"/>
+              <rect x="55" y="819" width="18" height="3" rx="1" fill="#524678" stroke="none"/>
+              <path d="M-84 820 L-70 813 L-56 820" stroke-width="1.4"/>
+            </g>
+          </g>
+
+          <!-- Underframe bogies &amp; wheels -->
+          <g fill="#2b3346">
+            <rect x="-126" y="863" width="38" height="6" rx="2"/>
+            <rect x="-56" y="863" width="38" height="6" rx="2"/>
+            <rect x="18" y="863" width="38" height="6" rx="2"/>
+            <rect x="88" y="863" width="38" height="6" rx="2"/>
+            <circle cx="-116" cy="869.5" r="4.2"/><circle cx="-98" cy="869.5" r="4.2"/>
+            <circle cx="-46" cy="869.5" r="4.2"/><circle cx="-28" cy="869.5" r="4.2"/>
+            <circle cx="28" cy="869.5" r="4.2"/><circle cx="46" cy="869.5" r="4.2"/>
+            <circle cx="98" cy="869.5" r="4.2"/><circle cx="116" cy="869.5" r="4.2"/>
+          </g>
+          <!-- Flexible accordion gangway coupler -->
+          <rect x="-7" y="827" width="14" height="36" rx="2" fill="#3a3f54"/>
+          <line x1="-3" y1="828" x2="-3" y2="862" stroke="#5b627d" stroke-width="1.2"/>
+          <line x1="3" y1="828" x2="3" y2="862" stroke="#5b627d" stroke-width="1.2"/>
+
+          <!-- DAY TRAM LIVERY -->
+          <g class="day">
+            <rect x="-112" y="817" width="28" height="5" rx="2" fill="#e5e9f0"/>
+            <rect x="-46" y="817" width="26" height="5" rx="2" fill="#e5e9f0"/>
+            <rect x="18" y="817" width="26" height="5" rx="2" fill="#e5e9f0"/>
+            <rect x="92" y="817" width="24" height="5" rx="2" fill="#e5e9f0"/>
+
+            <path d="M-142 822 H-10 C-7 822 -6 824 -6 827 V864 H-146 V832 C-146 825 -144 822 -142 822 Z" fill="url(#tram-cream-day)"/>
+            <path d="M-146 847 H-6 V864 H-146 Z" fill="url(#tram-mint-day)"/>
+            <rect x="-146" y="845.2" width="140" height="2.8" fill="#ec4899"/>
+            <path d="M-143 823 Q-76 819 -7 823" fill="none" stroke="#cfd8e6" stroke-width="2.6"/>
+
+            <path d="M10 822 H140 C145 822 148 827 148 835 V864 H6 V827 C6 824 7 822 10 822 Z" fill="url(#tram-cream-day)"/>
+            <path d="M6 847 H148 V864 H6 Z" fill="url(#tram-mint-day)"/>
+            <rect x="6" y="845.2" width="142" height="2.8" fill="#ec4899"/>
+            <path d="M7 823 Q76 819 143 823" fill="none" stroke="#cfd8e6" stroke-width="2.6"/>
+
+            <g fill="url(#tram-glass-day)" stroke="#7c96b2" stroke-width=".9">
+              <rect x="-139" y="828" width="16" height="14" rx="2.5"/>
+              <rect x="-117" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="-87" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="-57" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="-27" y="828" width="16" height="14" rx="2.5"/>
+              <rect x="12" y="828" width="16" height="14" rx="2.5"/>
+              <rect x="34" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="64" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="94" y="828" width="24" height="14" rx="2.5"/>
+              <path d="M124 828 H141 C144 828 145 830 145 833 V842 H124 Z"/>
+            </g>
+            <g stroke="#ffffff" stroke-width="1.8" opacity=".64" stroke-linecap="round">
+              <line x1="-112" y1="840" x2="-102" y2="830"/>
+              <line x1="-82" y1="840" x2="-72" y2="830"/>
+              <line x1="-52" y1="840" x2="-42" y2="830"/>
+              <line x1="39" y1="840" x2="49" y2="830"/>
+              <line x1="69" y1="840" x2="79" y2="830"/>
+              <line x1="99" y1="840" x2="109" y2="830"/>
+            </g>
+            <line x1="-120" y1="827" x2="-120" y2="863" stroke="#94a3b8" stroke-width=".8"/>
+            <line x1="-30" y1="827" x2="-30" y2="863" stroke="#94a3b8" stroke-width=".8"/>
+            <line x1="31" y1="827" x2="31" y2="863" stroke="#94a3b8" stroke-width=".8"/>
+            <line x1="121" y1="827" x2="121" y2="863" stroke="#94a3b8" stroke-width=".8"/>
+            <circle cx="145" cy="856" r="2.6" fill="#fef3c7" stroke="#64748b" stroke-width=".8"/>
+            <circle cx="-144" cy="856" r="2.2" fill="#f43f5e"/>
+            <circle cx="76" cy="855.5" r="3.2" fill="#fce7f3" stroke="#ec4899" stroke-width=".8"/>
+            <circle cx="-76" cy="855.5" r="3.2" fill="#fce7f3" stroke="#ec4899" stroke-width=".8"/>
+          </g>
+
+          <!-- NIGHT TRAM LIVERY (Yozakura Edition) -->
+          <g class="night">
+            <rect x="-112" y="817" width="28" height="5" rx="2" fill="#352d52"/>
+            <rect x="-46" y="817" width="26" height="5" rx="2" fill="#352d52"/>
+            <rect x="18" y="817" width="26" height="5" rx="2" fill="#352d52"/>
+            <rect x="92" y="817" width="24" height="5" rx="2" fill="#352d52"/>
+
+            <path d="M-142 822 H-10 C-7 822 -6 824 -6 827 V864 H-146 V832 C-146 825 -144 822 -142 822 Z" fill="#2d264a"/>
+            <path d="M-146 847 H-6 V864 H-146 Z" fill="#1b3a44"/>
+            <rect x="-146" y="845.2" width="140" height="2.8" fill="#f472b6"/>
+
+            <path d="M10 822 H140 C145 822 148 827 148 835 V864 H6 V827 C6 824 7 822 10 822 Z" fill="#2d264a"/>
+            <path d="M6 847 H148 V864 H6 Z" fill="#1b3a44"/>
+            <rect x="6" y="845.2" width="142" height="2.8" fill="#f472b6"/>
+
+            <!-- Soft warm golden glow radiating from windows -->
+            <g filter="url(#glow-soft)" opacity=".34">
+              <rect x="-136" y="827" width="124" height="16" rx="6" fill="#fbbf24"/>
+              <rect x="12" y="827" width="132" height="16" rx="6" fill="#fbbf24"/>
+            </g>
+
+            <g fill="url(#tram-win-night)" stroke="#4c3d6e" stroke-width=".8">
+              <rect x="-139" y="828" width="16" height="14" rx="2.5"/>
+              <rect x="-117" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="-87" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="-57" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="-27" y="828" width="16" height="14" rx="2.5"/>
+              <rect x="12" y="828" width="16" height="14" rx="2.5"/>
+              <rect x="34" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="64" y="828" width="24" height="14" rx="2.5"/>
+              <rect x="94" y="828" width="24" height="14" rx="2.5"/>
+              <path d="M124 828 H141 C144 828 145 830 145 833 V842 H124 Z"/>
+            </g>
+            <g fill="#78350f" opacity=".40">
+              <circle cx="-106" cy="836" r="2.4"/><path d="M-110 842 Q-106 837 -102 842 Z"/>
+              <circle cx="-74" cy="836" r="2.4"/><path d="M-78 842 Q-74 837 -70 842 Z"/>
+              <circle cx="48" cy="836" r="2.4"/><path d="M44 842 Q48 837 52 842 Z"/>
+              <circle cx="80" cy="836" r="2.4"/><path d="M76 842 Q80 837 84 842 Z"/>
+              <circle cx="106" cy="836" r="2.4"/><path d="M102 842 Q106 837 110 842 Z"/>
+            </g>
+            <circle cx="145" cy="856" r="2.6" fill="#fffbeb"/>
+            <circle cx="-144" cy="856" r="2.2" fill="#fb7185"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- ===== LAYER 8: COASTAL MASONRY ARCH VIADUCT ===== -->
+    <g class="day">
+      <g fill="url(#soffit-day)">
+        <path d="M14 958 A82 60 0 0 1 178 958 L169 958 A73 50 0 0 0 29 958 Z"/>
+      <path d="M206 958 A82 60 0 0 1 370 958 L361 958 A73 50 0 0 0 221 958 Z"/>
+      <path d="M398 958 A82 60 0 0 1 562 958 L553 958 A73 50 0 0 0 413 958 Z"/>
+      <path d="M590 958 A82 60 0 0 1 754 958 L745 958 A73 50 0 0 0 605 958 Z"/>
+      <path d="M782 958 A82 60 0 0 1 946 958 L937 958 A73 50 0 0 0 797 958 Z"/>
+      <path d="M974 958 A82 60 0 0 1 1138 958 L1129 958 A73 50 0 0 0 989 958 Z"/>
+      <path d="M1166 958 A82 60 0 0 1 1330 958 L1321 958 A73 50 0 0 0 1181 958 Z"/>
+      <path d="M1358 958 A82 60 0 0 1 1522 958 L1513 958 A73 50 0 0 0 1373 958 Z"/>
+      <path d="M1550 958 A82 60 0 0 1 1714 958 L1705 958 A73 50 0 0 0 1565 958 Z"/>
+      <path d="M1742 958 A82 60 0 0 1 1906 958 L1897 958 A73 50 0 0 0 1757 958 Z"/>
+      </g>
+      <path d="M-48 884 H1968 V978 H1920 H1906 V958 A82 60 0 0 0 1742 958 V978 H1714 V958 A82 60 0 0 0 1550 958 V978 H1522 V958 A82 60 0 0 0 1358 958 V978 H1330 V958 A82 60 0 0 0 1166 958 V978 H1138 V958 A82 60 0 0 0 974 958 V978 H946 V958 A82 60 0 0 0 782 958 V978 H754 V958 A82 60 0 0 0 590 958 V978 H562 V958 A82 60 0 0 0 398 958 V978 H370 V958 A82 60 0 0 0 206 958 V978 H178 V958 A82 60 0 0 0 14 958 V978 H-48 Z" fill="url(#viaduct-day)"/>
+      <rect x="-48" y="874" width="2016" height="6" fill="#ffffff"/>
+      <rect x="-48" y="880" width="2016" height="4.5" fill="#dfd8e8"/>
+      <line x1="-48" y1="868" x2="1968" y2="868" stroke="#9aa7bd" stroke-width="1.2" opacity=".68"/>
+      <g fill="none" stroke="#ffffff" stroke-width="1.5" opacity=".78">
+        <path d="M11.5 958 A84.5 62.5 0 0 1 180.5 958"/>
+      <path d="M203.5 958 A84.5 62.5 0 0 1 372.5 958"/>
+      <path d="M395.5 958 A84.5 62.5 0 0 1 564.5 958"/>
+      <path d="M587.5 958 A84.5 62.5 0 0 1 756.5 958"/>
+      <path d="M779.5 958 A84.5 62.5 0 0 1 948.5 958"/>
+      <path d="M971.5 958 A84.5 62.5 0 0 1 1140.5 958"/>
+      <path d="M1163.5 958 A84.5 62.5 0 0 1 1332.5 958"/>
+      <path d="M1355.5 958 A84.5 62.5 0 0 1 1524.5 958"/>
+      <path d="M1547.5 958 A84.5 62.5 0 0 1 1716.5 958"/>
+      <path d="M1739.5 958 A84.5 62.5 0 0 1 1908.5 958"/>
+      </g>
+      <g fill="#e3dbe9">
+        <polygon points="90.5,893 101.5,893 99.8,903 92.2,903"/>
+      <polygon points="282.5,893 293.5,893 291.8,903 284.2,903"/>
+      <polygon points="474.5,893 485.5,893 483.8,903 476.2,903"/>
+      <polygon points="666.5,893 677.5,893 675.8,903 668.2,903"/>
+      <polygon points="858.5,893 869.5,893 867.8,903 860.2,903"/>
+      <polygon points="1050.5,893 1061.5,893 1059.8,903 1052.2,903"/>
+      <polygon points="1242.5,893 1253.5,893 1251.8,903 1244.2,903"/>
+      <polygon points="1434.5,893 1445.5,893 1443.8,903 1436.2,903"/>
+      <polygon points="1626.5,893 1637.5,893 1635.8,903 1628.2,903"/>
+      <polygon points="1818.5,893 1829.5,893 1827.8,903 1820.2,903"/>
+      </g>
+      <g fill="#dcd5e4">
+        <rect x="-16" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="176" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="368" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="560" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="752" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="944" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1136" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1328" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1520" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1712" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1904" y="954.0" width="32" height="4" rx="1"/>
+      </g>
+      <g fill="#c9cedf">
+        <rect x="-18" y="969" width="36" height="10" rx="2"/>
+      <rect x="174" y="969" width="36" height="10" rx="2"/>
+      <rect x="366" y="969" width="36" height="10" rx="2"/>
+      <rect x="558" y="969" width="36" height="10" rx="2"/>
+      <rect x="750" y="969" width="36" height="10" rx="2"/>
+      <rect x="942" y="969" width="36" height="10" rx="2"/>
+      <rect x="1134" y="969" width="36" height="10" rx="2"/>
+      <rect x="1326" y="969" width="36" height="10" rx="2"/>
+      <rect x="1518" y="969" width="36" height="10" rx="2"/>
+      <rect x="1710" y="969" width="36" height="10" rx="2"/>
+      <rect x="1902" y="969" width="36" height="10" rx="2"/>
+      </g>
+      <line x1="0" y1="978" x2="1920" y2="978" stroke="#ffffff" stroke-width="1.4" opacity=".46" stroke-dasharray="36 156"/>
+    </g>
+
+    <g class="night">
+      <g fill="url(#soffit-night)">
+        <path d="M14 958 A82 60 0 0 1 178 958 L169 958 A73 50 0 0 0 29 958 Z"/>
+      <path d="M206 958 A82 60 0 0 1 370 958 L361 958 A73 50 0 0 0 221 958 Z"/>
+      <path d="M398 958 A82 60 0 0 1 562 958 L553 958 A73 50 0 0 0 413 958 Z"/>
+      <path d="M590 958 A82 60 0 0 1 754 958 L745 958 A73 50 0 0 0 605 958 Z"/>
+      <path d="M782 958 A82 60 0 0 1 946 958 L937 958 A73 50 0 0 0 797 958 Z"/>
+      <path d="M974 958 A82 60 0 0 1 1138 958 L1129 958 A73 50 0 0 0 989 958 Z"/>
+      <path d="M1166 958 A82 60 0 0 1 1330 958 L1321 958 A73 50 0 0 0 1181 958 Z"/>
+      <path d="M1358 958 A82 60 0 0 1 1522 958 L1513 958 A73 50 0 0 0 1373 958 Z"/>
+      <path d="M1550 958 A82 60 0 0 1 1714 958 L1705 958 A73 50 0 0 0 1565 958 Z"/>
+      <path d="M1742 958 A82 60 0 0 1 1906 958 L1897 958 A73 50 0 0 0 1757 958 Z"/>
+      </g>
+      <path d="M-48 884 H1968 V978 H1920 H1906 V958 A82 60 0 0 0 1742 958 V978 H1714 V958 A82 60 0 0 0 1550 958 V978 H1522 V958 A82 60 0 0 0 1358 958 V978 H1330 V958 A82 60 0 0 0 1166 958 V978 H1138 V958 A82 60 0 0 0 974 958 V978 H946 V958 A82 60 0 0 0 782 958 V978 H754 V958 A82 60 0 0 0 590 958 V978 H562 V958 A82 60 0 0 0 398 958 V978 H370 V958 A82 60 0 0 0 206 958 V978 H178 V958 A82 60 0 0 0 14 958 V978 H-48 Z" fill="url(#viaduct-night)"/>
+      <rect x="-48" y="874" width="2016" height="5.5" fill="#493b70"/>
+      <rect x="-48" y="879.5" width="2016" height="4.5" fill="#211b38"/>
+      <line x1="-48" y1="868" x2="1968" y2="868" stroke="#6f6099" stroke-width="1.1" opacity=".56"/>
+      <g fill="none" stroke="#8573b3" stroke-width="1.2" opacity=".38">
+        <path d="M11.5 958 A84.5 62.5 0 0 1 180.5 958"/>
+      <path d="M203.5 958 A84.5 62.5 0 0 1 372.5 958"/>
+      <path d="M395.5 958 A84.5 62.5 0 0 1 564.5 958"/>
+      <path d="M587.5 958 A84.5 62.5 0 0 1 756.5 958"/>
+      <path d="M779.5 958 A84.5 62.5 0 0 1 948.5 958"/>
+      <path d="M971.5 958 A84.5 62.5 0 0 1 1140.5 958"/>
+      <path d="M1163.5 958 A84.5 62.5 0 0 1 1332.5 958"/>
+      <path d="M1355.5 958 A84.5 62.5 0 0 1 1524.5 958"/>
+      <path d="M1547.5 958 A84.5 62.5 0 0 1 1716.5 958"/>
+      <path d="M1739.5 958 A84.5 62.5 0 0 1 1908.5 958"/>
+      </g>
+      <g fill="#3a2f5c">
+        <polygon points="90.5,893 101.5,893 99.8,903 92.2,903"/>
+      <polygon points="282.5,893 293.5,893 291.8,903 284.2,903"/>
+      <polygon points="474.5,893 485.5,893 483.8,903 476.2,903"/>
+      <polygon points="666.5,893 677.5,893 675.8,903 668.2,903"/>
+      <polygon points="858.5,893 869.5,893 867.8,903 860.2,903"/>
+      <polygon points="1050.5,893 1061.5,893 1059.8,903 1052.2,903"/>
+      <polygon points="1242.5,893 1253.5,893 1251.8,903 1244.2,903"/>
+      <polygon points="1434.5,893 1445.5,893 1443.8,903 1436.2,903"/>
+      <polygon points="1626.5,893 1637.5,893 1635.8,903 1628.2,903"/>
+      <polygon points="1818.5,893 1829.5,893 1827.8,903 1820.2,903"/>
+      </g>
+      <g fill="#2e254c">
+        <rect x="-16" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="176" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="368" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="560" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="752" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="944" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1136" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1328" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1520" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1712" y="954.0" width="32" height="4" rx="1"/>
+      <rect x="1904" y="954.0" width="32" height="4" rx="1"/>
+      </g>
+      <g fill="#151126">
+        <rect x="-18" y="969" width="36" height="10" rx="2"/>
+      <rect x="174" y="969" width="36" height="10" rx="2"/>
+      <rect x="366" y="969" width="36" height="10" rx="2"/>
+      <rect x="558" y="969" width="36" height="10" rx="2"/>
+      <rect x="750" y="969" width="36" height="10" rx="2"/>
+      <rect x="942" y="969" width="36" height="10" rx="2"/>
+      <rect x="1134" y="969" width="36" height="10" rx="2"/>
+      <rect x="1326" y="969" width="36" height="10" rx="2"/>
+      <rect x="1518" y="969" width="36" height="10" rx="2"/>
+      <rect x="1710" y="969" width="36" height="10" rx="2"/>
+      <rect x="1902" y="969" width="36" height="10" rx="2"/>
+      </g>
+    </g>
+
+    <!-- ===== LAYER 9: DIAGONAL DRIFTING SAKURA PETALS (3 DEPTH LAYERS) ===== -->
+    <g class="petals-layer">
+      <g transform="translate(290,210)"><g class="petal-anim petal-far-1" style="animation-duration:24s;animation-delay:-3.2s"><use href="#petal-a" transform="rotate(24) scale(0.6)"/></g></g>
+      <g transform="translate(520,145)"><g class="petal-anim petal-far-2" style="animation-duration:26s;animation-delay:-11.4s"><use href="#petal-b" transform="rotate(-32) scale(0.5)"/></g></g>
+      <g transform="translate(740,245)"><g class="petal-anim petal-far-1" style="animation-duration:25s;animation-delay:-17.0s"><use href="#petal-c" transform="rotate(48) scale(0.5)"/></g></g>
+      <g transform="translate(980,165)"><g class="petal-anim petal-far-2" style="animation-duration:28s;animation-delay:-6.5s"><use href="#petal-a" transform="rotate(-15) scale(0.5)"/></g></g>
+      <g transform="translate(1190,260)"><g class="petal-anim petal-far-1" style="animation-duration:24s;animation-delay:-14.2s"><use href="#petal-b" transform="rotate(62) scale(0.5)"/></g></g>
+      <g transform="translate(1340,185)"><g class="petal-anim petal-far-2" style="animation-duration:27s;animation-delay:-2.1s"><use href="#petal-c" transform="rotate(-42) scale(0.5)"/></g></g>
+      <g transform="translate(1580,290)"><g class="petal-anim petal-far-1" style="animation-duration:25s;animation-delay:-19.8s"><use href="#petal-a" transform="rotate(18) scale(0.5)"/></g></g>
+      <g transform="translate(410,460)"><g class="petal-anim petal-far-2" style="animation-duration:26s;animation-delay:-8.7s"><use href="#petal-b" transform="rotate(72) scale(0.6)"/></g></g>
+      <g transform="translate(860,415)"><g class="petal-anim petal-far-1" style="animation-duration:28s;animation-delay:-21.5s"><use href="#petal-c" transform="rotate(-24) scale(0.5)"/></g></g>
+      <g transform="translate(1260,485)"><g class="petal-anim petal-far-2" style="animation-duration:25s;animation-delay:-15.3s"><use href="#petal-a" transform="rotate(36) scale(0.5)"/></g></g>
+      <g transform="translate(1660,510)"><g class="petal-anim petal-far-1" style="animation-duration:27s;animation-delay:-5.4s"><use href="#petal-b" transform="rotate(-52) scale(0.5)"/></g></g>
+      <g transform="translate(630,595)"><g class="petal-anim petal-far-2" style="animation-duration:26s;animation-delay:-12.6s"><use href="#petal-c" transform="rotate(14) scale(0.5)"/></g></g>
+      <g transform="translate(185,340)"><g class="petal-anim petal-mid-1" style="animation-duration:17s;animation-delay:-2.5s"><use href="#petal-a" transform="rotate(32) scale(0.9)"/></g></g>
+      <g transform="translate(445,265)"><g class="petal-anim petal-mid-2" style="animation-duration:19s;animation-delay:-8.2s"><use href="#petal-b" transform="rotate(-28) scale(0.8)"/></g></g>
+      <g transform="translate(650,320)"><g class="petal-anim petal-mid-1" style="animation-duration:18s;animation-delay:-13.1s"><use href="#petal-c" transform="rotate(54) scale(0.8)"/></g></g>
+      <g transform="translate(920,280)"><g class="petal-anim petal-mid-2" style="animation-duration:20s;animation-delay:-4.8s"><use href="#petal-a" transform="rotate(-46) scale(0.7)"/></g></g>
+      <g transform="translate(1145,345)"><g class="petal-anim petal-mid-1" style="animation-duration:17s;animation-delay:-10.6s"><use href="#petal-b" transform="rotate(22) scale(0.8)"/></g></g>
+      <g transform="translate(1420,325)"><g class="petal-anim petal-mid-2" style="animation-duration:19s;animation-delay:-15.9s"><use href="#petal-c" transform="rotate(-18) scale(0.9)"/></g></g>
+      <g transform="translate(1710,385)"><g class="petal-anim petal-mid-1" style="animation-duration:18s;animation-delay:-6.1s"><use href="#petal-a" transform="rotate(44) scale(0.8)"/></g></g>
+      <g transform="translate(275,585)"><g class="petal-anim petal-mid-2" style="animation-duration:19s;animation-delay:-11.8s"><use href="#petal-b" transform="rotate(-34) scale(0.9)"/></g></g>
+      <g transform="translate(530,680)"><g class="petal-anim petal-mid-1" style="animation-duration:17s;animation-delay:-1.4s"><use href="#petal-c" transform="rotate(64) scale(0.8)"/></g></g>
+      <g transform="translate(820,695)"><g class="petal-anim petal-mid-2" style="animation-duration:20s;animation-delay:-9.5s"><use href="#petal-a" transform="rotate(-12) scale(0.7)"/></g></g>
+      <g transform="translate(1120,660)"><g class="petal-anim petal-mid-1" style="animation-duration:18s;animation-delay:-14.7s"><use href="#petal-b" transform="rotate(38) scale(0.8)"/></g></g>
+      <g transform="translate(1380,625)"><g class="petal-anim petal-mid-2" style="animation-duration:19s;animation-delay:-3.9s"><use href="#petal-c" transform="rotate(-56) scale(0.9)"/></g></g>
+      <g transform="translate(1625,675)"><g class="petal-anim petal-mid-1" style="animation-duration:17s;animation-delay:-12.2s"><use href="#petal-a" transform="rotate(26) scale(0.8)"/></g></g>
+      <g transform="translate(1790,565)"><g class="petal-anim petal-mid-2" style="animation-duration:18s;animation-delay:-7.3s"><use href="#petal-b" transform="rotate(-28) scale(0.8)"/></g></g>
+      <g transform="translate(115,480)"><g class="petal-anim petal-near-1" style="animation-duration:12.5s;animation-delay:-1.8s"><use href="#petal-a" transform="rotate(28) scale(1.3)"/></g></g>
+      <g transform="translate(335,395)"><g class="petal-anim petal-near-2" style="animation-duration:14.0s;animation-delay:-7.4s"><use href="#petal-b" transform="rotate(-36) scale(1.2)"/></g></g>
+      <g transform="translate(1535,445)"><g class="petal-anim petal-near-1" style="animation-duration:13.0s;animation-delay:-4.2s"><use href="#petal-c" transform="rotate(42) scale(1.2)"/></g></g>
+      <g transform="translate(1815,495)"><g class="petal-anim petal-near-2" style="animation-duration:13.5s;animation-delay:-10.1s"><use href="#petal-a" transform="rotate(-22) scale(1.4)"/></g></g>
+      <g transform="translate(195,765)"><g class="petal-anim petal-near-1" style="animation-duration:12.8s;animation-delay:-5.9s"><use href="#petal-b" transform="rotate(52) scale(1.2)"/></g></g>
+      <g transform="translate(395,975)"><g class="petal-anim petal-near-2" style="animation-duration:14.2s;animation-delay:-9.0s"><use href="#petal-c" transform="rotate(-44) scale(1.1)"/></g></g>
+      <g transform="translate(1560,945)"><g class="petal-anim petal-near-1" style="animation-duration:13.2s;animation-delay:-2.7s"><use href="#petal-a" transform="rotate(18) scale(1.2)"/></g></g>
+      <g transform="translate(1765,790)"><g class="petal-anim petal-near-2" style="animation-duration:12.6s;animation-delay:-8.3s"><use href="#petal-b" transform="rotate(-32) scale(1.3)"/></g></g>
+    </g>
+
+    <!-- ===== LAYER 10: FOREGROUND SAKURA BRANCH CANOPIES &amp; YOZAKURA LANTERNS ===== -->
+    <g class="canopy-left-wrap">
+      <g class="canopy-sway-l" style="transform-origin: 0px 60px">
+        <g class="canopy-back" filter="url(#sakura-wash)">
+        <ellipse cx="40" cy="42" rx="138" ry="92" class="cloud-puff-a"/>
+        <ellipse cx="186" cy="48" rx="144" ry="88" class="cloud-puff-b"/>
+        <ellipse cx="332" cy="62" rx="132" ry="80" class="cloud-puff-a"/>
+        <ellipse cx="462" cy="84" rx="104" ry="64" class="cloud-puff-b"/>
+        <ellipse cx="78" cy="162" rx="124" ry="84" class="cloud-puff-a"/>
+        <ellipse cx="222" cy="174" rx="128" ry="82" class="cloud-puff-b"/>
+        <ellipse cx="360" cy="168" rx="118" ry="72" class="cloud-puff-a"/>
+        <ellipse cx="474" cy="174" rx="88" ry="54" class="cloud-puff-b"/>
+        <ellipse cx="48" cy="276" rx="100" ry="70" class="cloud-puff-a"/>
+        <ellipse cx="156" cy="298" rx="94" ry="64" class="cloud-puff-b"/>
+        <ellipse cx="278" cy="304" rx="98" ry="62" class="cloud-puff-a"/>
+        <ellipse cx="370" cy="254" rx="78" ry="52" class="cloud-puff-b"/>
+        <ellipse cx="122" cy="382" rx="64" ry="46" class="cloud-puff-a"/>
+      </g>
+      <g class="canopy-mid" filter="url(#soft-feather)">
+        <path d="M93.7 48 Q116.7 68.7 84.4 76.9 Q75.3 96.6 45 87.5 Q20.9 103.7 6.6 82.3 Q-27.6 84.6 -26.4 63.6 Q-44.7 48 -28.3 31.9 Q-24.1 13.4 6.1 13.1 Q21.5 -5.5 47 0.5 Q76.4 -2 90.8 15.4 Q114.4 27.9 93.7 48 Z" class="blossom-puff-light"/>
+        <path d="M228.1 56 Q227.7 75.8 194.8 83.3 Q188.1 104.6 158 101.4 Q130.4 114.9 108.7 99.1 Q80 92.9 87.3 70.2 Q59.1 56 80.9 40.2 Q76 16.8 106.1 9.9 Q130.9 -1.1 159.3 5.8 Q189 6.4 197.8 27 Q227.9 36.1 228.1 56 Z" class="blossom-puff-mid"/>
+        <path d="M332.4 68 Q344.2 86.3 322.8 97.9 Q310.1 115 280.5 108.5 Q256.2 120.8 232 112.6 Q204 105.5 208.7 83.1 Q191 68 205.5 52.1 Q202.5 29.7 236.2 28.4 Q254.7 9.3 283 18 Q314.5 15.8 319.4 40 Q346 49.3 332.4 68 Z" class="blossom-puff-rose"/>
+        <path d="M450.7 86 Q468.8 104.2 448.8 116.6 Q435.6 133.7 404.4 122.3 Q381.8 136.7 363.5 123 Q336.3 119.4 342.4 99 Q316.6 86 343.6 73.3 Q339.5 54.4 365.8 51.7 Q380.8 31.6 407 39.8 Q434.9 39.2 438.7 61.2 Q467.3 68.2 450.7 86 Z" class="blossom-puff-light"/>
+        <path d="M536.8 106 Q545.4 119.5 527.9 127 Q522 142.1 500.2 138.2 Q482.4 144 467 136.2 Q446.6 132.5 453.7 115.7 Q433.4 106 446.6 94.5 Q451.1 82.1 466.7 75.5 Q482.4 68.3 500.9 70.7 Q519.8 72.5 527.7 85.2 Q546.7 92.1 536.8 106 Z" class="blossom-puff-mid"/>
+        <path d="M143 162 Q158 181.9 124.3 187.5 Q120.8 210.3 94.5 213 Q68 219.1 53.7 197.2 Q17.6 200.8 19.4 178.4 Q3.3 162 28.9 148.1 Q23.3 126.6 54.3 127.5 Q68 104.8 92.8 117.8 Q119.8 114.9 134.3 130.5 Q156.6 142.5 143 162 Z" class="blossom-puff-rose"/>
+        <path d="M264.6 176 Q286.4 195.8 264.1 209 Q248.7 226 217.6 220.6 Q191.7 230.9 173.1 214.6 Q141.4 212.7 150.2 189.7 Q125.6 176 144.6 160.9 Q143 140.2 175.2 139.9 Q191.3 119.5 216.6 135.4 Q249.3 125.3 253.7 148.9 Q287.8 155.9 264.6 176 Z" class="blossom-puff-light"/>
+        <path d="M390.2 172 Q405.1 190 373.1 195.4 Q370.5 217.2 342.4 212 Q318.7 223 297.1 212.9 Q276.6 203.5 276 185.8 Q254.4 172 281.7 159.6 Q270.5 137.1 298.5 132.7 Q318.6 120.3 341.8 134.2 Q372 125 380.9 144.2 Q407 153.5 390.2 172 Z" class="blossom-puff-mid"/>
+        <path d="M493.8 176 Q507.1 190.7 490.4 200 Q481.2 214.2 457.7 206.9 Q439.7 217.2 424.7 207 Q402.8 204.1 408.3 186.7 Q391.1 176 403.3 164 Q403.8 148.6 425.3 145.7 Q440 135.6 458.4 142.1 Q481.3 137.6 491.2 151.5 Q507.6 161.1 493.8 176 Z" class="blossom-puff-rose"/>
+        <path d="M112.3 272 Q115 288.4 96.7 298.6 Q87.3 314.7 63.4 311.3 Q41.9 322.8 23.6 310.9 Q5.4 302.2 1.9 286.1 Q-9.6 272 0.5 257.6 Q2.4 239.9 30.4 241.7 Q41.9 221.3 63.6 231.6 Q86.3 230.5 94.2 247 Q115.9 255.3 112.3 272 Z" class="blossom-puff-light"/>
+        <path d="M229.8 290 Q235.7 307 213.3 316.2 Q202.6 331.3 178.1 329.7 Q155.7 337.9 137 327 Q111.9 322.5 117.9 302.6 Q94.8 290 108 274.9 Q114.9 259.3 135.9 251.6 Q154.8 238.6 177.3 253.7 Q204.9 245.9 218.3 260.9 Q233.8 273.5 229.8 290 Z" class="blossom-puff-mid"/>
+        <path d="M337 304 Q344.5 319.5 324.1 327.6 Q315.6 342.5 292.1 336.5 Q272.4 350.1 257 336.9 Q231.1 335.2 237.5 315.9 Q217.1 304 227.1 289.4 Q230.4 272.3 259.3 273.9 Q272.4 257.8 293.8 264.9 Q315.6 265.5 327 278.6 Q344 288.6 337 304 Z" class="blossom-puff-rose"/>
+        <path d="M405 252 Q407.9 265 393.3 273.2 Q384.8 285.2 366.1 284.8 Q348.4 290.9 335.6 279.7 Q320.6 274.4 322.4 261.3 Q308.3 252 313.3 240.4 Q319.3 228.8 339.8 229.5 Q348.5 213.7 366.1 219.1 Q385.1 218.4 389.8 233 Q409.3 238.7 405 252 Z" class="blossom-puff-light"/>
+        <path d="M169 376 Q172.3 388.4 154.3 393.5 Q149.5 406 133.2 406 Q118.3 408.2 105.7 402 Q89.4 398.6 88.7 386 Q78.3 376 87.9 365.8 Q90.2 353.9 105.4 349.7 Q118.2 343.2 132.7 347.9 Q149.1 346.6 156.4 357.2 Q168 364.7 169 376 Z" class="blossom-puff-mid"/>
+      </g>
+      <g class="canopy-branches">
+        <path d="M-45 44 C64 74 176 112 282 128 C362 140 444 124 524 92 C448 136 364 156 276 146 C172 132 62 104 -45 80 Z" class="branch-bark"/>
+        <path d="M44 94 C114 152 162 214 224 274 C258 306 304 326 348 334 C300 336 250 318 210 284 C146 224 96 164 24 106 Z" class="branch-bark"/>
+        <path d="M204 122 C252 80 314 50 388 34 C320 58 264 90 220 132 Z" class="branch-bark"/>
+        <path d="M-32 194 C32 226 84 268 122 330 C136 354 146 382 148 416 C136 384 124 358 108 336 C68 278 18 240 -32 218 Z" class="branch-bark"/>
+        <path d="M354 136 C414 162 464 184 528 192 C462 194 408 174 346 148 Z" class="branch-bark"/>
+        <path d="M278 140 C310 184 340 222 390 244 C336 232 300 194 266 148 Z" class="branch-bark"/>
+        <path d="M-35 50 C70 80 180 116 284 131 C358 141 434 127 502 102" class="branch-rim"/>
+        <path d="M48 102 C112 156 158 214 218 272 C252 302 294 320 334 329" class="branch-rim"/>
+      </g>
+      <g class="canopy-fore-soft" filter="url(#soft-feather)">
+        <path d="M62.1 51.7 Q68.9 63.5 49.6 66.8 Q40.6 79.4 22.4 75.3 Q4.9 72.5 -1.4 61.6 Q-9.5 51.7 3.7 43.3 Q5.8 31.6 23.5 31.3 Q40.1 25.2 51.7 34.8 Q68.9 39.8 62.1 51.7 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M186.6 63 Q185.3 74.7 169.1 80.9 Q155.6 89.2 136.5 88.3 Q116.6 85.6 107.7 74.3 Q98.1 63 114.2 53.6 Q117.7 41.3 137.4 40.2 Q156.4 34.6 166.6 47 Q190.3 49.8 186.6 63 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M309.7 74.4 Q308.6 85.7 291.4 90.3 Q281.1 101.5 263.7 94.9 Q244 95.7 239.9 83.8 Q228.7 74.4 242.2 65.7 Q244.7 53.8 264.1 55 Q281.4 46.4 293.7 56.8 Q308.4 63.2 309.7 74.4 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M427.3 92.3 Q429.3 103.2 410.9 106.1 Q402.3 116.6 387 109.8 Q368.2 112.1 368.3 99.9 Q354.3 92.3 368 84.7 Q368.7 73 385.9 71.9 Q402.5 67.4 414.9 75.5 Q430.9 81.1 427.3 92.3 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M510.7 100.9 Q514 109.2 502.1 112.7 Q494 119.4 481.6 117.4 Q468.4 116.3 468.1 106.9 Q458.6 100.9 464.8 93.9 Q469.2 86.3 481.7 84.7 Q493.9 82.7 503.4 88.1 Q515.9 92.1 510.7 100.9 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M109.5 168.1 Q110 180.3 91.2 184.1 Q81.4 195.9 64.4 189.8 Q46.7 189.1 40.2 178.2 Q30.1 168.1 43.4 159 Q45.8 146.4 64.5 146.5 Q81.5 140.3 93.1 150.5 Q107.2 156.8 109.5 168.1 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M229.9 182.1 Q240.6 194.7 219.8 198.7 Q208.7 209.7 190.7 203.9 Q170.2 204.3 170.8 190.5 Q153 182.1 166.2 172.4 Q172 161.3 189.7 157.6 Q208.3 155.6 218.9 166.3 Q237.3 170.5 229.9 182.1 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M357.1 177.4 Q363.3 187.9 349.4 193.7 Q337 200.5 321 198.2 Q302.2 198.1 295.6 187.3 Q287.1 177.4 297.6 168.1 Q302.5 157 321.3 157.5 Q337.5 152.8 347.2 162.8 Q364.3 166.6 357.1 177.4 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M476.4 176.4 Q480.4 185.1 467.3 188.4 Q459.6 196.5 446.9 192.7 Q433 192.4 432.3 182.7 Q423 176.4 427.3 168.4 Q434.4 161.4 446.6 159.1 Q459.6 156.3 468.4 163.4 Q480.7 167.5 476.4 176.4 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M76 274.3 Q76.3 284.7 60.1 287.5 Q52.7 298.3 38.7 292.3 Q22.5 293.3 21.7 281.9 Q8.8 274.3 21.4 266.6 Q22.4 255.1 37.7 253.3 Q52.5 250.9 63.1 258.5 Q75.7 264.1 76 274.3 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M196.2 286.5 Q204.6 297.4 188.3 301.9 Q177.1 308.8 163.1 303.3 Q146.6 304.5 142.9 294.6 Q131.9 286.5 138.7 277.2 Q146 268 162.6 268.5 Q177.3 263.8 188.4 271.1 Q203.8 275.9 196.2 286.5 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M306.3 308.6 Q308.1 318.6 291.9 321.7 Q283.6 330.5 269.4 326.9 Q252.9 327.3 247.1 317.6 Q242.7 308.6 249.4 300.3 Q254.4 291.1 270 291.8 Q283.9 285.6 292.8 294.7 Q307.6 298.6 306.3 308.6 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M375.1 245.9 Q379.7 253.4 367.8 255.7 Q362 263.5 351.3 259.2 Q338.7 260.1 338.2 251.5 Q328.6 245.9 335.4 239.3 Q339.1 232 351.1 232.1 Q362.2 227.9 368.2 235.7 Q379.6 238.3 375.1 245.9 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M142.1 371.1 Q144.2 378.1 136.5 382.6 Q128.2 386.4 118.6 384.4 Q107.3 384.6 103.6 377.5 Q99.6 371.1 107.3 366 Q107.8 358.1 118.7 358.2 Q128.4 355.1 134 361.8 Q145.2 363.9 142.1 371.1 Z" class="blossom-puff-mid" opacity=".34"/>
+      </g>
+      <g class="canopy-buds">
+        <use href="#sakura-flower-rose" transform="translate(-2.6,27.8) rotate(82.8) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(71.7,44.3) rotate(43.2) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(47.6,29) rotate(298.5) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(39.9,50.4) rotate(181.8) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(21.1,18.1) rotate(352.9) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(186.2,33.7) rotate(36.3) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(166.3,77.9) rotate(239.4) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(144.3,95.4) rotate(285.9) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(117.9,84.3) rotate(261.9) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(150.9,29) rotate(111.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(131.7,33.5) rotate(324.7) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(298.6,60.2) rotate(322.2) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(263.6,113) rotate(115.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(306.6,105.1) rotate(248.5) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(264.9,94.6) rotate(257.1) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(299.5,75) rotate(89) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(294.3,47.1) rotate(35.2) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(394.4,66.4) rotate(38.2) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(442.5,70) rotate(101.1) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(403.5,115.5) rotate(98.1) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(390.9,115.7) rotate(100.1) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(394.6,101.8) rotate(143.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(506.1,124.2) rotate(253.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(498.3,133.2) rotate(234.5) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(505.7,91.1) rotate(196.8) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(517.4,127.9) rotate(125.7) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(55.8,193) rotate(50) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(72.5,130.3) rotate(353.8) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(108.2,160.6) rotate(211.6) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(88.7,137.5) rotate(118.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(98,194.1) rotate(90.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(172.4,207.9) rotate(141.4) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(157.6,180.7) rotate(339.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(248.3,179.1) rotate(186.6) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(173.5,168.3) rotate(233.1) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(192,206.4) rotate(332.9) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(195.7,165) rotate(80.1) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(330.1,210.4) rotate(302.7) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(307.6,185.5) rotate(155.5) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(348.6,177.9) rotate(340.4) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(312.6,206.1) rotate(270.1) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(338.2,203.6) rotate(285.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(426.1,170.6) rotate(306.7) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(438.7,186.1) rotate(101.5) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(475,191.8) rotate(146.9) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(426.8,181.9) rotate(106.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(50.1,298) rotate(67.6) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(74.1,250.7) rotate(122) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(82.5,253.5) rotate(185.9) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(95.3,264.3) rotate(112.2) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(148.9,262.4) rotate(192.5) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(214.6,283) rotate(31.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(191.8,273) rotate(12.9) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(147.3,301.4) rotate(259.1) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(144.4,278.6) rotate(330.4) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(308.8,287.6) rotate(65.3) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(280.1,328.5) rotate(109.2) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(312.1,313.1) rotate(100.5) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(267.4,306.1) rotate(82.8) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(375.1,255.1) rotate(161.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(355.1,247.5) rotate(103.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(385.6,262.6) rotate(15.1) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(116.3,361.3) rotate(240.7) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(134.6,383.1) rotate(31) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(129.6,364.2) rotate(95.8) scale(0.5)" opacity=".82"/>
+      </g>
+      <g class="canopy-leaves">
+        <use href="#mint-leaf" transform="translate(116,108) rotate(34) scale(1)"/>
+        <use href="#mint-leaf" transform="translate(242,92) rotate(-26) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(382,118) rotate(42) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(474,146) rotate(18) scale(0.8)"/>
+        <use href="#mint-leaf" transform="translate(186,232) rotate(64) scale(1)"/>
+        <use href="#mint-leaf" transform="translate(296,266) rotate(24) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(88,230) rotate(74) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(350,214) rotate(-40) scale(0.8)"/>
+        <use href="#mint-leaf" transform="translate(144,336) rotate(52) scale(0.9)"/>
+      </g>
+      <g class="canopy-hero">
+        <use href="#sakura-flower-bright" transform="translate(52.8,40.8) rotate(91.5) scale(0.9)"/>
+        <use href="#sakura-flower-soft" transform="translate(56.6,19.9) rotate(125.3) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(2.8,41.5) rotate(274) scale(0.9)"/>
+        <use href="#sakura-flower-bright" transform="translate(44.8,4.2) rotate(290.4) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(55.4,39.8) rotate(162.5) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(74.3,29.6) rotate(75.8) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(-5.5,13.8) rotate(131) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(56.6,78.5) rotate(192.5) scale(0.5)"/>
+        <use href="#sakura-flower-rose" transform="translate(61,40.4) rotate(350.4) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(109.6,28.3) rotate(190.8) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(176.3,107.4) rotate(1) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(113.8,95.5) rotate(126.7) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(143.7,24.3) rotate(232.6) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(136.5,17.9) rotate(50.3) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(103.8,39.7) rotate(89.4) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(179.6,79) rotate(351.9) scale(0.9)"/>
+        <use href="#sakura-flower-soft" transform="translate(155.9,89.8) rotate(92.9) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(103.7,71.2) rotate(179.2) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(161.7,89.9) rotate(293.3) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(304.2,115.6) rotate(136.8) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(245.6,64.3) rotate(52.4) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(287.2,99.1) rotate(231.1) scale(1.1)"/>
+        <use href="#sakura-flower-bright" transform="translate(319.6,66.1) rotate(111.1) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(334,91.7) rotate(336.6) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(286.7,44) rotate(199.2) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(284.4,119) rotate(32.3) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(306.7,53.3) rotate(294.6) scale(0.9)"/>
+        <use href="#sakura-flower-rose" transform="translate(262.5,110.3) rotate(358.6) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(236,83.2) rotate(126.1) scale(0.4)"/>
+        <use href="#sakura-flower-bright" transform="translate(414.1,125.8) rotate(78.7) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(362.5,93.7) rotate(233) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(414.9,116.9) rotate(70) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(381.1,114.5) rotate(319.1) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(456.3,83.2) rotate(288.9) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(453,83.9) rotate(177) scale(1.1)"/>
+        <use href="#sakura-flower-bright" transform="translate(408.8,52.5) rotate(190.6) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(386.8,128.4) rotate(103) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(454.6,86.6) rotate(102.9) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(483.6,133.3) rotate(22.5) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(467.4,113.9) rotate(272.8) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(483.2,101.5) rotate(228.6) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(492.6,132.8) rotate(199.7) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(488.4,133) rotate(317.1) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(474.3,127.2) rotate(315.5) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(94.9,141.5) rotate(318.8) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(126.8,173.8) rotate(60.1) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(41.8,162.2) rotate(234.1) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(84.1,192.4) rotate(121) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(103.2,144) rotate(65.7) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(75,191) rotate(254.5) scale(0.9)"/>
+        <use href="#sakura-flower-bright" transform="translate(39.3,171.1) rotate(187.3) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(63.3,189) rotate(338.9) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(103.8,143.5) rotate(228) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(186.4,157.1) rotate(138.6) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(225.3,161.6) rotate(109.8) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(172,155.1) rotate(188.1) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(221.1,190.2) rotate(83.3) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(178.9,184.7) rotate(216.2) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(162.6,192.2) rotate(265.4) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(250.5,167.1) rotate(48.1) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(241.2,194.2) rotate(238.9) scale(0.9)"/>
+        <use href="#sakura-flower-rose" transform="translate(221.3,184.7) rotate(226.8) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(161.9,195) rotate(9.3) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(320.5,183.6) rotate(98.2) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(360.7,187.1) rotate(53.1) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(345.6,164.9) rotate(142.8) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(374.2,161.2) rotate(202.7) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(351.6,180.8) rotate(178.9) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(310.5,146.9) rotate(24.7) scale(0.9)"/>
+        <use href="#sakura-flower-bright" transform="translate(344.7,146.1) rotate(249.7) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(329.5,135.4) rotate(124.8) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(290.7,171.6) rotate(231.1) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(411.1,177.5) rotate(230.3) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(412.6,187.1) rotate(190.5) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(413.6,177.5) rotate(14.7) scale(1.2)"/>
+        <use href="#sakura-flower-bright" transform="translate(486.5,164) rotate(331.4) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(411,167.6) rotate(144.6) scale(0.5)"/>
+        <use href="#sakura-flower-rose" transform="translate(474.6,163.7) rotate(193) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(84.2,244.4) rotate(82.6) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(81.6,242.7) rotate(164) scale(0.9)"/>
+        <use href="#sakura-flower-rose" transform="translate(61.9,288.9) rotate(36.9) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(18.6,283.3) rotate(276.9) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(30.7,287.7) rotate(267.3) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(75.7,273.9) rotate(192.7) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(29,251.7) rotate(351.6) scale(0.4)"/>
+        <use href="#sakura-flower-bright" transform="translate(179.2,269.3) rotate(202.5) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(190.3,264.5) rotate(109.2) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(147.3,288) rotate(71.4) scale(0.9)"/>
+        <use href="#sakura-flower-bright" transform="translate(160.3,299.5) rotate(197.7) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(206.8,291.3) rotate(260.4) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(197.8,261.9) rotate(80.9) scale(0.8)"/>
+        <use href="#sakura-flower-bright" transform="translate(138.2,294.4) rotate(35.7) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(141.9,293) rotate(36.7) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(252,329.7) rotate(54.7) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(313.2,279.9) rotate(321.7) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(282.7,342.1) rotate(136.7) scale(1.2)"/>
+        <use href="#sakura-flower-bright" transform="translate(244.8,313.4) rotate(242.6) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(274.6,336.5) rotate(104.8) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(234.6,302.8) rotate(142) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(312.2,286.1) rotate(97.8) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(362.5,261.8) rotate(263.4) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(383.6,235.7) rotate(39.9) scale(0.9)"/>
+        <use href="#sakura-flower-rose" transform="translate(357.9,274.2) rotate(51.4) scale(0.8)"/>
+        <use href="#sakura-flower-bright" transform="translate(358.4,232.4) rotate(138.2) scale(0.4)"/>
+        <use href="#sakura-flower-soft" transform="translate(338,240.4) rotate(321.8) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(137.8,391.3) rotate(266.1) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(133.5,361.5) rotate(314.1) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(146.7,389.8) rotate(12.9) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(137.1,390.3) rotate(131.6) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(156.8,385.9) rotate(70.3) scale(0.4)"/>
+      </g>
+        <g class="night">
+          <g transform="translate(166,128)"><g class="lantern-sway sway-a" style="animation-delay:-1.2s"><line x1="0" y1="0" x2="0" y2="76" stroke="#392a54" stroke-width="1.4"/><g transform="translate(0,76) scale(0.9)"><use href="#yozakura-lantern"/></g></g></g>
+      <g transform="translate(334,140)"><g class="lantern-sway sway-b" style="animation-delay:-4.6s"><line x1="0" y1="0" x2="0" y2="56" stroke="#392a54" stroke-width="1.4"/><g transform="translate(0,56) scale(0.8)"><use href="#yozakura-lantern"/></g></g></g>
+        </g>
+      </g>
+    </g>
+
+    <g class="canopy-right-wrap">
+      <g class="canopy-sway-r" style="transform-origin: 1920px 60px">
+        <g class="canopy-back" filter="url(#sakura-wash)">
+        <ellipse cx="1884" cy="46" rx="144" ry="92" class="cloud-puff-a"/>
+        <ellipse cx="1740" cy="52" rx="146" ry="88" class="cloud-puff-b"/>
+        <ellipse cx="1592" cy="60" rx="134" ry="80" class="cloud-puff-a"/>
+        <ellipse cx="1454" cy="58" rx="108" ry="62" class="cloud-puff-b"/>
+        <ellipse cx="1872" cy="168" rx="134" ry="88" class="cloud-puff-a"/>
+        <ellipse cx="1734" cy="180" rx="130" ry="82" class="cloud-puff-b"/>
+        <ellipse cx="1614" cy="212" rx="108" ry="68" class="cloud-puff-a"/>
+        <ellipse cx="1868" cy="290" rx="124" ry="82" class="cloud-puff-b"/>
+        <ellipse cx="1724" cy="330" rx="120" ry="76" class="cloud-puff-a"/>
+        <ellipse cx="1588" cy="364" rx="106" ry="66" class="cloud-puff-b"/>
+        <ellipse cx="1512" cy="392" rx="76" ry="50" class="cloud-puff-a"/>
+        <ellipse cx="1814" cy="416" rx="86" ry="60" class="cloud-puff-b"/>
+      </g>
+      <g class="canopy-mid" filter="url(#soft-feather)">
+        <path d="M1951.7 54 Q1973.6 75.3 1941.6 85.1 Q1933.2 108.5 1898.4 100.8 Q1870.1 114.3 1849 96.7 Q1817.7 92.2 1815.9 71 Q1794.1 54 1811.8 36 Q1814 13.7 1854.2 17.3 Q1869.5 -8.2 1898.1 8.2 Q1933.2 -0.5 1939.9 23.9 Q1972.9 32.9 1951.7 54 Z" class="blossom-puff-light"/>
+        <path d="M1821.2 62 Q1843.8 83.2 1805.9 90.3 Q1799.8 113.4 1766.3 107.1 Q1737.2 123.8 1716.5 104.1 Q1680.6 102 1686.1 78 Q1667.7 62 1691 47.1 Q1684.2 24 1715.3 18.5 Q1738.8 6.2 1765.9 18.3 Q1802.8 7.1 1806.3 33.5 Q1843 41 1821.2 62 Z" class="blossom-puff-mid"/>
+        <path d="M1691 72 Q1699.1 91.5 1673.1 102.2 Q1662.7 122 1632.5 119.8 Q1606.2 124.8 1583.6 114.7 Q1553 110 1548.3 89.6 Q1533.5 72 1556.1 56.3 Q1558.3 37 1582.6 28.2 Q1606 18.4 1631.9 26.3 Q1664.7 19.7 1677.6 39.3 Q1697.8 52.9 1691 72 Z" class="blossom-puff-rose"/>
+        <path d="M1537 66 Q1548.6 82.9 1520.1 88.8 Q1515.6 107.8 1490 104.7 Q1468.6 109.9 1453.5 97.1 Q1426.7 96.3 1426.9 79.1 Q1407.3 66 1426.8 52.9 Q1424.3 34.3 1449.7 30.4 Q1467.3 17.1 1488.5 33.3 Q1514.5 25.4 1527.1 39.2 Q1545.8 49.8 1537 66 Z" class="blossom-puff-light"/>
+        <path d="M1433.1 52 Q1440.7 63.4 1423 67.9 Q1421.7 83.1 1403 79.9 Q1387.2 86.9 1373.7 79.1 Q1358.2 74.2 1361.1 60.9 Q1344.8 52 1354.9 41.5 Q1357.5 29.4 1378.4 30.7 Q1387.9 19.9 1403.9 20.7 Q1419.3 23.7 1426.2 34.2 Q1445.2 39.5 1433.1 52 Z" class="blossom-puff-mid"/>
+        <path d="M1928.3 174 Q1938.7 193.9 1908.9 202.9 Q1900.6 223.9 1868.3 213.5 Q1843.4 230 1820.9 217.5 Q1789.4 213 1800.6 188.1 Q1776.4 174 1798.5 159.4 Q1793.1 137.2 1823.2 133.2 Q1843.9 120.1 1868.5 133.6 Q1902.5 121.8 1904.1 147.8 Q1938.5 154.2 1928.3 174 Z" class="blossom-puff-rose"/>
+        <path d="M1787.8 188 Q1804.3 207.9 1775.1 216.7 Q1769.2 240.2 1736.9 231.2 Q1711.1 247 1693.7 227 Q1661.3 225.9 1671.5 201.8 Q1644.9 188 1670.9 174 Q1662.3 150.7 1695.1 150.7 Q1712.1 133.1 1737.8 141.4 Q1768.3 137 1774.4 159.7 Q1798.5 169.6 1787.8 188 Z" class="blossom-puff-light"/>
+        <path d="M1669.7 222 Q1673.2 237.7 1656.8 248.4 Q1644.2 261.2 1621.4 259.4 Q1600.5 267.8 1585.2 254.6 Q1558.9 253.3 1567.9 233.3 Q1540.8 222 1564.9 209.9 Q1558.1 190.1 1583.8 187.6 Q1600.8 177.3 1621.3 185.1 Q1645.5 181.1 1649.4 199.9 Q1673.1 206.4 1669.7 222 Z" class="blossom-puff-mid"/>
+        <path d="M1930.4 294 Q1938.5 312.1 1911.4 320.2 Q1905.1 340.6 1876.4 334.4 Q1852.1 348.3 1830.7 336 Q1804.5 329.5 1798.4 310.9 Q1790.1 294 1808.9 279.7 Q1804.5 258.5 1837.6 260.2 Q1851.3 236.8 1876.3 254 Q1905.8 246.6 1916.4 264.9 Q1940.4 275.4 1930.4 294 Z" class="blossom-puff-rose"/>
+        <path d="M1799.3 326 Q1806.7 344.2 1785.7 355.8 Q1774.6 374.4 1745 368.7 Q1720.2 379.9 1698.4 368.4 Q1673.2 361.1 1676.5 340.4 Q1650.5 326 1669.5 309.9 Q1676.7 292.9 1699.2 284.5 Q1720 271.3 1745.2 282.2 Q1775.5 276.6 1782.8 297.9 Q1811.1 306.7 1799.3 326 Z" class="blossom-puff-light"/>
+        <path d="M1650.3 362 Q1667.6 378.7 1646 388.2 Q1634.6 402.6 1610.3 401.7 Q1587.5 410.1 1574.5 391.9 Q1548.6 391.3 1540.5 376.7 Q1531.7 362 1542.7 347.8 Q1545.5 331 1575.8 333.5 Q1588.3 317.1 1608.7 328.7 Q1635.6 320.2 1645.9 335.8 Q1663.4 346.3 1650.3 362 Z" class="blossom-puff-mid"/>
+        <path d="M1555.6 394 Q1558 406 1541.4 411.6 Q1536.6 424.4 1519.1 422.7 Q1503.1 429.9 1492.1 418.7 Q1473.5 417.1 1472.6 404.2 Q1461.8 394 1471.2 383.4 Q1473.7 371 1491 368 Q1503 357.5 1519.1 365.3 Q1536.7 363.4 1547.5 372.7 Q1561.3 381.2 1555.6 394 Z" class="blossom-puff-rose"/>
+        <path d="M1855.6 418 Q1863.7 433.2 1845.8 441.8 Q1836.1 454.4 1816.1 452.3 Q1798.1 460 1783.1 450.4 Q1765.3 444.9 1767.8 429 Q1751.2 418 1757.1 404.1 Q1764.8 390.8 1783.4 386.1 Q1797.1 371.8 1815.9 384.4 Q1839.1 377.6 1848.1 392.8 Q1863.7 402.8 1855.6 418 Z" class="blossom-puff-light"/>
+      </g>
+      <g class="canopy-branches">
+        <path d="M1965 40 C1848 76 1734 106 1618 112 C1528 116 1446 94 1368 62 C1446 108 1532 132 1624 130 C1740 126 1854 104 1965 74 Z" class="branch-bark"/>
+        <path d="M1965 216 C1864 246 1770 292 1678 342 C1618 374 1554 396 1490 406 C1558 408 1626 390 1692 356 C1782 308 1874 270 1965 244 Z" class="branch-bark"/>
+        <path d="M1760 116 C1704 176 1648 228 1578 264 C1656 238 1716 188 1776 124 Z" class="branch-bark"/>
+        <path d="M1848 278 C1812 340 1784 402 1774 474 C1796 404 1824 346 1864 286 Z" class="branch-bark"/>
+        <path d="M1634 114 C1574 70 1500 40 1418 22 C1498 50 1564 82 1620 124 Z" class="branch-bark"/>
+        <path d="M1712 324 C1656 308 1602 292 1544 296 C1602 304 1652 322 1704 338 Z" class="branch-bark"/>
+        <path d="M1955 46 C1844 82 1734 110 1620 116 C1536 120 1460 100 1392 72" class="branch-rim"/>
+        <path d="M1955 224 C1860 254 1768 298 1678 348 C1620 378 1562 396 1508 404" class="branch-rim"/>
+      </g>
+      <g class="canopy-fore-soft" filter="url(#soft-feather)">
+        <path d="M1915.4 50.1 Q1918.4 62.1 1903.8 70.1 Q1888.6 78.8 1868.8 74.7 Q1847.9 73.3 1844.3 60.1 Q1833.2 50.1 1841.5 39.3 Q1847.5 26.7 1869.8 28.3 Q1888.5 21.7 1904.4 29.7 Q1917.5 38.4 1915.4 50.1 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M1796.9 56.7 Q1806.7 69.5 1788.6 76.5 Q1773.3 85.7 1752.9 81.3 Q1731.6 79.7 1728.9 66.3 Q1712.2 56.7 1723.5 45.5 Q1732 34 1752.8 31.8 Q1772.3 30.5 1787.8 37.5 Q1806.2 44 1796.9 56.7 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M1658 72 Q1664.2 83.4 1649.6 90.3 Q1635.6 97.7 1619.2 91.1 Q1599.8 92.7 1592.2 82.2 Q1584.9 72 1598.3 63.6 Q1599.6 51.2 1617.5 48.3 Q1636.5 44 1648.3 54.7 Q1663.3 60.9 1658 72 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M1518.5 70.8 Q1523.5 81.1 1510.1 87 Q1497.5 92.9 1483.4 87.5 Q1466.2 89.1 1464.1 78.5 Q1451.6 70.8 1463.9 63.1 Q1466.9 53.1 1483.1 53.4 Q1498 47.4 1506.4 57.5 Q1521.3 61.2 1518.5 70.8 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M1414.4 47 Q1418.8 54.4 1408 57.6 Q1400.5 62.5 1391 58.3 Q1379.2 59.8 1374.4 53.4 Q1369.7 47 1378 41.7 Q1377.9 33.2 1390.5 34.3 Q1400.6 31.3 1406.5 37.7 Q1418.9 39.6 1414.4 47 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M1904.3 181.5 Q1905.3 192.9 1890.2 199.3 Q1877 207.5 1860.6 200.4 Q1840.9 202.4 1835.1 191.3 Q1824.4 181.5 1831.8 170.8 Q1838.8 159 1860.2 161.6 Q1876.7 156.5 1887.5 165.9 Q1906.1 169.9 1904.3 181.5 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M1763.4 189.6 Q1768.4 202.2 1749.5 207.3 Q1736.8 215.4 1719.2 213.3 Q1702.7 209.7 1698.6 198.6 Q1685.4 189.6 1701 181.3 Q1700.2 167.5 1719.9 167.8 Q1737.1 162.7 1748.4 172.8 Q1767.5 177.2 1763.4 189.6 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M1641.2 227.1 Q1648.1 236.9 1632.8 240.1 Q1624.2 248 1610.3 245.6 Q1596.3 243.8 1593.1 234.5 Q1581.3 227.1 1589.9 218.6 Q1594.6 208.9 1611.2 211.1 Q1625 203.8 1632.5 214.3 Q1647.8 217.4 1641.2 227.1 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M1893.5 300.3 Q1898.5 311.9 1878.8 314.9 Q1869.8 326.1 1852.6 322.2 Q1835.4 320.2 1829.9 309.6 Q1816.6 300.3 1832.5 291.7 Q1833.6 278.9 1852.9 279.3 Q1869.2 275.9 1883.9 281.6 Q1898.4 288.7 1893.5 300.3 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M1766.5 319.2 Q1771.9 329.9 1760 337.6 Q1746.4 345.3 1729 341.3 Q1711.4 339.5 1706.5 328.5 Q1697.8 319.2 1710.1 311 Q1712.7 299.9 1729.5 298.6 Q1746.6 292.4 1755.6 304.3 Q1772.6 308.3 1766.5 319.2 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M1637.5 361.7 Q1640.2 372 1622.3 374.5 Q1613.6 382.8 1599.9 378.1 Q1582.2 380.2 1580.5 369.3 Q1570.6 361.7 1581.9 354.4 Q1584.7 345 1599.7 344.8 Q1614.4 338.4 1621.8 349.2 Q1639.1 351.7 1637.5 361.7 Z" class="blossom-puff-light" opacity=".34"/>
+        <path d="M1538.2 395.6 Q1541.9 403.6 1528.7 405.5 Q1522.8 412.9 1512.5 408 Q1499.6 409.8 1495.8 402.3 Q1490.1 395.6 1495.9 389 Q1499.5 381.3 1511.7 381 Q1522.6 378.7 1532 383 Q1539.9 388.3 1538.2 395.6 Z" class="blossom-puff-mid" opacity=".34"/>
+        <path d="M1824.5 417.7 Q1826.2 426.9 1816.3 433 Q1805.1 437.3 1793.5 433.1 Q1779 434.7 1775.7 425.3 Q1766.1 417.7 1778.7 411 Q1779.4 401 1793.5 402.2 Q1805.3 397.6 1813.6 404.7 Q1824.8 409 1824.5 417.7 Z" class="blossom-puff-light" opacity=".34"/>
+      </g>
+      <g class="canopy-buds">
+        <use href="#sakura-flower-rose" transform="translate(1918.5,71.3) rotate(271.1) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1905.3,19.1) rotate(175.4) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1923,31.4) rotate(321.9) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1869.3,65.1) rotate(74.8) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1882,20.7) rotate(163.3) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1868.2,70.6) rotate(18) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1785.8,83) rotate(41.1) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1794.9,60.8) rotate(151.4) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1730,79.6) rotate(124.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1801.1,48.5) rotate(123.9) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1775.5,36) rotate(22.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1755.2,103.2) rotate(111.1) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1613,106) rotate(258.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1617.7,111.9) rotate(349.7) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1666.2,81.8) rotate(221.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1639.9,99.4) rotate(249.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1654.3,84) rotate(194.5) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1613.4,100.4) rotate(152.9) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1504.4,70.2) rotate(300) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1502.4,77) rotate(304.7) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1493.4,90.5) rotate(123.7) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1483,88.3) rotate(210.8) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1497.4,51.7) rotate(20.2) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1417.9,59.2) rotate(181.9) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1407.9,54.2) rotate(130) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1422.4,44.3) rotate(242.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1894.4,162.5) rotate(223.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1871.5,151.3) rotate(346.5) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1886.5,166.1) rotate(315) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1843.4,183.6) rotate(33.2) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1875.6,172.4) rotate(317) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1729.3,230.6) rotate(87.4) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1709.9,185.8) rotate(213.8) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1765.3,172.5) rotate(85.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1719.8,230.5) rotate(135.7) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1754.2,203.8) rotate(234.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1752.6,198.3) rotate(294.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1634.5,238.4) rotate(170.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1574.8,219.3) rotate(26.1) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1596.9,196.1) rotate(12.9) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1622,253.5) rotate(0.5) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1889.2,309.3) rotate(193.2) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1905.7,313.1) rotate(183.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1845.3,305) rotate(248) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1837.4,283.8) rotate(317.6) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1908.2,300.7) rotate(129.2) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1769.5,341.7) rotate(346) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1700.4,310.6) rotate(125.3) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1710.2,343.6) rotate(338.3) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1717.4,305.8) rotate(105) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1766,296.9) rotate(92.1) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1729.9,314.8) rotate(212.4) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1585,345.8) rotate(149.7) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1578.7,364.5) rotate(208.3) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1607.9,347.5) rotate(84.7) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1601,376.2) rotate(180.6) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1625,359.8) rotate(56.4) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1493.8,383.4) rotate(94.7) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1485.4,403.9) rotate(351.5) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1502.3,374.5) rotate(143.6) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1826.2,428.5) rotate(302.5) scale(0.4)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1833.2,406.2) rotate(160.1) scale(0.5)" opacity=".82"/>
+        <use href="#sakura-flower-rose" transform="translate(1783.1,429.4) rotate(156) scale(0.3)" opacity=".82"/>
+        <use href="#sakura-flower-soft" transform="translate(1813.4,400) rotate(283.9) scale(0.3)" opacity=".82"/>
+      </g>
+      <g class="canopy-leaves">
+        <use href="#mint-leaf" transform="translate(1814,106) rotate(-32) scale(1)"/>
+        <use href="#mint-leaf" transform="translate(1674,96) rotate(26) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(1530,88) rotate(-38) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(1670,228) rotate(-48) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(1792,246) rotate(-24) scale(1)"/>
+        <use href="#mint-leaf" transform="translate(1642,320) rotate(32) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(1548,374) rotate(-22) scale(0.8)"/>
+        <use href="#mint-leaf" transform="translate(1832,364) rotate(-62) scale(0.9)"/>
+        <use href="#mint-leaf" transform="translate(1772,448) rotate(-70) scale(0.8)"/>
+      </g>
+      <g class="canopy-hero">
+        <use href="#sakura-flower-bright" transform="translate(1880.3,19.6) rotate(305.1) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(1895.1,98.4) rotate(14) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(1853.2,45.9) rotate(260.2) scale(0.9)"/>
+        <use href="#sakura-flower-bright" transform="translate(1877.3,69.5) rotate(67.4) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1836.3,56.1) rotate(247.4) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1916.9,77.7) rotate(84.6) scale(0.8)"/>
+        <use href="#sakura-flower-bright" transform="translate(1924.8,84.3) rotate(31.7) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(1873.3,34.2) rotate(323.9) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1849.3,88.9) rotate(142) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(1851,83.1) rotate(304.7) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(1785.5,62.9) rotate(226.6) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(1720.3,31.3) rotate(43.9) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1800.6,63.6) rotate(270.4) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(1775.2,29.5) rotate(22) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(1771.9,108.9) rotate(211.3) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(1813.6,68.3) rotate(26.2) scale(0.9)"/>
+        <use href="#sakura-flower-bright" transform="translate(1727,40.2) rotate(260.9) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1772.2,101.3) rotate(98.4) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1787.5,44.5) rotate(192.7) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1766.9,35.9) rotate(32.5) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(1589.2,80) rotate(255.6) scale(0.9)"/>
+        <use href="#sakura-flower-soft" transform="translate(1608.2,58.5) rotate(267.3) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1662.2,56.4) rotate(124.6) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(1618,114.3) rotate(152.5) scale(0.9)"/>
+        <use href="#sakura-flower-soft" transform="translate(1622.7,122.1) rotate(91.5) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(1627.4,96.5) rotate(139) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(1600.7,86.1) rotate(91.7) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1659.4,92.6) rotate(43.8) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1639.2,35.9) rotate(26.7) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(1640.5,44.2) rotate(271.1) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(1446.3,91.5) rotate(39.6) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1442.8,58) rotate(34.4) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1526.6,85) rotate(279.7) scale(0.8)"/>
+        <use href="#sakura-flower-bright" transform="translate(1437.4,84.8) rotate(311) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1493.6,80.2) rotate(242) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1443.4,91.5) rotate(80.9) scale(1.1)"/>
+        <use href="#sakura-flower-bright" transform="translate(1507.1,95.3) rotate(193.8) scale(0.5)"/>
+        <use href="#sakura-flower-soft" transform="translate(1480.2,38.9) rotate(281) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1382.8,75.1) rotate(53.8) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1366.4,39.6) rotate(197.1) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(1410.3,34.5) rotate(356.4) scale(1.2)"/>
+        <use href="#sakura-flower-bright" transform="translate(1369.6,35.1) rotate(104.4) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(1401.2,73.6) rotate(216.4) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1898.7,210.3) rotate(30.3) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1871.5,189.9) rotate(335.7) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(1868.5,147) rotate(9) scale(1.1)"/>
+        <use href="#sakura-flower-bright" transform="translate(1875.4,217.6) rotate(299.9) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(1816.1,188.3) rotate(286.2) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(1844.4,155.8) rotate(167.9) scale(1.2)"/>
+        <use href="#sakura-flower-bright" transform="translate(1835.8,221.2) rotate(344.4) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1882.6,195.3) rotate(42.8) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(1818.9,168.1) rotate(317.9) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1751.5,166.9) rotate(329.7) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1741.8,212.4) rotate(188.5) scale(1.1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1773.2,206.1) rotate(164.4) scale(0.9)"/>
+        <use href="#sakura-flower-bright" transform="translate(1700.3,162.3) rotate(51.5) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(1702.3,178.5) rotate(169) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1683.5,215.7) rotate(9) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(1686.9,182.8) rotate(110.5) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(1681.2,171.1) rotate(184.4) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1714.7,228.6) rotate(246.9) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1768.4,207.9) rotate(217.3) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(1608.3,185.2) rotate(279.7) scale(0.8)"/>
+        <use href="#sakura-flower-soft" transform="translate(1578.1,223.7) rotate(109.1) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1627,242.5) rotate(116.9) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(1585.4,240) rotate(115.7) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(1653,200.1) rotate(217.4) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1641.6,253.8) rotate(210) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1596.7,243.7) rotate(87.9) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1849.5,288.8) rotate(278.3) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(1918.2,303.2) rotate(165) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1858.8,263) rotate(222.4) scale(1)"/>
+        <use href="#sakura-flower-bright" transform="translate(1851.6,253.8) rotate(255.8) scale(1.1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1873.4,257.9) rotate(209.4) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(1840.2,283.9) rotate(82.4) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(1912.8,273.5) rotate(23.9) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1829.2,306.9) rotate(131.4) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(1881.8,328.4) rotate(48.2) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1750.7,300.8) rotate(300.8) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(1729.1,302.1) rotate(14.2) scale(0.7)"/>
+        <use href="#sakura-flower-rose" transform="translate(1750.2,323.9) rotate(334.9) scale(0.8)"/>
+        <use href="#sakura-flower-bright" transform="translate(1725,353.2) rotate(57.9) scale(0.9)"/>
+        <use href="#sakura-flower-soft" transform="translate(1747.8,329.6) rotate(253.6) scale(1.2)"/>
+        <use href="#sakura-flower-rose" transform="translate(1706.5,323.9) rotate(259.1) scale(0.8)"/>
+        <use href="#sakura-flower-bright" transform="translate(1744.3,332.8) rotate(124.5) scale(1.2)"/>
+        <use href="#sakura-flower-soft" transform="translate(1756.6,297) rotate(87.7) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1754.4,290.8) rotate(116.7) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(1694.3,295) rotate(307.1) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(1598.4,386.4) rotate(69.5) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(1608.5,380.3) rotate(26.1) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1618.2,326.4) rotate(344.8) scale(1.1)"/>
+        <use href="#sakura-flower-bright" transform="translate(1589.2,378.2) rotate(28.9) scale(1)"/>
+        <use href="#sakura-flower-soft" transform="translate(1589.7,368.6) rotate(351.9) scale(1)"/>
+        <use href="#sakura-flower-rose" transform="translate(1593.9,343.9) rotate(156.9) scale(0.8)"/>
+        <use href="#sakura-flower-bright" transform="translate(1589.1,360.4) rotate(344.7) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(1577.7,332.7) rotate(272.3) scale(0.6)"/>
+        <use href="#sakura-flower-bright" transform="translate(1527.2,414.7) rotate(102.5) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(1494.3,397) rotate(319.1) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1491.7,397.3) rotate(27.9) scale(1.2)"/>
+        <use href="#sakura-flower-bright" transform="translate(1513.3,368.8) rotate(48.7) scale(0.6)"/>
+        <use href="#sakura-flower-soft" transform="translate(1482.5,375) rotate(170.9) scale(0.5)"/>
+        <use href="#sakura-flower-bright" transform="translate(1810.3,442.8) rotate(250) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(1802.7,381.3) rotate(298.4) scale(0.8)"/>
+        <use href="#sakura-flower-rose" transform="translate(1786.2,399.3) rotate(171.3) scale(0.7)"/>
+        <use href="#sakura-flower-bright" transform="translate(1802.1,394.9) rotate(185.2) scale(0.7)"/>
+        <use href="#sakura-flower-soft" transform="translate(1773.3,422) rotate(70.6) scale(0.6)"/>
+        <use href="#sakura-flower-rose" transform="translate(1785.9,431.1) rotate(157.8) scale(0.6)"/>
+      </g>
+        <g class="night">
+          <g transform="translate(1608,122)"><g class="lantern-sway sway-b" style="animation-delay:-2.8s"><line x1="0" y1="0" x2="0" y2="82" stroke="#392a54" stroke-width="1.4"/><g transform="translate(0,82) scale(0.8)"><use href="#yozakura-lantern"/></g></g></g>
+      <g transform="translate(1764,294)"><g class="lantern-sway sway-a" style="animation-delay:-5.4s"><line x1="0" y1="0" x2="0" y2="62" stroke="#392a54" stroke-width="1.4"/><g transform="translate(0,62) scale(1)"><use href="#yozakura-lantern"/></g></g></g>
+        </g>
+      </g>
+    </g>
+
+  </g>
+</svg>

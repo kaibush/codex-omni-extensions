@@ -9,6 +9,12 @@
 ```text
 codex-omni-extensions/
 ├── themes/                         # 主题包（每个子目录独立对应一个 .omni-pkg）
+│   ├── citrus-veranda/             # 澄橘晴廊（地中海明暖橘光 + 斑驳橄榄摇影 / 暮色铁艺灯笼）
+│   ├── prism-atelier/              # 流光画室（琉璃棱镜色散 + WebGL 着色器 + 五章交互光影巡展）
+│   ├── sakura-tram/                # 春樱电车（晴空樱瓣 + 跨河电车穿梭 / 夜樱灯火）
+│   ├── jade-courtyard/             # 青瓷竹庭（宋瓷天青 + 大静微动：月洞门、竹影、焚烟、石钵涟漪）
+│   ├── kinetic-arcade/             # 波普电玩城（明亮波普撞色 + 孔版印刷几何跃动 / 霓虹线框）
+│   ├── aurora-observatory/         # 极光星台（北欧昼静冰晕 / 极夜极光 + WebGL 着色器 + 星盘连星仪）
 │   ├── paper-cove/                 # 晴湾纸舟（银白水面、纸舟与涟漪）
 │   ├── rain-pond/                  # 听雨小池（柔焦雨窗散景 + 动态微雨）
 │   ├── wind-meadow/                # 风过草甸
@@ -19,6 +25,9 @@ codex-omni-extensions/
 │   └── glacier-cyber-3d-suite/     # 冰原行者（3D 巡航探索 + 壁纸）
 ├── plugins/                        # 功能扩展插件（TSX + Vitest 单元测试）
 │   ├── background-tuner/           # 背景调光台（悬浮实时调节透明度/明亮度/模糊度）
+│   ├── code-pet/                   # 桌面灵宠（4 种动画灵宠 + AI 会话心情联动 + 投喂与接星星小游戏）
+│   ├── focus-ritual/               # 心流仪式台（番茄专注环 + 呼吸引导 + Web Audio 实时自然白噪混音）
+│   ├── prompt-alchemy/             # 提示词炼金炉（工程模板库 + 变量渲染 + 炼金胶囊融合一键注入）
 │   ├── recent-sessions-pro/        # 最近对话增强
 │   └── session-radar/              # 会话雷达
 ├── scripts/

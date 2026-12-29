@@ -1,0 +1,859 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <title>波普电玩城 · Kinetic Pop Studio</title>
+  <desc>新粗野主义孟菲斯波普与孔版印刷海报工作室：白昼以奶油纸底、电光钴蓝、珊瑚红、阳光黄与薄荷绿构筑几何图腾；入夜化作霓虹孔版俱乐部，点亮赛博线框与街机扫描线。</desc>
+  <style>
+    .night { display: none }
+    #night:target ~ .day, #night-live:target ~ .day { display: none }
+    #night:target ~ .night, #night-live:target ~ .night { display: inline }
+
+    .scan-sweep { opacity: 0 }
+    .wing-left, .wing-right { transition: opacity .35s ease }
+
+    @media (max-width: 1180px) {
+      .wing-left, .wing-right { opacity: .68 }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .wing-left, .wing-right { opacity: .42 }
+      .corner-band { opacity: .94 }
+    }
+    @media (max-width: 680px) {
+      .wing-left, .wing-right { opacity: .24 }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :target[id$="live"] ~ .day .k-spin-cw,
+      :target[id$="live"] ~ .night .k-spin-cw {
+        animation: spinCW 24s linear infinite;
+      }
+      :target[id$="live"] ~ .day .k-spin-ccw,
+      :target[id$="live"] ~ .night .k-spin-ccw {
+        animation: spinCCW 19s linear infinite;
+      }
+      :target[id$="live"] ~ .day .k-orbit-a,
+      :target[id$="live"] ~ .night .k-orbit-a {
+        animation: spinCW 14s linear infinite;
+      }
+      :target[id$="live"] ~ .day .k-orbit-b,
+      :target[id$="live"] ~ .night .k-orbit-b {
+        animation: spinCCW 16s linear infinite;
+      }
+      :target[id$="live"] ~ .day .k-bob-hero,
+      :target[id$="live"] ~ .night .k-bob-hero {
+        animation: bobHero 6.4s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-bob-cube,
+      :target[id$="live"] ~ .night .k-bob-cube {
+        animation: bobCube 5.2s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-bob-prism,
+      :target[id$="live"] ~ .night .k-bob-prism {
+        animation: bobPrism 5.8s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-float-cap-a,
+      :target[id$="live"] ~ .night .k-float-cap-a {
+        animation: floatCapA 6.6s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-float-cap-b,
+      :target[id$="live"] ~ .night .k-float-cap-b {
+        animation: floatCapB 5.9s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-shadow-hero,
+      :target[id$="live"] ~ .night .k-shadow-hero {
+        animation: shadowPulse 6.4s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-shadow-cube,
+      :target[id$="live"] ~ .night .k-shadow-cube {
+        animation: shadowPulse 5.2s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-wave-l,
+      :target[id$="live"] ~ .night .k-wave-l {
+        animation: waveGlide 4.8s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-wave-r,
+      :target[id$="live"] ~ .night .k-wave-r {
+        animation: waveGlideRev 5.4s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .day .k-pop-pulse,
+      :target[id$="live"] ~ .night .k-pop-pulse {
+        animation: popPulse 3.8s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .night .k-neon-pulse {
+        animation: neonPulse 4.2s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .night .k-scan-sweep-l {
+        animation: scanSweep 7.6s linear infinite;
+      }
+      :target[id$="live"] ~ .night .k-scan-sweep-r {
+        animation: scanSweep 8.8s linear infinite;
+        animation-delay: -4.2s;
+      }
+
+      @keyframes spinCW {
+        from { transform: rotate(0deg) }
+        to { transform: rotate(360deg) }
+      }
+      @keyframes spinCCW {
+        from { transform: rotate(360deg) }
+        to { transform: rotate(0deg) }
+      }
+      @keyframes bobHero {
+        0%, 100% { transform: translate(0px, 0px) }
+        50% { transform: translate(0px, -16px) }
+      }
+      @keyframes bobCube {
+        0%, 100% { transform: translate(0px, 0px) rotate(0deg) }
+        50% { transform: translate(0px, -14px) rotate(2.5deg) }
+      }
+      @keyframes bobPrism {
+        0%, 100% { transform: translate(0px, 0px) rotate(0deg) }
+        50% { transform: translate(0px, -12px) rotate(-2.5deg) }
+      }
+      @keyframes floatCapA {
+        0%, 100% { transform: translate(0px, 0px) rotate(0deg) }
+        50% { transform: translate(5px, -13px) rotate(6deg) }
+      }
+      @keyframes floatCapB {
+        0%, 100% { transform: translate(0px, 0px) rotate(0deg) }
+        50% { transform: translate(-5px, -12px) rotate(6deg) }
+      }
+      @keyframes shadowPulse {
+        0%, 100% { transform: scale(1); opacity: .92 }
+        50% { transform: scale(.86); opacity: .54 }
+      }
+      @keyframes waveGlide {
+        0%, 100% { transform: translateY(-10px) scaleX(1) }
+        50% { transform: translateY(10px) scaleX(1.09) }
+      }
+      @keyframes waveGlideRev {
+        0%, 100% { transform: translateY(10px) scaleX(1) }
+        50% { transform: translateY(-10px) scaleX(1.09) }
+      }
+      @keyframes popPulse {
+        0%, 100% { transform: scale(1); opacity: .95 }
+        50% { transform: scale(1.12); opacity: .72 }
+      }
+      @keyframes neonPulse {
+        0%, 100% { opacity: .98 }
+        50% { opacity: .66 }
+      }
+      @keyframes scanSweep {
+        0% { transform: translateY(-140px); opacity: 0 }
+        12% { opacity: .78 }
+        88% { opacity: .78 }
+        100% { transform: translateY(1240px); opacity: 0 }
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Day & Night Base Paper / Midnight Gradients -->
+    <radialGradient id="day-paper" cx="50%" cy="48%" r="72%">
+      <stop offset="0%" stop-color="#fffef7"/>
+      <stop offset="72%" stop-color="#fffdf3"/>
+      <stop offset="100%" stop-color="#f7f2df"/>
+    </radialGradient>
+    <radialGradient id="night-ink" cx="50%" cy="48%" r="74%">
+      <stop offset="0%" stop-color="#111322"/>
+      <stop offset="68%" stop-color="#10121e"/>
+      <stop offset="100%" stop-color="#0a0c16"/>
+    </radialGradient>
+
+    <!-- Night Neon Ambient Corner Blooms (strictly perimeter) -->
+    <radialGradient id="bloom-cyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity=".28"/>
+      <stop offset="55%" stop-color="#22d3ee" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom-magenta" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity=".26"/>
+      <stop offset="55%" stop-color="#f43f5e" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom-violet" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity=".28"/>
+      <stop offset="58%" stop-color="#8b5cf6" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bloom-lime" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#a3e635" stop-opacity=".22"/>
+      <stop offset="58%" stop-color="#a3e635" stop-opacity=".05"/>
+      <stop offset="100%" stop-color="#a3e635" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Night Arcade Scanline Sweep Beams -->
+    <linearGradient id="scan-beam-cyan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#22d3ee" stop-opacity="0"/>
+      <stop offset="47%" stop-color="#22d3ee" stop-opacity=".16"/>
+      <stop offset="50%" stop-color="#67e8f9" stop-opacity=".55"/>
+      <stop offset="53%" stop-color="#22d3ee" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="scan-beam-magenta" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f43f5e" stop-opacity="0"/>
+      <stop offset="47%" stop-color="#f43f5e" stop-opacity=".15"/>
+      <stop offset="50%" stop-color="#fb7185" stop-opacity=".52"/>
+      <stop offset="53%" stop-color="#f43f5e" stop-opacity=".15"/>
+      <stop offset="100%" stop-color="#f43f5e" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Neon Glow Filter (Night Mode) -->
+    <filter id="neon-glow" x="-35%" y="-35%" width="170%" height="170%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <!-- Center Clean Margin Mask (keeps center chat reading canvas razor-sharp) -->
+    <radialGradient id="edge-mask-grad" cx="50%" cy="50%" r="58%">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="54%" stop-color="#000000"/>
+      <stop offset="76%" stop-color="#888888"/>
+      <stop offset="100%" stop-color="#ffffff"/>
+    </radialGradient>
+    <mask id="perimeter-mask">
+      <rect width="1920" height="1200" fill="url(#edge-mask-grad)"/>
+    </mask>
+
+    <!-- Swiss Micro-Grid Patterns -->
+    <pattern id="grid-day" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#141418" stroke-width="1" stroke-opacity=".085"/>
+      <circle cx="0" cy="0" r="1.4" fill="#141418" fill-opacity=".16"/>
+    </pattern>
+    <pattern id="grid-night" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#22d3ee" stroke-width="1" stroke-opacity=".11"/>
+      <circle cx="0" cy="0" r="1.5" fill="#22d3ee" fill-opacity=".28"/>
+    </pattern>
+
+    <!-- Night Arcade CRT Scanlines Pattern -->
+    <pattern id="arcade-scanlines" width="8" height="6" patternUnits="userSpaceOnUse">
+      <rect width="8" height="1.5" fill="#22d3ee" fill-opacity=".085"/>
+    </pattern>
+
+    <!-- Risograph Halftone Dot Matrices (Day) -->
+    <pattern id="dots-coral-day" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.4" fill="#ff4757"/>
+    </pattern>
+    <pattern id="dots-cobalt-day" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.8" fill="#2563eb"/>
+    </pattern>
+    <pattern id="dots-yellow-day" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.5" fill="#facc15"/>
+    </pattern>
+    <pattern id="dots-mint-day" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.1" fill="#10b981"/>
+    </pattern>
+    <pattern id="dots-ink-day" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.2" fill="#141418" fill-opacity=".42"/>
+    </pattern>
+
+    <!-- Risograph Halftone Dot Matrices (Night) -->
+    <pattern id="dots-magenta-night" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.1" fill="#f43f5e" fill-opacity=".85"/>
+    </pattern>
+    <pattern id="dots-cyan-night" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="8" cy="8" r="3.3" fill="#22d3ee" fill-opacity=".80"/>
+    </pattern>
+    <pattern id="dots-lime-night" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="7" cy="7" r="3.1" fill="#a3e635" fill-opacity=".82"/>
+    </pattern>
+    <pattern id="dots-violet-night" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.2" fill="#8b5cf6" fill-opacity=".68"/>
+    </pattern>
+
+    <!-- Diagonal Risograph Stripes -->
+    <pattern id="stripes-yellow-day" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#fffef7"/>
+      <rect width="8" height="16" fill="#facc15"/>
+    </pattern>
+    <pattern id="stripes-cobalt-day" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="14" height="14" fill="#fffef7"/>
+      <rect width="6.5" height="14" fill="#2563eb"/>
+    </pattern>
+    <pattern id="stripes-cyan-night" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="16" height="16" fill="#10121e"/>
+      <rect width="5" height="16" fill="#22d3ee" fill-opacity=".55"/>
+    </pattern>
+    <pattern id="stripes-lime-night" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <rect width="14" height="14" fill="#10121e"/>
+      <rect width="4.5" height="14" fill="#a3e635" fill-opacity=".52"/>
+    </pattern>
+    <pattern id="stripes-violet-night" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <rect width="14" height="14" fill="#14172b"/>
+      <rect width="5" height="14" fill="#8b5cf6" fill-opacity=".58"/>
+    </pattern>
+
+    <!-- Neo-Brutalist Arcade Checkerboard -->
+    <pattern id="checker-day" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#fffef7"/>
+      <rect width="12" height="12" fill="#141418"/>
+      <rect x="12" y="12" width="12" height="12" fill="#141418"/>
+    </pattern>
+    <pattern id="checker-night" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect width="24" height="24" fill="#10121e"/>
+      <rect width="12" height="12" fill="#22d3ee" fill-opacity=".28"/>
+      <rect x="12" y="12" width="12" height="12" fill="#22d3ee" fill-opacity=".28"/>
+    </pattern>
+
+    <!-- Reusable Vector Symbols (centered at 0,0 for clean rotation/scale) -->
+    <!-- 8-Point Pop Starburst -->
+    <path id="starburst-8" d="M64 0L25.9 10.7L45.3 45.3L10.7 25.9L0 64L-10.7 25.9L-45.3 45.3L-25.9 10.7L-64 0L-25.9 -10.7L-45.3 -45.3L-10.7 -25.9L0 -64L10.7 -25.9L45.3 -45.3L25.9 -10.7Z"/>
+    <!-- 4-Point Arcade Spark -->
+    <path id="spark-4" d="M0 -24Q3 -3 24 0Q3 3 0 24Q-3 3 -24 0Q-3 -3 0 -24Z"/>
+    <!-- Memphis Vertical Wave Squiggle -->
+    <path id="wave-squiggle" d="M0 -160Q26 -140 0 -120Q-26 -100 0 -80Q26 -60 0 -40Q-26 -20 0 0Q26 20 0 40Q-26 60 0 80Q26 100 0 120Q-26 140 0 160"/>
+    <!-- Memphis Horizontal Zig-Zag Bolt -->
+    <path id="zigzag-bolt" d="M-54 10L-36 -10L-18 10L0 -10L18 10L36 -10L54 10"/>
+    <!-- Print Registration Mark (+) -->
+    <g id="reg-mark" fill="none" stroke="currentColor" stroke-width="1.6">
+      <circle r="8.5"/>
+      <line x1="-15" y1="0" x2="15" y2="0"/>
+      <line x1="0" y1="-15" x2="0" y2="15"/>
+      <circle r="2.2" fill="currentColor" stroke="none"/>
+    </g>
+    <!-- Capsule Clip Shape -->
+    <clipPath id="clip-capsule">
+      <rect x="-56" y="-24" width="112" height="48" rx="24"/>
+    </clipPath>
+  </defs>
+
+  <!-- State anchors MUST precede rendered elements for CSS :target sibling selectors -->
+  <g id="day"/><g id="live"/><g id="night"/><g id="night-live"/>
+
+  <!-- ====================================================================== -->
+  <!-- DAY MODE: BRIGHT NEO-BRUTALIST MEMPHIS POP + RISOGRAPH PRINT STUDIO    -->
+  <!-- ====================================================================== -->
+  <g class="day">
+    <!-- Base Risograph Cream Stock + Perimeter Swiss Grid -->
+    <rect width="1920" height="1200" fill="url(#day-paper)"/>
+    <rect width="1920" height="1200" fill="url(#grid-day)" mask="url(#perimeter-mask)"/>
+
+    <!-- Crisp Poster Margin Border -->
+    <rect x="34" y="34" width="1852" height="1132" fill="none" stroke="#141418" stroke-width="1.6" stroke-opacity=".22"/>
+    <g color="#141418" opacity=".52">
+      <use href="#reg-mark" transform="translate(1858 62)"/>
+      <use href="#reg-mark" transform="translate(62 1138)"/>
+      <use href="#reg-mark" transform="translate(960 22) scale(.78)"/>
+      <use href="#reg-mark" transform="translate(960 1178) scale(.78)"/>
+      <!-- Editorial crop ticks flanking center poster header/footer -->
+      <path d="M760 22H928M992 22H1160M760 1178H928M992 1178H1160" stroke="#141418" stroke-width="1.2" stroke-dasharray="4 8"/>
+      <!-- Side calibration ruler ticks -->
+      <path d="M16 480H28M16 520H24M16 560H28M16 600H32M16 640H28M16 680H24M16 720H28" stroke="#141418" stroke-width="1.5"/>
+      <path d="M1892 480H1904M1896 520H1904M1892 560H1904M1888 600H1904M1892 640H1904M1896 680H1904M1892 720H1904" stroke="#141418" stroke-width="1.5"/>
+    </g>
+
+    <!-- Risograph Spot-Ink Color Calibration Bars -->
+    <g transform="translate(1646, 44)">
+      <rect x="3" y="3" width="136" height="18" fill="#141418"/>
+      <rect x="0" y="0" width="28" height="18" fill="#2563eb" stroke="#141418" stroke-width="2"/>
+      <rect x="27" y="0" width="28" height="18" fill="#ff4757" stroke="#141418" stroke-width="2"/>
+      <rect x="54" y="0" width="28" height="18" fill="#facc15" stroke="#141418" stroke-width="2"/>
+      <rect x="81" y="0" width="28" height="18" fill="#10b981" stroke="#141418" stroke-width="2"/>
+      <rect x="108" y="0" width="28" height="18" fill="#141418" stroke="#141418" stroke-width="2"/>
+    </g>
+    <g transform="translate(106, 1130)">
+      <rect x="3" y="3" width="110" height="16" fill="#141418"/>
+      <rect x="0" y="0" width="22" height="16" fill="#ff4757" stroke="#141418" stroke-width="2"/>
+      <rect x="22" y="0" width="22" height="16" fill="#facc15" stroke="#141418" stroke-width="2"/>
+      <rect x="44" y="0" width="22" height="16" fill="#10b981" stroke="#141418" stroke-width="2"/>
+      <rect x="66" y="0" width="22" height="16" fill="#2563eb" stroke="#141418" stroke-width="2"/>
+      <rect x="88" y="0" width="22" height="16" fill="#fffef7" stroke="#141418" stroke-width="2"/>
+    </g>
+
+    <!-- TOP-LEFT ANCHOR: Bauhaus Quarter-Arc, Riso Halftone Slab & Orbiting Ring -->
+    <g class="corner-band">
+      <!-- Halftone Coral Riso Overprint Slab -->
+      <rect x="128" y="72" width="276" height="112" fill="url(#dots-coral-day)" opacity=".86"/>
+      <!-- Bold Bauhaus Concentric Quarter-Circle in Corner -->
+      <path d="M0 0H290A290 290 0 0 1 0 290Z" fill="#2563eb" opacity=".14"/>
+      <path d="M0 0H218A218 218 0 0 1 0 218Z" fill="#2563eb"/>
+      <path d="M0 0H144A144 144 0 0 1 0 144Z" fill="#facc15"/>
+      <path d="M0 0H74A74 74 0 0 1 0 74Z" fill="#ff4757"/>
+      <path d="M218 0A218 218 0 0 1 0 218M144 0A144 144 0 0 1 0 144M74 0A74 74 0 0 1 0 74" fill="none" stroke="#141418" stroke-width="3.5"/>
+      <!-- Top-left print registration mark cleanly over corner arc -->
+      <g color="#fffef7" opacity=".88">
+        <use href="#reg-mark" transform="translate(46 46) scale(.86)"/>
+      </g>
+      <!-- Diagonal Striped Bauhaus Semicircle with Hard Neo-Brutalist Shadow -->
+      <g transform="translate(376, 88)">
+        <path d="M-56 6A56 56 0 0 1 56 6Z" fill="#141418" transform="translate(7 7)"/>
+        <path d="M-56 6A56 56 0 0 1 56 6Z" fill="url(#stripes-yellow-day)" stroke="#141418" stroke-width="3.2" stroke-linejoin="round"/>
+      </g>
+      <!-- Orbiting Geometric Ring System (clear of left rail, right at outer margin) -->
+      <g transform="translate(348, 258)">
+        <circle r="74" fill="none" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="10 10" opacity=".78"/>
+        <circle r="46" fill="#fffef7" stroke="#141418" stroke-width="3.2"/>
+        <circle r="21" fill="#10b981" stroke="#141418" stroke-width="3"/>
+        <g class="k-orbit-a">
+          <circle cx="74" cy="0" r="13" fill="#ff4757" stroke="#141418" stroke-width="3"/>
+          <rect x="-84" y="-8" width="22" height="16" rx="8" fill="#facc15" stroke="#141418" stroke-width="2.8"/>
+        </g>
+      </g>
+      <!-- Small Bauhaus Accent Square bridging top-left corner and left wing -->
+      <g transform="translate(154, 336)">
+        <rect x="-18" y="-18" width="36" height="36" fill="#141418" transform="translate(5 5) rotate(15)"/>
+        <rect x="-18" y="-18" width="36" height="36" fill="#facc15" stroke="#141418" stroke-width="3" transform="rotate(15)"/>
+        <circle r="6" fill="#2563eb"/>
+      </g>
+    </g>
+
+    <!-- TOP-RIGHT ANCHOR: Halftone Sun Disc, Memphis Staircase, Rotating Starburst & Bobbing Cube -->
+    <g class="corner-band">
+      <!-- Oversized Cobalt Halftone Disc -->
+      <circle cx="1838" cy="148" r="204" fill="url(#dots-cobalt-day)" opacity=".52"/>
+      <!-- Neo-Brutalist Stepped Memphis Block -->
+      <g transform="translate(1686, 86)">
+        <path d="M0 0H128V30H96V60H64V90H0Z" fill="#141418" transform="translate(7 7)"/>
+        <path d="M0 0H128V30H96V60H64V90H0Z" fill="#ff4757" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+        <path d="M18 18H106M18 42H76M18 66H46" stroke="#fffef7" stroke-width="4" stroke-linecap="square"/>
+      </g>
+      <!-- Rotating 8-Point Pop Starburst -->
+      <g transform="translate(1608, 232)">
+        <g class="k-spin-cw">
+          <use href="#starburst-8" fill="#141418" transform="translate(6 6)"/>
+          <use href="#starburst-8" fill="#facc15" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <circle r="15" fill="#2563eb" stroke="#141418" stroke-width="3"/>
+          <circle r="5.5" fill="#fffef7"/>
+        </g>
+      </g>
+      <!-- Bobbing 3D Isometric Cube with Grounded Halftone Shadow -->
+      <g transform="translate(1784, 356)">
+        <g class="k-shadow-cube">
+          <path d="M0 64L52 90L0 116L-52 90Z" fill="url(#dots-ink-day)"/>
+        </g>
+        <g class="k-bob-cube">
+          <path d="M0 -54L47 -27L0 0L-47 -27Z" fill="#facc15" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-47 -27L0 0V54L-47 27Z" fill="#2563eb" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M0 0L47 -27V27L0 54Z" fill="#ff4757" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-34 -8L-12 5" stroke="#fffef7" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- LEFT WING: Risograph Pillar, Pulsing Wave Squiggle & Floating Pop Capsule -->
+    <g class="wing-left">
+      <!-- Far-Left Mint Halftone Margin Accent -->
+      <rect x="64" y="424" width="96" height="320" fill="url(#dots-mint-day)" opacity=".55"/>
+      <!-- Dual-Pass Risograph Overprint Wave Ribbon (visible beside left-rail too) -->
+      <g transform="translate(274, 588)">
+        <g class="k-wave-l">
+          <use href="#wave-squiggle" fill="none" stroke="#ff4757" stroke-width="11" stroke-linecap="round" transform="translate(8 5)" opacity=".88"/>
+          <use href="#wave-squiggle" fill="none" stroke="#2563eb" stroke-width="11" stroke-linecap="round"/>
+          <use href="#wave-squiggle" fill="none" stroke="#141418" stroke-width="2.4" stroke-linecap="round" transform="translate(-1 0)"/>
+        </g>
+      </g>
+      <!-- Floating Split Pop Capsule -->
+      <g transform="translate(382, 576)">
+        <g class="k-float-cap-a">
+          <g transform="rotate(-28)">
+            <rect x="-56" y="-24" width="112" height="48" rx="24" fill="#141418" transform="translate(7 8)"/>
+            <g clip-path="url(#clip-capsule)">
+              <rect x="-56" y="-24" width="58" height="48" fill="#10b981"/>
+              <rect x="2" y="-24" width="56" height="48" fill="url(#stripes-yellow-day)"/>
+            </g>
+            <rect x="-56" y="-24" width="112" height="48" rx="24" fill="none" stroke="#141418" stroke-width="3.4"/>
+            <line x1="2" y1="-24" x2="2" y2="24" stroke="#141418" stroke-width="3.2"/>
+            <circle cx="-30" cy="0" r="7.5" fill="#fffef7" stroke="#141418" stroke-width="2.5"/>
+          </g>
+        </g>
+      </g>
+      <!-- Memphis Geometric Micro-Accents -->
+      <g transform="translate(358, 412)">
+        <polygon points="0,-18 18,14 -18,14" fill="#facc15" stroke="#141418" stroke-width="3" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(428, 466)">
+        <g class="k-pop-pulse">
+          <use href="#spark-4" fill="#ff4757" stroke="#141418" stroke-width="2.6" transform="scale(.78)"/>
+        </g>
+      </g>
+      <g transform="translate(346, 738)">
+        <circle r="13" fill="none" stroke="#2563eb" stroke-width="5"/>
+        <circle cx="32" cy="-14" r="6" fill="#141418"/>
+      </g>
+    </g>
+
+    <!-- RIGHT WING: Orbiting Bauhaus Target Rings, Wave Squiggle & Isometric Pyramid -->
+    <g class="wing-right">
+      <!-- Dual-Pass Right Margin Wave Squiggle -->
+      <g transform="translate(1826, 628)">
+        <g class="k-wave-r">
+          <use href="#wave-squiggle" fill="none" stroke="#facc15" stroke-width="12" stroke-linecap="round" transform="translate(-8 6)"/>
+          <use href="#wave-squiggle" fill="none" stroke="#10b981" stroke-width="10" stroke-linecap="round"/>
+          <use href="#wave-squiggle" fill="none" stroke="#141418" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+      </g>
+      <!-- Orbiting Concentric Bauhaus Ring Totem -->
+      <g transform="translate(1684, 594)">
+        <circle r="86" fill="url(#dots-yellow-day)" opacity=".45"/>
+        <g class="k-orbit-b">
+          <circle r="82" fill="none" stroke="#141418" stroke-width="2.6" stroke-dasharray="18 12"/>
+          <circle cx="0" cy="-82" r="12" fill="#2563eb" stroke="#141418" stroke-width="3"/>
+          <polygon points="82,-11 94,11 70,11" fill="#ff4757" stroke="#141418" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+        <g class="k-spin-cw">
+          <path d="M0 -50A50 50 0 0 1 50 0H0Z" fill="#2563eb" stroke="#141418" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M0 50A50 50 0 0 1 -50 0H0Z" fill="#ff4757" stroke="#141418" stroke-width="3" stroke-linejoin="round"/>
+          <circle r="50" fill="none" stroke="#141418" stroke-width="3"/>
+        </g>
+        <circle r="16" fill="#fffef7" stroke="#141418" stroke-width="3"/>
+        <path d="M-8 0H8M0 -8V8" stroke="#141418" stroke-width="2.6"/>
+      </g>
+      <!-- Bobbing 3D Isometric Pyramid -->
+      <g transform="translate(1602, 784)">
+        <path d="M0 24L44 45L0 66L-44 45Z" fill="url(#dots-ink-day)" opacity=".75"/>
+        <g class="k-bob-prism">
+          <path d="M0 -64L-44 4L0 28Z" fill="#10b981" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M0 -64L0 28L44 4Z" fill="#fffef7" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M0 -64L0 28L44 4Z" fill="url(#stripes-cobalt-day)" opacity=".42"/>
+          <path d="M0 -64L0 28L44 4Z" fill="none" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- BOTTOM-LEFT ANCHOR: Hero Isometric Architectural Totem, Checkerboard & Starburst -->
+    <g class="corner-band">
+      <!-- Corner Riso Dot Fan -->
+      <path d="M0 1200V920A280 280 0 0 1 280 1200Z" fill="url(#dots-yellow-day)" opacity=".65"/>
+      <!-- Bold Neo-Brutalist Checkerboard Strip -->
+      <g transform="translate(96, 1068)">
+        <rect x="6" y="6" width="264" height="36" fill="#141418"/>
+        <rect width="264" height="36" fill="url(#checker-day)" stroke="#141418" stroke-width="3.2"/>
+        <rect x="264" y="0" width="38" height="36" fill="#10b981" stroke="#141418" stroke-width="3.2"/>
+      </g>
+      <!-- Secondary Rotating Starburst -->
+      <g transform="translate(468, 1054)">
+        <g class="k-spin-ccw">
+          <use href="#starburst-8" fill="#141418" transform="translate(5 5) scale(.62)"/>
+          <use href="#starburst-8" fill="#ff4757" stroke="#141418" stroke-width="4.4" stroke-linejoin="round" transform="scale(.62)"/>
+          <circle r="11" fill="#fffef7" stroke="#141418" stroke-width="3"/>
+        </g>
+      </g>
+      <!-- HERO FLOATING ISOMETRIC MEMPHIS SCULPTURE -->
+      <g transform="translate(338, 912)">
+        <g class="k-shadow-hero">
+          <path d="M0 62L82 104L0 144L-82 104Z" fill="url(#dots-ink-day)"/>
+        </g>
+        <g class="k-bob-hero">
+          <!-- Base Platform -->
+          <path d="M0 -24L72 18L0 60L-72 18Z" fill="#facc15" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-72 18L0 60V96L-72 54Z" fill="#2563eb" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M0 60L72 18V54L0 96Z" fill="#10b981" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <!-- Back-Left Tall Column -->
+          <path d="M0 -90L36 -69L0 -48L-36 -69Z" fill="#fffef7" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M-36 -69L0 -48V18L-36 -3Z" fill="#ff4757" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M0 -48L36 -69V-3L0 18Z" fill="url(#stripes-cobalt-day)" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <!-- Front-Right Step Cube -->
+          <path d="M36 -37L72 -16L36 5L0 -16Z" fill="#10b981" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M0 -16L36 5V39L0 18Z" fill="#ff4757" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <path d="M36 5L72 -16V18L36 39Z" fill="#2563eb" stroke="#141418" stroke-width="3.4" stroke-linejoin="round"/>
+          <!-- Crowning Pop Sun Sphere -->
+          <circle cx="0" cy="-98" r="22" fill="#facc15" stroke="#141418" stroke-width="3.4"/>
+          <path d="M-10 -106A12 12 0 0 1 6 -110" fill="none" stroke="#fffef7" stroke-width="3.6" stroke-linecap="round"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- BOTTOM-RIGHT ANCHOR: Giant Bauhaus Quarter-Arch, Floating Capsule & Zig-Zag Bolt -->
+    <g class="corner-band">
+      <path d="M1920 1200H1590A330 330 0 0 1 1920 870Z" fill="url(#stripes-cobalt-day)" opacity=".46"/>
+      <path d="M1920 1200H1670A250 250 0 0 1 1920 950Z" fill="#2563eb"/>
+      <path d="M1920 1200H1748A172 172 0 0 1 1920 1028Z" fill="#ff4757"/>
+      <path d="M1920 1200H1826A94 94 0 0 1 1920 1106Z" fill="#facc15"/>
+      <path d="M1670 1200A250 250 0 0 1 1920 950M1748 1200A172 172 0 0 1 1920 1028M1826 1200A94 94 0 0 1 1920 1106" fill="none" stroke="#141418" stroke-width="3.6"/>
+      <!-- Bottom-right print registration mark cleanly over corner arc -->
+      <g color="#141418" opacity=".78">
+        <use href="#reg-mark" transform="translate(1874 1154) scale(.86)"/>
+      </g>
+      <!-- Floating Coral + Sunshine Capsule -->
+      <g transform="translate(1686, 984)">
+        <g class="k-float-cap-b">
+          <g transform="rotate(24)">
+            <rect x="-56" y="-24" width="112" height="48" rx="24" fill="#141418" transform="translate(7 7)"/>
+            <g clip-path="url(#clip-capsule)">
+              <rect x="-56" y="-24" width="58" height="48" fill="#ff4757"/>
+              <rect x="2" y="-24" width="56" height="48" fill="#facc15"/>
+            </g>
+            <rect x="-56" y="-24" width="112" height="48" rx="24" fill="none" stroke="#141418" stroke-width="3.4"/>
+            <line x1="2" y1="-24" x2="2" y2="24" stroke="#141418" stroke-width="3.2"/>
+            <circle cx="30" cy="0" r="7.5" fill="#2563eb" stroke="#141418" stroke-width="2.5"/>
+          </g>
+        </g>
+      </g>
+      <!-- Crisp Zig-Zag Bolt & Pop Spark -->
+      <g transform="translate(1542, 1094)">
+        <use href="#zigzag-bolt" fill="none" stroke="#141418" stroke-width="8" stroke-linecap="square" stroke-linejoin="miter" transform="translate(4 5)"/>
+        <use href="#zigzag-bolt" fill="none" stroke="#10b981" stroke-width="7.5" stroke-linecap="square" stroke-linejoin="miter"/>
+      </g>
+      <g transform="translate(1556, 920)">
+        <g class="k-pop-pulse">
+          <use href="#spark-4" fill="#2563eb" stroke="#141418" stroke-width="2.6" transform="scale(.86)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- NIGHT MODE: NEON RISOGRAPH CLUB + GLOWING ARCADE WIREFRAMES            -->
+  <!-- ====================================================================== -->
+  <g class="night">
+    <!-- Deep Midnight Ink Canvas + Perimeter Neon Grid & Arcade Scanlines -->
+    <rect width="1920" height="1200" fill="url(#night-ink)"/>
+    <circle cx="160" cy="150" r="360" fill="url(#bloom-cyan)"/>
+    <circle cx="1780" cy="170" r="380" fill="url(#bloom-magenta)"/>
+    <circle cx="240" cy="1040" r="380" fill="url(#bloom-violet)"/>
+    <circle cx="1780" cy="1050" r="380" fill="url(#bloom-lime)"/>
+    <rect width="1920" height="1200" fill="url(#grid-night)" mask="url(#perimeter-mask)"/>
+    <rect width="1920" height="1200" fill="url(#arcade-scanlines)" mask="url(#perimeter-mask)"/>
+
+    <!-- Kinetic Glowing Arcade Scanline Accents (active only under #night-live) -->
+    <rect class="scan-sweep k-scan-sweep-l" x="260" y="0" width="210" height="110" fill="url(#scan-beam-cyan)"/>
+    <rect class="scan-sweep k-scan-sweep-r" x="1556" y="0" width="330" height="110" fill="url(#scan-beam-magenta)"/>
+
+    <!-- Neon Poster Margin Border & Glowing Registration Marks -->
+    <rect x="34" y="34" width="1852" height="1132" fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-opacity=".34"/>
+    <g color="#22d3ee" opacity=".76">
+      <use href="#reg-mark" transform="translate(62 62)"/>
+      <use href="#reg-mark" transform="translate(1858 62)"/>
+      <use href="#reg-mark" transform="translate(62 1138)"/>
+      <use href="#reg-mark" transform="translate(1858 1138)"/>
+      <use href="#reg-mark" transform="translate(960 22) scale(.78)"/>
+      <use href="#reg-mark" transform="translate(960 1178) scale(.78)"/>
+      <path d="M760 22H928M992 22H1160M760 1178H928M992 1178H1160" stroke="#22d3ee" stroke-width="1.2" stroke-dasharray="4 8" opacity=".55"/>
+      <path d="M16 480H28M16 520H24M16 560H28M16 600H32M16 640H28M16 680H24M16 720H28" stroke="#f43f5e" stroke-width="1.8"/>
+      <path d="M1892 480H1904M1896 520H1904M1892 560H1904M1888 600H1904M1892 640H1904M1896 680H1904M1892 720H1904" stroke="#a3e635" stroke-width="1.8"/>
+    </g>
+
+    <!-- Neon Spot-Ink Calibration Strips -->
+    <g transform="translate(1646, 44)">
+      <rect x="0" y="0" width="28" height="18" fill="#22d3ee" fill-opacity=".22" stroke="#22d3ee" stroke-width="2"/>
+      <rect x="27" y="0" width="28" height="18" fill="#f43f5e" fill-opacity=".22" stroke="#f43f5e" stroke-width="2"/>
+      <rect x="54" y="0" width="28" height="18" fill="#a3e635" fill-opacity=".22" stroke="#a3e635" stroke-width="2"/>
+      <rect x="81" y="0" width="28" height="18" fill="#8b5cf6" fill-opacity=".25" stroke="#8b5cf6" stroke-width="2"/>
+      <rect x="108" y="0" width="28" height="18" fill="#f4f6ff" fill-opacity=".16" stroke="#f4f6ff" stroke-width="2"/>
+    </g>
+    <g transform="translate(106, 1130)">
+      <rect x="0" y="0" width="22" height="16" fill="#f43f5e" fill-opacity=".28" stroke="#f43f5e" stroke-width="2"/>
+      <rect x="22" y="0" width="22" height="16" fill="#a3e635" fill-opacity=".24" stroke="#a3e635" stroke-width="2"/>
+      <rect x="44" y="0" width="22" height="16" fill="#22d3ee" fill-opacity=".24" stroke="#22d3ee" stroke-width="2"/>
+      <rect x="66" y="0" width="22" height="16" fill="#8b5cf6" fill-opacity=".28" stroke="#8b5cf6" stroke-width="2"/>
+      <rect x="88" y="0" width="22" height="16" fill="none" stroke="#f4f6ff" stroke-width="1.8" stroke-opacity=".6"/>
+    </g>
+
+    <!-- TOP-LEFT ANCHOR (NIGHT) -->
+    <g class="corner-band">
+      <rect x="128" y="72" width="276" height="112" fill="url(#dots-magenta-night)" opacity=".60"/>
+      <path d="M0 0H290A290 290 0 0 1 0 290Z" fill="#22d3ee" opacity=".06"/>
+      <path d="M0 0H218A218 218 0 0 1 0 218Z" fill="#8b5cf6" opacity=".18"/>
+      <path d="M0 0H144A144 144 0 0 1 0 144Z" fill="#22d3ee" opacity=".15"/>
+      <path d="M0 0H74A74 74 0 0 1 0 74Z" fill="#f43f5e" opacity=".28"/>
+      <g filter="url(#neon-glow)" class="k-neon-pulse">
+        <path d="M218 0A218 218 0 0 1 0 218" fill="none" stroke="#22d3ee" stroke-width="3.2"/>
+        <path d="M144 0A144 144 0 0 1 0 144" fill="none" stroke="#a3e635" stroke-width="3"/>
+        <path d="M74 0A74 74 0 0 1 0 74" fill="none" stroke="#f43f5e" stroke-width="3"/>
+      </g>
+      <g transform="translate(376, 88)">
+        <path d="M-56 6A56 56 0 0 1 56 6Z" fill="url(#stripes-cyan-night)" stroke="#22d3ee" stroke-width="2.8" stroke-linejoin="round" filter="url(#neon-glow)"/>
+      </g>
+      <g transform="translate(348, 258)">
+        <circle r="74" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="10 10" opacity=".82"/>
+        <circle r="46" fill="#10121e" fill-opacity=".82" stroke="#8b5cf6" stroke-width="3" filter="url(#neon-glow)"/>
+        <circle r="21" fill="#a3e635" fill-opacity=".22" stroke="#a3e635" stroke-width="2.8"/>
+        <g class="k-orbit-a" filter="url(#neon-glow)">
+          <circle cx="74" cy="0" r="12" fill="#10121e" stroke="#f43f5e" stroke-width="3.2"/>
+          <rect x="-84" y="-8" width="22" height="16" rx="8" fill="#10121e" stroke="#a3e635" stroke-width="2.8"/>
+        </g>
+      </g>
+      <g transform="translate(154, 336)" filter="url(#neon-glow)">
+        <rect x="-18" y="-18" width="36" height="36" fill="#a3e635" fill-opacity=".18" stroke="#a3e635" stroke-width="2.6" transform="rotate(15)"/>
+        <circle r="5.5" fill="#22d3ee"/>
+      </g>
+    </g>
+
+    <!-- TOP-RIGHT ANCHOR (NIGHT) -->
+    <g class="corner-band">
+      <circle cx="1838" cy="148" r="204" fill="url(#dots-cyan-night)" opacity=".42"/>
+      <g transform="translate(1686, 86)">
+        <path d="M0 0H128V30H96V60H64V90H0Z" fill="#f43f5e" fill-opacity=".18" stroke="#f43f5e" stroke-width="3.2" stroke-linejoin="round" filter="url(#neon-glow)"/>
+        <path d="M18 18H106M18 42H76M18 66H46" stroke="#22d3ee" stroke-width="3.4" stroke-linecap="square"/>
+      </g>
+      <g transform="translate(1608, 232)">
+        <g class="k-spin-cw" filter="url(#neon-glow)">
+          <use href="#starburst-8" fill="#a3e635" fill-opacity=".18" stroke="#a3e635" stroke-width="3.2" stroke-linejoin="round"/>
+          <use href="#starburst-8" fill="none" stroke="#8b5cf6" stroke-width="2" transform="scale(.54) rotate(22.5)"/>
+          <circle r="13" fill="#10121e" stroke="#22d3ee" stroke-width="3"/>
+        </g>
+      </g>
+      <g transform="translate(1784, 356)">
+        <g class="k-shadow-cube">
+          <path d="M0 64L52 90L0 116L-52 90Z" fill="url(#dots-violet-night)"/>
+        </g>
+        <g class="k-bob-cube">
+          <path d="M0 -54V0M-47 27L0 0L47 27" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="5 5" opacity=".55"/>
+          <path d="M0 -54L47 -27L0 0L-47 -27Z" fill="#a3e635" fill-opacity=".16"/>
+          <path d="M-47 -27L0 0V54L-47 27Z" fill="#22d3ee" fill-opacity=".18"/>
+          <path d="M0 0L47 -27V27L0 54Z" fill="#f43f5e" fill-opacity=".18"/>
+          <g filter="url(#neon-glow)" fill="none" stroke-linejoin="round">
+            <path d="M0 -54L47 -27L0 0L-47 -27Z" stroke="#a3e635" stroke-width="3"/>
+            <path d="M-47 -27L0 0V54L-47 27Z" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M0 0L47 -27V27L0 54Z" stroke="#f43f5e" stroke-width="3"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- LEFT WING (NIGHT) -->
+    <g class="wing-left">
+      <rect x="64" y="424" width="96" height="320" fill="url(#dots-cyan-night)" opacity=".35"/>
+      <g transform="translate(274, 588)">
+        <g class="k-wave-l" filter="url(#neon-glow)">
+          <use href="#wave-squiggle" fill="none" stroke="#f43f5e" stroke-width="7.5" stroke-linecap="round" transform="translate(9 5)" opacity=".92"/>
+          <use href="#wave-squiggle" fill="none" stroke="#22d3ee" stroke-width="7.5" stroke-linecap="round"/>
+          <use href="#wave-squiggle" fill="none" stroke="#f4f6ff" stroke-width="1.6" stroke-linecap="round" opacity=".82"/>
+        </g>
+      </g>
+      <g transform="translate(382, 576)">
+        <g class="k-float-cap-a">
+          <g transform="rotate(-28)">
+            <g clip-path="url(#clip-capsule)">
+              <rect x="-56" y="-24" width="58" height="48" fill="#8b5cf6" fill-opacity=".28"/>
+              <rect x="2" y="-24" width="56" height="48" fill="url(#stripes-cyan-night)"/>
+            </g>
+            <rect x="-56" y="-24" width="112" height="48" rx="24" fill="none" stroke="#22d3ee" stroke-width="3.2" filter="url(#neon-glow)"/>
+            <line x1="2" y1="-24" x2="2" y2="24" stroke="#f43f5e" stroke-width="3"/>
+            <circle cx="-30" cy="0" r="7.5" fill="#10121e" stroke="#a3e635" stroke-width="2.6"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(358, 412)" filter="url(#neon-glow)">
+        <polygon points="0,-18 18,14 -18,14" fill="#a3e635" fill-opacity=".2" stroke="#a3e635" stroke-width="2.8" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(428, 466)">
+        <g class="k-pop-pulse" filter="url(#neon-glow)">
+          <use href="#spark-4" fill="#f43f5e" stroke="#fff5f7" stroke-width="1.2" transform="scale(.78)"/>
+        </g>
+      </g>
+      <g transform="translate(346, 738)" filter="url(#neon-glow)">
+        <circle r="13" fill="none" stroke="#22d3ee" stroke-width="3.4"/>
+        <circle cx="32" cy="-14" r="5.5" fill="#a3e635"/>
+      </g>
+    </g>
+
+    <!-- RIGHT WING (NIGHT) -->
+    <g class="wing-right">
+      <g transform="translate(1826, 628)">
+        <g class="k-wave-r" filter="url(#neon-glow)">
+          <use href="#wave-squiggle" fill="none" stroke="#8b5cf6" stroke-width="8" stroke-linecap="round" transform="translate(-9 6)" opacity=".92"/>
+          <use href="#wave-squiggle" fill="none" stroke="#a3e635" stroke-width="7" stroke-linecap="round"/>
+          <use href="#wave-squiggle" fill="none" stroke="#f4f6ff" stroke-width="1.5" stroke-linecap="round" opacity=".78"/>
+        </g>
+      </g>
+      <g transform="translate(1684, 594)">
+        <circle r="86" fill="url(#dots-lime-night)" opacity=".32"/>
+        <g class="k-orbit-b" filter="url(#neon-glow)">
+          <circle r="82" fill="none" stroke="#22d3ee" stroke-width="2.4" stroke-dasharray="18 12"/>
+          <circle cx="0" cy="-82" r="11" fill="#10121e" stroke="#a3e635" stroke-width="3"/>
+          <polygon points="82,-11 94,11 70,11" fill="#10121e" stroke="#f43f5e" stroke-width="2.8" stroke-linejoin="round"/>
+        </g>
+        <g class="k-spin-cw" filter="url(#neon-glow)">
+          <path d="M0 -50A50 50 0 0 1 50 0H0Z" fill="#22d3ee" fill-opacity=".2" stroke="#22d3ee" stroke-width="2.8"/>
+          <path d="M0 50A50 50 0 0 1 -50 0H0Z" fill="#f43f5e" fill-opacity=".22" stroke="#f43f5e" stroke-width="2.8"/>
+          <circle r="50" fill="none" stroke="#8b5cf6" stroke-width="2.4"/>
+        </g>
+        <circle r="15" fill="#10121e" stroke="#a3e635" stroke-width="2.6"/>
+        <path d="M-7 0H7M0 -7V7" stroke="#a3e635" stroke-width="2.2"/>
+      </g>
+      <g transform="translate(1602, 784)">
+        <path d="M0 24L44 45L0 66L-44 45Z" fill="url(#dots-cyan-night)" opacity=".45"/>
+        <g class="k-bob-prism">
+          <path d="M0 -64L0 -22M-44 4L0 -22L44 4" fill="none" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="5 5" opacity=".62"/>
+          <path d="M0 -64L-44 4L0 28Z" fill="#22d3ee" fill-opacity=".18"/>
+          <path d="M0 -64L0 28L44 4Z" fill="#8b5cf6" fill-opacity=".22"/>
+          <g filter="url(#neon-glow)" fill="none" stroke-linejoin="round">
+            <path d="M0 -64L-44 4L0 28Z" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M0 -64L0 28L44 4Z" stroke="#f43f5e" stroke-width="3"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- BOTTOM-LEFT ANCHOR (NIGHT) -->
+    <g class="corner-band">
+      <path d="M0 1200V920A280 280 0 0 1 280 1200Z" fill="url(#dots-violet-night)" opacity=".48"/>
+      <g transform="translate(96, 1068)">
+        <rect width="264" height="36" fill="url(#checker-night)" stroke="#22d3ee" stroke-width="2.6"/>
+        <rect x="264" y="0" width="38" height="36" fill="#a3e635" fill-opacity=".24" stroke="#a3e635" stroke-width="2.6" filter="url(#neon-glow)"/>
+      </g>
+      <g transform="translate(468, 1054)">
+        <g class="k-spin-ccw" filter="url(#neon-glow)">
+          <use href="#starburst-8" fill="#f43f5e" fill-opacity=".22" stroke="#f43f5e" stroke-width="4.2" stroke-linejoin="round" transform="scale(.62)"/>
+          <circle r="10" fill="#10121e" stroke="#22d3ee" stroke-width="2.8"/>
+        </g>
+      </g>
+      <g transform="translate(338, 912)">
+        <g class="k-shadow-hero">
+          <path d="M0 62L82 104L0 144L-82 104Z" fill="url(#dots-cyan-night)" opacity=".48"/>
+        </g>
+        <g class="k-bob-hero">
+          <path d="M0 -24L72 18L0 60L-72 18Z" fill="#a3e635" fill-opacity=".14"/>
+          <path d="M-72 18L0 60V96L-72 54Z" fill="#22d3ee" fill-opacity=".16"/>
+          <path d="M0 60L72 18V54L0 96Z" fill="#8b5cf6" fill-opacity=".20"/>
+          <path d="M0 -90L36 -69L0 -48L-36 -69Z" fill="#22d3ee" fill-opacity=".20"/>
+          <path d="M-36 -69L0 -48V18L-36 -3Z" fill="#f43f5e" fill-opacity=".22"/>
+          <path d="M0 -48L36 -69V-3L0 18Z" fill="url(#stripes-violet-night)"/>
+          <path d="M36 -37L72 -16L36 5L0 -16Z" fill="#a3e635" fill-opacity=".20"/>
+          <path d="M0 -16L36 5V39L0 18Z" fill="#8b5cf6" fill-opacity=".22"/>
+          <path d="M36 5L72 -16V18L36 39Z" fill="#22d3ee" fill-opacity=".22"/>
+          <g filter="url(#neon-glow)" fill="none" stroke-linejoin="round">
+            <path d="M0 -24L72 18L0 60L-72 18Z" stroke="#a3e635" stroke-width="2.8"/>
+            <path d="M-72 18L0 60V96L-72 54Z" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M0 60L72 18V54L0 96Z" stroke="#8b5cf6" stroke-width="3"/>
+            <path d="M0 -90L36 -69L0 -48L-36 -69Z" stroke="#22d3ee" stroke-width="3"/>
+            <path d="M-36 -69L0 -48V18L-36 -3Z" stroke="#f43f5e" stroke-width="3"/>
+            <path d="M0 -48L36 -69V-3L0 18Z" stroke="#8b5cf6" stroke-width="2.8"/>
+            <path d="M36 -37L72 -16L36 5L0 -16Z" stroke="#a3e635" stroke-width="3"/>
+            <path d="M0 -16L36 5V39L0 18Z" stroke="#f43f5e" stroke-width="2.8"/>
+            <path d="M36 5L72 -16V18L36 39Z" stroke="#22d3ee" stroke-width="3"/>
+            <circle cx="0" cy="-98" r="22" fill="#a3e635" fill-opacity=".18" stroke="#a3e635" stroke-width="3"/>
+            <ellipse cx="0" cy="-98" rx="22" ry="8" stroke="#22d3ee" stroke-width="1.8"/>
+            <ellipse cx="0" cy="-98" rx="9" ry="22" stroke="#22d3ee" stroke-width="1.8"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- BOTTOM-RIGHT ANCHOR (NIGHT) -->
+    <g class="corner-band">
+      <path d="M1920 1200H1590A330 330 0 0 1 1920 870Z" fill="url(#stripes-lime-night)" opacity=".44"/>
+      <path d="M1920 1200H1670A250 250 0 0 1 1920 950Z" fill="#8b5cf6" opacity=".18"/>
+      <path d="M1920 1200H1748A172 172 0 0 1 1920 1028Z" fill="#f43f5e" opacity=".18"/>
+      <path d="M1920 1200H1826A94 94 0 0 1 1920 1106Z" fill="#22d3ee" opacity=".20"/>
+      <g filter="url(#neon-glow)" class="k-neon-pulse" fill="none">
+        <path d="M1670 1200A250 250 0 0 1 1920 950" stroke="#8b5cf6" stroke-width="3.2"/>
+        <path d="M1748 1200A172 172 0 0 1 1920 1028" stroke="#f43f5e" stroke-width="3.2"/>
+        <path d="M1826 1200A94 94 0 0 1 1920 1106" stroke="#22d3ee" stroke-width="3.2"/>
+      </g>
+      <g transform="translate(1686, 984)">
+        <g class="k-float-cap-b">
+          <g transform="rotate(24)">
+            <g clip-path="url(#clip-capsule)">
+              <rect x="-56" y="-24" width="58" height="48" fill="#f43f5e" fill-opacity=".26"/>
+              <rect x="2" y="-24" width="56" height="48" fill="#a3e635" fill-opacity=".20"/>
+            </g>
+            <rect x="-56" y="-24" width="112" height="48" rx="24" fill="none" stroke="#f43f5e" stroke-width="3.2" filter="url(#neon-glow)"/>
+            <line x1="2" y1="-24" x2="2" y2="24" stroke="#a3e635" stroke-width="3"/>
+            <circle cx="30" cy="0" r="7.5" fill="#10121e" stroke="#22d3ee" stroke-width="2.6"/>
+          </g>
+        </g>
+      </g>
+      <g transform="translate(1542, 1094)" filter="url(#neon-glow)">
+        <use href="#zigzag-bolt" fill="none" stroke="#a3e635" stroke-width="6.5" stroke-linecap="square" stroke-linejoin="miter"/>
+      </g>
+      <g transform="translate(1556, 920)">
+        <g class="k-pop-pulse" filter="url(#neon-glow)">
+          <use href="#spark-4" fill="#22d3ee" stroke="#f4f6ff" stroke-width="1.2" transform="scale(.86)"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

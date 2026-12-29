@@ -1,0 +1,662 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <title>极光星台 · Aurora Observatory</title>
+  <desc>昼静夜澜：北欧冰晶白昼与极夜流光星台的纯矢量天文观测画卷。</desc>
+  <style>
+    .night { display: none; }
+    #night:target ~ .day, #night-live:target ~ .day { display: none; }
+    #night:target ~ .night, #night-live:target ~ .night { display: inline; }
+    .meteor { opacity: 0; }
+    .astro-outer { transform-origin: 1540px 310px; }
+    .astro-inner { transform-origin: 1540px 310px; }
+    .astro-dial { transform-origin: 1540px 310px; }
+    .halo-breath { transform-origin: 1540px 310px; }
+    .aurora-a { transform-origin: 960px 260px; }
+    .aurora-b { transform-origin: 840px 220px; }
+    .aurora-c { transform-origin: 1120px 300px; }
+    .day-veil-a { transform-origin: 960px 220px; }
+    .day-veil-b { transform-origin: 1080px 260px; }
+    .water-glint { transform-origin: 960px 1090px; }
+
+    @media (max-aspect-ratio: 1/1) {
+      .astro-anchor { transform: translate(-180px, -24px) scale(0.92); transform-origin: 1540px 310px; }
+      .observatory-headland { transform: translate(-120px, 0px); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      :target[id$="live"] ~ .day .day-veil-a { animation: veil-drift-a 22s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .day .day-veil-b { animation: veil-drift-b 28s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .day .halo-breath { animation: halo-pulse 12s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .day .astro-outer { animation: spin-cw 140s linear infinite; }
+      :target[id$="live"] ~ .day .astro-inner { animation: spin-ccw 96s linear infinite; }
+      :target[id$="live"] ~ .day .water-glint { animation: shimmer-x 11s ease-in-out infinite alternate; }
+
+      :target[id$="live"] ~ .night .aurora-a { animation: aurora-flow-a 16s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .night .aurora-b { animation: aurora-flow-b 21s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .night .aurora-c { animation: aurora-flow-c 13s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .night .aurora-rays { animation: rays-sway 11s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .night .twinkle-1 { animation: star-twinkle 4.6s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .night .twinkle-2 { animation: star-twinkle 6.2s ease-in-out -2.1s infinite alternate; }
+      :target[id$="live"] ~ .night .twinkle-3 { animation: star-twinkle 5.4s ease-in-out -3.7s infinite alternate; }
+      :target[id$="live"] ~ .night .astro-outer { animation: spin-cw 130s linear infinite; }
+      :target[id$="live"] ~ .night .astro-inner { animation: spin-ccw 88s linear infinite; }
+      :target[id$="live"] ~ .night .astro-dial { animation: spin-cw 180s linear infinite; }
+      :target[id$="live"] ~ .night .beacon-pulse { animation: beacon-glow 3.8s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .night .water-glint { animation: shimmer-x 14s ease-in-out infinite alternate; }
+      :target[id$="live"] ~ .night .meteor-1 { animation: meteor-pass-1 15s linear -2s infinite; }
+      :target[id$="live"] ~ .night .meteor-2 { animation: meteor-pass-2 23s linear -11s infinite; }
+
+      @keyframes veil-drift-a {
+        0% { transform: translate(-24px, 4px) scaleX(1); opacity: 0.72; }
+        50% { transform: translate(18px, -8px) scaleX(1.03); opacity: 0.96; }
+        100% { transform: translate(42px, 5px) scaleX(0.98); opacity: 0.78; }
+      }
+      @keyframes veil-drift-b {
+        0% { transform: translate(26px, -6px) scaleX(0.98); opacity: 0.65; }
+        100% { transform: translate(-30px, 8px) scaleX(1.04); opacity: 0.92; }
+      }
+      @keyframes halo-pulse {
+        from { opacity: 0.66; transform: scale(0.99); }
+        to { opacity: 1; transform: scale(1.02); }
+      }
+      @keyframes aurora-flow-a {
+        0% { transform: translate(-34px, 6px) scaleY(0.96) skewX(-2deg); opacity: 0.76; }
+        50% { transform: translate(12px, -12px) scaleY(1.06) skewX(1.5deg); opacity: 0.98; }
+        100% { transform: translate(42px, 4px) scaleY(0.98) skewX(-1deg); opacity: 0.82; }
+      }
+      @keyframes aurora-flow-b {
+        0% { transform: translate(32px, -8px) scaleY(1.04) skewX(2deg); opacity: 0.68; }
+        50% { transform: translate(-14px, 10px) scaleY(0.95) skewX(-1.8deg); opacity: 0.92; }
+        100% { transform: translate(-38px, -6px) scaleY(1.05) skewX(1deg); opacity: 0.74; }
+      }
+      @keyframes aurora-flow-c {
+        0% { transform: translate(-18px, 8px) scaleY(0.94); opacity: 0.56; }
+        100% { transform: translate(26px, -10px) scaleY(1.08); opacity: 0.88; }
+      }
+      @keyframes rays-sway {
+        from { transform: translateX(-18px) skewX(-1.4deg); opacity: 0.55; }
+        to { transform: translateX(22px) skewX(1.6deg); opacity: 0.9; }
+      }
+      @keyframes star-twinkle {
+        0% { opacity: 0.42; }
+        50% { opacity: 1; }
+        100% { opacity: 0.58; }
+      }
+      @keyframes spin-cw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(360deg); }
+      }
+      @keyframes spin-ccw {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(-360deg); }
+      }
+      @keyframes beacon-glow {
+        from { opacity: 0.55; }
+        to { opacity: 1; }
+      }
+      @keyframes shimmer-x {
+        from { transform: translateX(-16px); opacity: 0.62; }
+        to { transform: translateX(18px); opacity: 0.95; }
+      }
+      @keyframes meteor-pass-1 {
+        0%, 72% { transform: translate(0px, 0px); opacity: 0; }
+        76% { transform: translate(-60px, 34px); opacity: 0.95; }
+        86% { transform: translate(-270px, 152px); opacity: 0.65; }
+        91%, 100% { transform: translate(-340px, 192px); opacity: 0; }
+      }
+      @keyframes meteor-pass-2 {
+        0%, 64% { transform: translate(0px, 0px); opacity: 0; }
+        68% { transform: translate(-48px, 28px); opacity: 0.88; }
+        78% { transform: translate(-230px, 134px); opacity: 0.52; }
+        83%, 100% { transform: translate(-295px, 172px); opacity: 0; }
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Day Sky & Atmosphere -->
+    <linearGradient id="sky-day" x1="0" y1="0" x2="0.18" y2="1">
+      <stop offset="0%" stop-color="#d2ecfb"/>
+      <stop offset="24%" stop-color="#e8f6fe"/>
+      <stop offset="58%" stop-color="#f4fbff"/>
+      <stop offset="84%" stop-color="#eaf7fa"/>
+      <stop offset="100%" stop-color="#d7eef4"/>
+    </linearGradient>
+
+    <radialGradient id="sun-halo-day" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="22%" stop-color="#fff8eb" stop-opacity="0.65"/>
+      <stop offset="54%" stop-color="#bae6fd" stop-opacity="0.22"/>
+      <stop offset="82%" stop-color="#0891b2" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#f4fbff" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="day-veil-grad-1" x1="0" y1="0" x2="1" y2="0.3">
+      <stop offset="0%" stop-color="#0891b2" stop-opacity="0"/>
+      <stop offset="24%" stop-color="#0891b2" stop-opacity="0.16"/>
+      <stop offset="52%" stop-color="#0d9488" stop-opacity="0.18"/>
+      <stop offset="78%" stop-color="#0284c7" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="day-veil-grad-2" x1="0" y1="0" x2="1" y2="0.2">
+      <stop offset="0%" stop-color="#0d9488" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#0d9488" stop-opacity="0.13"/>
+      <stop offset="66%" stop-color="#38bdf8" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#b45309" stop-opacity="0"/>
+    </linearGradient>
+
+    <!-- Day Fjord & Mountains -->
+    <linearGradient id="fjord-far-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3e1f2" stop-opacity="0.88"/>
+      <stop offset="100%" stop-color="#deeff8" stop-opacity="0.65"/>
+    </linearGradient>
+    <linearGradient id="fjord-mid-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#96c4de" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#bcdbec" stop-opacity="0.72"/>
+    </linearGradient>
+    <linearGradient id="fjord-near-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5c93b5"/>
+      <stop offset="55%" stop-color="#3b6e91"/>
+      <stop offset="100%" stop-color="#214663"/>
+    </linearGradient>
+    <linearGradient id="water-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d5edf7"/>
+      <stop offset="42%" stop-color="#e7f5fb"/>
+      <stop offset="100%" stop-color="#c6e3f0"/>
+    </linearGradient>
+    <linearGradient id="dome-day" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="55%" stop-color="#d8ecf7"/>
+      <stop offset="100%" stop-color="#8cb4ce"/>
+    </linearGradient>
+    <linearGradient id="brass-day" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d97706"/>
+      <stop offset="50%" stop-color="#b45309"/>
+      <stop offset="100%" stop-color="#78350f"/>
+    </linearGradient>
+
+    <!-- Night Sky & Bioluminescent Aurora -->
+    <linearGradient id="sky-night" x1="0" y1="0" x2="0.12" y2="1">
+      <stop offset="0%" stop-color="#040812"/>
+      <stop offset="28%" stop-color="#080f1d"/>
+      <stop offset="62%" stop-color="#0b172c"/>
+      <stop offset="86%" stop-color="#0f253a"/>
+      <stop offset="100%" stop-color="#091525"/>
+    </linearGradient>
+
+    <radialGradient id="night-horizon-glow" cx="0.52" cy="0.96" r="0.62">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#0891b2" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#080f1d" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="aurora-curtain-1" x1="0.2" y1="0" x2="0.35" y2="1">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#a78bfa" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#38bdf8" stop-opacity="0.46"/>
+      <stop offset="78%" stop-color="#2dd4bf" stop-opacity="0.72"/>
+      <stop offset="92%" stop-color="#5eead4" stop-opacity="0.52"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="aurora-curtain-2" x1="0.5" y1="0" x2="0.4" y2="1">
+      <stop offset="0%" stop-color="#7c3aed" stop-opacity="0"/>
+      <stop offset="28%" stop-color="#a78bfa" stop-opacity="0.44"/>
+      <stop offset="64%" stop-color="#2dd4bf" stop-opacity="0.48"/>
+      <stop offset="88%" stop-color="#34d399" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#0d9488" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="aurora-curtain-3" x1="0" y1="0" x2="1" y2="0.6">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset="25%" stop-color="#2dd4bf" stop-opacity="0.32"/>
+      <stop offset="55%" stop-color="#a78bfa" stop-opacity="0.36"/>
+      <stop offset="82%" stop-color="#38bdf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="aurora-shaft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#67e8f9" stop-opacity="0.22"/>
+      <stop offset="76%" stop-color="#2dd4bf" stop-opacity="0.42"/>
+      <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+    </linearGradient>
+
+    <linearGradient id="brass-night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fde68a"/>
+      <stop offset="48%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#b45309"/>
+    </linearGradient>
+
+    <linearGradient id="fjord-far-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#142b47"/>
+      <stop offset="100%" stop-color="#0b182c"/>
+    </linearGradient>
+    <linearGradient id="fjord-mid-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e2038"/>
+      <stop offset="100%" stop-color="#071120"/>
+    </linearGradient>
+    <linearGradient id="fjord-near-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#11243a"/>
+      <stop offset="40%" stop-color="#091526"/>
+      <stop offset="100%" stop-color="#040a14"/>
+    </linearGradient>
+    <linearGradient id="water-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a1c30"/>
+      <stop offset="48%" stop-color="#071424"/>
+      <stop offset="100%" stop-color="#040a14"/>
+    </linearGradient>
+    <linearGradient id="water-aurora-refl" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2dd4bf" stop-opacity="0"/>
+      <stop offset="22%" stop-color="#2dd4bf" stop-opacity="0.28"/>
+      <stop offset="48%" stop-color="#a78bfa" stop-opacity="0.24"/>
+      <stop offset="76%" stop-color="#2dd4bf" stop-opacity="0.32"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="dome-night" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#223e5e"/>
+      <stop offset="52%" stop-color="#112238"/>
+      <stop offset="100%" stop-color="#07101d"/>
+    </linearGradient>
+    <linearGradient id="zenith-beam" x1="0.5" y1="1" x2="0.5" y2="0">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.34"/>
+      <stop offset="28%" stop-color="#2dd4bf" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#e2eef8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="meteor-grad" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
+      <stop offset="18%" stop-color="#5eead4" stop-opacity="0.72"/>
+      <stop offset="65%" stop-color="#a78bfa" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="beacon-grad" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#fef3c7" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#f59e0b" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Pure-SVG Gaussian Blurs -->
+    <filter id="blur-aurora" x="-15%" y="-25%" width="130%" height="150%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+    <filter id="blur-soft" x="-15%" y="-25%" width="130%" height="150%">
+      <feGaussianBlur stdDeviation="28"/>
+    </filter>
+    <filter id="blur-halo" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+
+    <!-- Reusable Celestial Star Flare & Engraved Degree Ticks -->
+    <g id="star-4pt">
+      <path d="M0 -9 Q0.8 -1 9 0 Q0.8 1 0 9 Q-0.8 1 -9 0 Q-0.8 -1 0 -9 Z"/>
+    </g>
+    <g id="degree-ticks" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-274" x2="0" y2="-290" stroke-width="1.8"/>
+      <line x1="0" y1="274" x2="0" y2="290" stroke-width="1.8"/>
+      <line x1="-274" y1="0" x2="-290" y2="0" stroke-width="1.8"/>
+      <line x1="274" y1="0" x2="290" y2="0" stroke-width="1.8"/>
+      <g transform="rotate(30)">
+        <line x1="0" y1="-276" x2="0" y2="-287" stroke-width="1.2"/>
+        <line x1="0" y1="276" x2="0" y2="287" stroke-width="1.2"/>
+        <line x1="-276" y1="0" x2="-287" y2="0" stroke-width="1.2"/>
+        <line x1="276" y1="0" x2="287" y2="0" stroke-width="1.2"/>
+      </g>
+      <g transform="rotate(60)">
+        <line x1="0" y1="-276" x2="0" y2="-287" stroke-width="1.2"/>
+        <line x1="0" y1="276" x2="0" y2="287" stroke-width="1.2"/>
+        <line x1="-276" y1="0" x2="-287" y2="0" stroke-width="1.2"/>
+        <line x1="276" y1="0" x2="287" y2="0" stroke-width="1.2"/>
+      </g>
+      <g transform="rotate(15)">
+        <line x1="0" y1="-278" x2="0" y2="-284" stroke-width="0.9" opacity="0.65"/>
+        <line x1="0" y1="278" x2="0" y2="284" stroke-width="0.9" opacity="0.65"/>
+        <line x1="-278" y1="0" x2="-284" y2="0" stroke-width="0.9" opacity="0.65"/>
+        <line x1="278" y1="0" x2="284" y2="0" stroke-width="0.9" opacity="0.65"/>
+      </g>
+      <g transform="rotate(45)">
+        <line x1="0" y1="-278" x2="0" y2="-284" stroke-width="0.9" opacity="0.65"/>
+        <line x1="0" y1="278" x2="0" y2="284" stroke-width="0.9" opacity="0.65"/>
+        <line x1="-278" y1="0" x2="-284" y2="0" stroke-width="0.9" opacity="0.65"/>
+        <line x1="278" y1="0" x2="284" y2="0" stroke-width="0.9" opacity="0.65"/>
+      </g>
+      <g transform="rotate(75)">
+        <line x1="0" y1="-278" x2="0" y2="-284" stroke-width="0.9" opacity="0.65"/>
+        <line x1="0" y1="278" x2="0" y2="284" stroke-width="0.9" opacity="0.65"/>
+        <line x1="-278" y1="0" x2="-284" y2="0" stroke-width="0.9" opacity="0.65"/>
+        <line x1="278" y1="0" x2="284" y2="0" stroke-width="0.9" opacity="0.65"/>
+      </g>
+    </g>
+  </defs>
+
+  <!-- Target Anchors for Polarity & Live Mode -->
+  <g id="day"/><g id="live"/><g id="night"/><g id="night-live"/>
+
+  <!-- ==================== DAY MODE: NORDIC CRYSTAL BRIGHT DAY ==================== -->
+  <g class="day">
+    <rect width="1920" height="1200" fill="url(#sky-day)"/>
+
+    <!-- Subtle Solar Parhelion & 22-Degree Ice Halo -->
+    <g class="halo-breath">
+      <circle cx="1540" cy="310" r="360" fill="url(#sun-halo-day)"/>
+      <circle cx="1540" cy="310" r="228" fill="none" stroke="#0891b2" stroke-opacity="0.16" stroke-width="2.2"/>
+      <circle cx="1540" cy="310" r="234" fill="none" stroke="#b45309" stroke-opacity="0.11" stroke-width="1.1"/>
+      <circle cx="1540" cy="310" r="56" fill="#ffffff" fill-opacity="0.72" filter="url(#blur-halo)"/>
+      <!-- Parhelion Sundogs -->
+      <ellipse cx="1312" cy="310" rx="22" ry="6" fill="#ffffff" fill-opacity="0.65" filter="url(#blur-halo)"/>
+      <ellipse cx="1768" cy="310" rx="22" ry="6" fill="#ffffff" fill-opacity="0.65" filter="url(#blur-halo)"/>
+    </g>
+
+    <!-- Translucent Polar Ice-Cirrus & Aurora-Mint Daylight Veils -->
+    <g filter="url(#blur-soft)">
+      <path class="day-veil-a"
+        d="M-60 220 C240 120, 560 290, 920 190 C1240 100, 1520 245, 1980 135 L1980 305 C1540 375, 1210 250, 900 320 C560 395, 250 255, -60 350 Z"
+        fill="url(#day-veil-grad-1)"/>
+      <path class="day-veil-b"
+        d="M-40 125 C340 215, 680 75, 1080 165 C1390 235, 1660 110, 1960 170 L1960 280 C1620 225, 1360 315, 1040 245 C670 165, 330 290, -40 210 Z"
+        fill="url(#day-veil-grad-2)"/>
+    </g>
+
+    <!-- Celestial Meridian Arcs Across Upper Canopy (Stillness & Order) -->
+    <g fill="none" stroke-linecap="round" opacity="0.52">
+      <path d="M-80 390 Q920 -130 2020 340" stroke="#0891b2" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="6 10"/>
+      <path d="M-60 240 Q980 -95 1980 260" stroke="#b45309" stroke-opacity="0.16" stroke-width="1"/>
+      <path d="M120 0 Q560 260 1540 310" stroke="#0284c7" stroke-opacity="0.14" stroke-width="1"/>
+    </g>
+
+    <!-- Engraved Daylight Celestial Chart (Subtle Big Dipper Coordinates Top-Left) -->
+    <g opacity="0.46">
+      <polyline points="210,162 292,150 364,178 438,202 456,266 544,274 562,210 438,202"
+        fill="none" stroke="#0891b2" stroke-width="1.2" stroke-dasharray="4 6"/>
+      <g fill="#0284c7">
+        <circle cx="210" cy="162" r="3.4"/>
+        <circle cx="292" cy="150" r="3.2"/>
+        <circle cx="364" cy="178" r="3.0"/>
+        <circle cx="438" cy="202" r="2.8"/>
+        <circle cx="456" cy="266" r="3.1"/>
+        <circle cx="544" cy="274" r="3.4"/>
+        <circle cx="562" cy="210" r="3.8"/>
+      </g>
+      <g fill="none" stroke="#b45309" stroke-opacity="0.45" stroke-width="0.9">
+        <circle cx="562" cy="210" r="9"/>
+        <circle cx="210" cy="162" r="7"/>
+      </g>
+    </g>
+
+    <!-- Engraved Nordic Brass Astrolabe Armillary (Upper-Right Focal Zone) -->
+    <g class="astro-anchor">
+      <g class="astro-outer" fill="none" stroke="url(#brass-day)" opacity="0.44">
+        <circle cx="1540" cy="310" r="284" stroke-width="1.4"/>
+        <circle cx="1540" cy="310" r="270" stroke-width="0.9" stroke-dasharray="3 7"/>
+        <g transform="translate(1540,310)" stroke="url(#brass-day)">
+          <use href="#degree-ticks"/>
+        </g>
+      </g>
+      <g class="astro-inner" fill="none" stroke="#0891b2" opacity="0.34">
+        <circle cx="1540" cy="310" r="206" stroke-width="1.1"/>
+        <ellipse cx="1540" cy="310" rx="206" ry="82" transform="rotate(-24 1540 310)" stroke-width="1.15"/>
+        <ellipse cx="1540" cy="310" rx="164" ry="206" transform="rotate(18 1540 310)" stroke-width="0.85" stroke-dasharray="5 8"/>
+        <circle cx="1746" cy="310" r="4.5" fill="#b45309" stroke="none"/>
+        <circle cx="1364" cy="204" r="3.5" fill="#0d9488" stroke="none"/>
+      </g>
+      <g fill="none" stroke="#b45309" opacity="0.34">
+        <circle cx="1540" cy="310" r="118" stroke-width="1"/>
+        <line x1="1540" y1="162" x2="1540" y2="458" stroke-width="0.85" stroke-dasharray="3 6"/>
+        <line x1="1392" y1="310" x2="1688" y2="310" stroke-width="0.85" stroke-dasharray="3 6"/>
+        <circle cx="1540" cy="310" r="5" fill="#b45309" stroke="none"/>
+      </g>
+    </g>
+
+    <!-- Crisp Scandinavian Fjord Silhouettes & Mirror Water -->
+    <g>
+      <!-- Far Glacial Mountain Range -->
+      <path d="M0 995 L130 920 L275 955 L435 882 L610 950 L795 928 L970 968 L1155 916 L1335 952 L1520 885 L1715 924 L1920 870 L1920 1015 L0 1015 Z"
+        fill="url(#fjord-far-day)"/>
+      <!-- Mid Fjord Peaks with Sunlit Snow Facets -->
+      <path d="M0 1012 L95 948 L215 980 L368 914 L520 982 L690 966 L830 1002 L1190 998 L1365 936 L1510 965 L1675 900 L1830 936 L1920 906 L1920 1020 L0 1020 Z"
+        fill="url(#fjord-mid-day)"/>
+      <path d="M368 914 L436 968 L392 982 L344 960 Z" fill="#ffffff" fill-opacity="0.45"/>
+      <path d="M1675 900 L1748 948 L1690 958 L1642 938 Z" fill="#ffffff" fill-opacity="0.48"/>
+
+      <!-- Mirror Fjord Water -->
+      <rect x="0" y="1002" width="1920" height="198" fill="url(#water-day)"/>
+      <g class="water-glint" fill="none" stroke-linecap="round">
+        <line x1="180" y1="1034" x2="490" y2="1034" stroke="#ffffff" stroke-width="2.2" stroke-opacity="0.82"/>
+        <line x1="640" y1="1056" x2="1180" y2="1056" stroke="#ffffff" stroke-width="1.8" stroke-opacity="0.72"/>
+        <line x1="1290" y1="1044" x2="1690" y2="1044" stroke="#0891b2" stroke-width="1.6" stroke-opacity="0.22"/>
+        <line x1="420" y1="1096" x2="880" y2="1096" stroke="#0d9488" stroke-width="1.5" stroke-opacity="0.18"/>
+        <line x1="1040" y1="1126" x2="1520" y2="1126" stroke="#ffffff" stroke-width="2" stroke-opacity="0.65"/>
+        <line x1="260" y1="1152" x2="690" y2="1152" stroke="#ffffff" stroke-width="1.6" stroke-opacity="0.52"/>
+      </g>
+
+      <!-- Left Skerry Headland -->
+      <path d="M0 976 L112 962 L248 994 L375 1032 L465 1066 L260 1084 L0 1074 Z" fill="url(#fjord-near-day)"/>
+
+      <!-- Right Observatory Headland & Nordic Astronomical Dome -->
+      <g class="observatory-headland">
+        <path d="M1345 1054 L1470 982 L1595 944 L1735 928 L1865 946 L1920 936 L1920 1094 L1450 1092 Z"
+          fill="url(#fjord-near-day)"/>
+        <!-- Observatory Deck & Dome -->
+        <g transform="translate(1665, 868)">
+          <rect x="-52" y="54" width="114" height="16" rx="3" fill="#2d5a7c"/>
+          <rect x="-42" y="34" width="94" height="22" rx="2" fill="#e6f4fb" stroke="#5c93b5" stroke-width="1.4"/>
+          <!-- Panoramic Glass Window Band -->
+          <rect x="-34" y="40" width="78" height="8" rx="1.5" fill="#0891b2" fill-opacity="0.34"/>
+          <!-- Hemispheric Geodesic Dome -->
+          <path d="M-38 35 A38 38 0 0 1 38 35 Z" fill="url(#dome-day)" stroke="#5c93b5" stroke-width="1.4"/>
+          <!-- Telescope Slit & Brass Meridian Seam -->
+          <path d="M-5 -2 L8 -2 L14 35 L-2 35 Z" fill="#1e4666" fill-opacity="0.72"/>
+          <path d="M-2 -2 L4 35" stroke="#b45309" stroke-width="1.6" stroke-opacity="0.78"/>
+          <!-- Small Anemometer & Brass Finial -->
+          <line x1="-46" y1="34" x2="-46" y2="12" stroke="#5c93b5" stroke-width="1.5"/>
+          <circle cx="-46" cy="10" r="2.8" fill="#b45309"/>
+        </g>
+      </g>
+    </g>
+  </g>
+
+  <!-- ==================== NIGHT MODE: ARCTIC AURORA OBSERVATORY ==================== -->
+  <g class="night">
+    <rect width="1920" height="1200" fill="url(#sky-night)"/>
+    <rect width="1920" height="1200" fill="url(#night-horizon-glow)"/>
+
+    <!-- Deep Arctic Starfield (Parallax Depth + Staggered Twinkle) -->
+    <g fill="#e2eef8">
+      <!-- Faint Static Star Dust -->
+      <g opacity="0.48">
+        <circle cx="88" cy="94" r="1.1"/><circle cx="174" cy="240" r="1.2"/><circle cx="246" cy="84" r="1.0"/>
+        <circle cx="332" cy="272" r="1.1"/><circle cx="418" cy="106" r="1.3"/><circle cx="512" cy="68" r="1.0"/>
+        <circle cx="628" cy="188" r="1.1"/><circle cx="718" cy="96" r="1.2"/><circle cx="812" cy="142" r="1.0"/>
+        <circle cx="916" cy="78" r="1.1"/><circle cx="1014" cy="166" r="1.2"/><circle cx="1118" cy="88" r="1.0"/>
+        <circle cx="1224" cy="194" r="1.1"/><circle cx="1312" cy="92" r="1.2"/><circle cx="1418" cy="146" r="1.0"/>
+        <circle cx="1644" cy="108" r="1.2"/><circle cx="1736" cy="182" r="1.1"/><circle cx="1842" cy="96" r="1.3"/>
+        <circle cx="142" cy="410" r="1.0"/><circle cx="318" cy="472" r="1.1"/><circle cx="1792" cy="396" r="1.1"/>
+        <circle cx="1858" cy="524" r="1.2"/><circle cx="94" cy="560" r="1.0"/><circle cx="1688" cy="568" r="1.0"/>
+      </g>
+
+      <!-- Twinkle Group 1 -->
+      <g class="twinkle-1">
+        <circle cx="152" cy="138" r="1.9"/>
+        <circle cx="486" cy="132" r="1.8"/>
+        <circle cx="776" cy="224" r="1.6"/>
+        <circle cx="1084" cy="124" r="2.1"/>
+        <circle cx="1366" cy="212" r="1.8"/>
+        <circle cx="1786" cy="142" r="2.2"/>
+        <use href="#star-4pt" x="1084" y="124" fill="#e2eef8" opacity="0.72"/>
+      </g>
+
+      <!-- Twinkle Group 2 -->
+      <g class="twinkle-2">
+        <circle cx="282" cy="316" r="1.7"/>
+        <circle cx="644" cy="112" r="2.0" fill="#a78bfa"/>
+        <circle cx="964" cy="218" r="1.7"/>
+        <circle cx="1268" cy="136" r="2.1" fill="#5eead4"/>
+        <circle cx="1684" cy="264" r="1.8"/>
+        <circle cx="1832" cy="288" r="2.0"/>
+        <use href="#star-4pt" x="1786" y="142" fill="#f59e0b" opacity="0.7"/>
+      </g>
+
+      <!-- Twinkle Group 3 -->
+      <g class="twinkle-3">
+        <circle cx="126" cy="288" r="1.9" fill="#5eead4"/>
+        <circle cx="868" cy="116" r="1.9"/>
+        <circle cx="1172" cy="248" r="1.6"/>
+        <circle cx="1442" cy="88" r="2.2"/>
+        <circle cx="1742" cy="488" r="1.7"/>
+      </g>
+    </g>
+
+    <!-- Named Constellations: Big Dipper (Top-Left) & Cassiopeia (Upper-Center-Right) -->
+    <g>
+      <!-- Ursa Major / Big Dipper -->
+      <polyline points="196,174 282,158 358,188 434,214 454,282 546,288 566,220 434,214"
+        fill="none" stroke="#2dd4bf" stroke-opacity="0.34" stroke-width="1.2" stroke-dasharray="4 6"/>
+      <g class="twinkle-1" fill="#e2eef8">
+        <circle cx="196" cy="174" r="3.4"/>
+        <circle cx="282" cy="158" r="3.2"/>
+        <circle cx="358" cy="188" r="3.0"/>
+        <circle cx="434" cy="214" r="2.8"/>
+        <circle cx="454" cy="282" r="3.1"/>
+        <circle cx="546" cy="288" r="3.4"/>
+        <circle cx="566" cy="220" r="4.0" fill="#fde68a"/>
+        <use href="#star-4pt" x="566" y="220" fill="#fde68a" opacity="0.85"/>
+        <use href="#star-4pt" x="196" y="174" fill="#e2eef8" opacity="0.7"/>
+      </g>
+
+      <!-- Cassiopeia W-Shape -->
+      <polyline points="1038,176 1094,214 1152,188 1204,230 1266,192"
+        fill="none" stroke="#a78bfa" stroke-opacity="0.32" stroke-width="1.15" stroke-dasharray="3 6"/>
+      <g class="twinkle-2" fill="#e2eef8">
+        <circle cx="1038" cy="176" r="2.8"/>
+        <circle cx="1094" cy="214" r="3.2" fill="#f59e0b"/>
+        <circle cx="1152" cy="188" r="3.4"/>
+        <circle cx="1204" cy="230" r="2.8"/>
+        <circle cx="1266" cy="192" r="2.6"/>
+      </g>
+    </g>
+
+    <!-- Layered Volumetric Bioluminescent Aurora Curtains -->
+    <g>
+      <!-- Ambient Wide Veil -->
+      <path class="aurora-c" filter="url(#blur-soft)"
+        d="M-80 265 C220 140, 520 330, 880 220 C1230 115, 1520 275, 2000 150 L2000 410 C1540 495, 1210 345, 860 420 C510 495, 220 335, -80 435 Z"
+        fill="url(#aurora-curtain-3)"/>
+
+      <!-- Secondary High Violet-Emerald Curtain -->
+      <path class="aurora-b" filter="url(#blur-aurora)"
+        d="M-40 165 C280 250, 620 82, 1020 185 C1350 270, 1650 112, 1980 188 L1980 358 C1630 275, 1340 415, 995 330 C615 235, 275 375, -40 295 Z"
+        fill="url(#aurora-curtain-2)"/>
+
+      <!-- Primary Shimmering Emerald-Cyan Aurora Curtain -->
+      <path class="aurora-a" filter="url(#blur-aurora)"
+        d="M-60 255 C260 120, 590 315, 965 182 C1285 68, 1565 240, 1980 124 L1980 318 C1560 408, 1275 245, 955 348 C590 462, 255 292, -60 398 Z"
+        fill="url(#aurora-curtain-1)"/>
+
+      <!-- Crisp Vertical Geomagnetic Ray Striations -->
+      <g class="aurora-rays" filter="url(#blur-halo)" opacity="0.72">
+        <rect x="210" y="138" width="18" height="210" rx="9" fill="url(#aurora-shaft)"/>
+        <rect x="335" y="152" width="12" height="190" rx="6" fill="url(#aurora-shaft)"/>
+        <rect x="520" y="196" width="22" height="195" rx="11" fill="url(#aurora-shaft)"/>
+        <rect x="690" y="168" width="14" height="205" rx="7" fill="url(#aurora-shaft)"/>
+        <rect x="895" y="118" width="26" height="225" rx="13" fill="url(#aurora-shaft)"/>
+        <rect x="1040" y="130" width="15" height="195" rx="7" fill="url(#aurora-shaft)"/>
+        <rect x="1215" y="102" width="20" height="215" rx="10" fill="url(#aurora-shaft)"/>
+        <rect x="1420" y="138" width="16" height="205" rx="8" fill="url(#aurora-shaft)"/>
+        <rect x="1635" y="115" width="22" height="195" rx="11" fill="url(#aurora-shaft)"/>
+      </g>
+    </g>
+
+    <!-- Shooting Stars (Animated in #night-live) -->
+    <g class="meteor meteor-1">
+      <line x1="890" y1="88" x2="730" y2="178" stroke="url(#meteor-grad)" stroke-width="2.4" stroke-linecap="round"/>
+      <circle cx="730" cy="178" r="3" fill="#ffffff"/>
+    </g>
+    <g class="meteor meteor-2">
+      <line x1="1460" y1="62" x2="1325" y2="140" stroke="url(#meteor-grad)" stroke-width="2" stroke-linecap="round"/>
+      <circle cx="1325" cy="140" r="2.6" fill="#5eead4"/>
+    </g>
+
+    <!-- Celestial Meridian Arcs -->
+    <g fill="none" stroke-linecap="round" opacity="0.46">
+      <path d="M-80 390 Q920 -130 2020 340" stroke="#2dd4bf" stroke-opacity="0.28" stroke-width="1.2" stroke-dasharray="6 10"/>
+      <path d="M-60 240 Q980 -95 1980 260" stroke="#f59e0b" stroke-opacity="0.24" stroke-width="1"/>
+      <path d="M120 0 Q560 260 1540 310" stroke="#a78bfa" stroke-opacity="0.22" stroke-width="1"/>
+    </g>
+
+    <!-- Glowing Warm Observatory Brass Astrolabe Armillary -->
+    <g class="astro-anchor">
+      <g class="astro-outer" fill="none" stroke="url(#brass-night)" opacity="0.62">
+        <circle cx="1540" cy="310" r="284" stroke-width="1.5"/>
+        <circle cx="1540" cy="310" r="270" stroke-width="0.95" stroke-dasharray="3 7"/>
+        <g transform="translate(1540,310)" stroke="url(#brass-night)">
+          <use href="#degree-ticks"/>
+        </g>
+      </g>
+      <g class="astro-inner" fill="none" stroke="#2dd4bf" opacity="0.45">
+        <circle cx="1540" cy="310" r="206" stroke-width="1.15"/>
+        <ellipse cx="1540" cy="310" rx="206" ry="82" transform="rotate(-24 1540 310)" stroke-width="1.2"/>
+        <ellipse cx="1540" cy="310" rx="164" ry="206" transform="rotate(18 1540 310)" stroke="#a78bfa" stroke-width="0.9" stroke-dasharray="5 8"/>
+        <circle cx="1746" cy="310" r="4.8" fill="#f59e0b" stroke="none"/>
+        <circle cx="1364" cy="204" r="3.8" fill="#2dd4bf" stroke="none"/>
+      </g>
+      <g class="astro-dial" fill="none" stroke="#f59e0b" opacity="0.48">
+        <circle cx="1540" cy="310" r="118" stroke-width="1"/>
+        <line x1="1540" y1="162" x2="1540" y2="458" stroke-width="0.9" stroke-dasharray="3 6"/>
+        <line x1="1392" y1="310" x2="1688" y2="310" stroke-width="0.9" stroke-dasharray="3 6"/>
+        <circle cx="1540" cy="310" r="5" fill="#fde68a" stroke="none"/>
+      </g>
+    </g>
+
+    <!-- Arctic Night Fjord, Aurora Reflection & Illuminated Observatory Dome -->
+    <g>
+      <!-- Far Arctic Ridges -->
+      <path d="M0 995 L130 920 L275 955 L435 882 L610 950 L795 928 L970 968 L1155 916 L1335 952 L1520 885 L1715 924 L1920 870 L1920 1015 L0 1015 Z"
+        fill="url(#fjord-far-night)"/>
+      <!-- Subtle Emerald Rim-Light Along Mountain Crests -->
+      <polyline points="0,995 130,920 275,955 435,882 610,950 795,928 970,968 1155,916 1335,952 1520,885 1715,924 1920,870"
+        fill="none" stroke="#2dd4bf" stroke-opacity="0.22" stroke-width="1.4"/>
+
+      <!-- Mid Fjord Peaks -->
+      <path d="M0 1012 L95 948 L215 980 L368 914 L520 982 L690 966 L830 1002 L1190 998 L1365 936 L1510 965 L1675 900 L1830 936 L1920 906 L1920 1020 L0 1020 Z"
+        fill="url(#fjord-mid-night)"/>
+
+      <!-- Mirror Arctic Fjord Water with Aurora Reflection -->
+      <rect x="0" y="1002" width="1920" height="198" fill="url(#water-night)"/>
+      <ellipse class="water-glint" cx="960" cy="1085" rx="760" ry="62" fill="url(#water-aurora-refl)" filter="url(#blur-aurora)"/>
+      <g class="water-glint" fill="none" stroke-linecap="round">
+        <line x1="210" y1="1034" x2="540" y2="1034" stroke="#2dd4bf" stroke-width="2" stroke-opacity="0.34"/>
+        <line x1="650" y1="1058" x2="1190" y2="1058" stroke="#a78bfa" stroke-width="1.8" stroke-opacity="0.28"/>
+        <line x1="1270" y1="1044" x2="1620" y2="1044" stroke="#5eead4" stroke-width="1.8" stroke-opacity="0.32"/>
+        <line x1="440" y1="1098" x2="940" y2="1098" stroke="#2dd4bf" stroke-width="1.6" stroke-opacity="0.26"/>
+        <line x1="1030" y1="1130" x2="1480" y2="1130" stroke="#e2eef8" stroke-width="1.4" stroke-opacity="0.18"/>
+      </g>
+
+      <!-- Left Night Skerry -->
+      <path d="M0 976 L112 962 L248 994 L375 1032 L465 1066 L260 1084 L0 1074 Z" fill="url(#fjord-near-night)"/>
+
+      <!-- Right Observatory Headland & Illuminated Arctic Dome -->
+      <g class="observatory-headland">
+        <!-- Subtle Zenith Laser Guide Beam from Telescope Slit -->
+        <polygon points="1667,866 1676,866 1575,350 1525,350" fill="url(#zenith-beam)" filter="url(#blur-halo)" opacity="0.58"/>
+        <path d="M1345 1054 L1470 982 L1595 944 L1735 928 L1865 946 L1920 936 L1920 1094 L1450 1092 Z"
+          fill="url(#fjord-near-night)"/>
+        <g transform="translate(1665, 868)">
+          <rect x="-52" y="54" width="114" height="16" rx="3" fill="#091526"/>
+          <rect x="-42" y="34" width="94" height="22" rx="2" fill="#102238" stroke="#2dd4bf" stroke-opacity="0.32" stroke-width="1.2"/>
+          <!-- Warm Amber Illuminated Research Windows -->
+          <rect x="-34" y="41" width="18" height="6" rx="1.5" fill="#f59e0b" fill-opacity="0.88"/>
+          <rect x="-10" y="41" width="24" height="6" rx="1.5" fill="#fde68a" fill-opacity="0.82"/>
+          <rect x="20" y="41" width="20" height="6" rx="1.5" fill="#f59e0b" fill-opacity="0.76"/>
+          <!-- Observatory Dome -->
+          <path d="M-38 35 A38 38 0 0 1 38 35 Z" fill="url(#dome-night)" stroke="#2dd4bf" stroke-opacity="0.38" stroke-width="1.3"/>
+          <!-- Warm Slit Glow -->
+          <path d="M-5 -2 L8 -2 L14 35 L-2 35 Z" fill="#f59e0b" fill-opacity="0.38"/>
+          <path d="M-2 -2 L4 35" stroke="#fde68a" stroke-width="1.6" stroke-opacity="0.85"/>
+          <!-- Mast & Pulsing Beacon -->
+          <line x1="-46" y1="34" x2="-46" y2="12" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.4"/>
+          <circle class="beacon-pulse" cx="-46" cy="10" r="14" fill="url(#beacon-grad)"/>
+          <circle class="beacon-pulse" cx="-46" cy="10" r="2.8" fill="#fef3c7"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.kinetic-arcade",
+  "name": "波普电玩城",
+  "enName": "Kinetic Pop Studio",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "新粗野主义孟菲斯波普与孔版印刷海报工作室：白昼是奶油色版画纸上的电光钴蓝与珊瑚红跃动，入夜化作霓虹线框与街机扫描线流转的赛博印刷俱乐部。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "themes": [
+      {
+        "id": "kinetic-arcade",
+        "name": "波普电玩城",
+        "enName": "Kinetic Pop Studio",
+        "category": "avant",
+        "badge": "波普跃动",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "brutal-zine",
+        "headerPreset": "strip",
+        "scene": "none",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/kinetic-arcade.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "solid",
+          "headerSurface": "flat",
+          "workbenchSurface": "docked",
+          "chatWidth": "standard",
+          "execRailStyle": "minimal",
+          "composerStyle": "floating"
+        },
+        "description": "孔版网点、孟菲斯波浪与等距几何图腾环绕在洁净海报留白四周，入夜点亮霓虹线框与电玩扫描光轨。",
+        "layoutHint": "经典左栏 · 粗野杂志",
+        "liveFxLabel": "波普图腾与霓虹扫频",
+        "themeColorLight": "#fffef7",
+        "themeColorDark": "#10121e",
+        "preview": {
+          "canvas": "#fffef7",
+          "surface": "#ffffff",
+          "sidebar": "#faf7eb",
+          "accent": "#2563eb",
+          "accentSoft": "rgba(37,99,235,0.12)",
+          "text": "#141418",
+          "border": "rgba(20,20,24,0.22)",
+          "isDarkBias": false
+        },
+        "tokens": {
+          "light": {
+            "--background": "#fffef7",
+            "--foreground": "#141418",
+            "--card": "#ffffff",
+            "--card-foreground": "#141418",
+            "--popover": "#ffffff",
+            "--popover-foreground": "#141418",
+            "--primary": "#2563eb",
+            "--primary-foreground": "#fffef7",
+            "--secondary": "#f4f0df",
+            "--secondary-foreground": "#141418",
+            "--muted": "#f5f2e6",
+            "--muted-foreground": "#4b5060",
+            "--accent": "#e6eeff",
+            "--accent-foreground": "#1d4ed8",
+            "--border": "rgba(20,20,24,0.22)",
+            "--input": "rgba(20,20,24,0.34)",
+            "--ring": "#2563eb",
+            "--sidebar": "#faf7eb",
+            "--sidebar-foreground": "#141418",
+            "--sidebar-accent": "#e6eeff",
+            "--sidebar-accent-foreground": "#1d4ed8",
+            "--sidebar-border": "rgba(20,20,24,0.18)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "#ffffff",
+            "--studio-user-bg": "rgba(255,254,247,0.94)",
+            "--studio-user-border": "rgba(37,99,235,0.36)",
+            "--live-accent": "#2563eb",
+            "--live-accent-fg": "#fffef7",
+            "--live-accent-soft": "rgba(37,99,235,0.12)",
+            "--live-accent-border": "rgba(37,99,235,0.38)"
+          },
+          "dark": {
+            "--background": "#10121e",
+            "--foreground": "#f4f6ff",
+            "--card": "#171a2b",
+            "--card-foreground": "#f4f6ff",
+            "--popover": "#171a2b",
+            "--popover-foreground": "#f4f6ff",
+            "--primary": "#22d3ee",
+            "--primary-foreground": "#0b101b",
+            "--secondary": "#20253b",
+            "--secondary-foreground": "#e6ebff",
+            "--muted": "#1d2236",
+            "--muted-foreground": "#9ea7c8",
+            "--accent": "#2b1d38",
+            "--accent-foreground": "#ff6b8a",
+            "--border": "rgba(34,211,238,0.24)",
+            "--input": "rgba(34,211,238,0.36)",
+            "--ring": "#f43f5e",
+            "--sidebar": "#131626",
+            "--sidebar-foreground": "#e6ebff",
+            "--sidebar-accent": "#222944",
+            "--sidebar-accent-foreground": "#22d3ee",
+            "--sidebar-border": "rgba(34,211,238,0.18)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "#171a2b",
+            "--studio-user-bg": "rgba(23,26,43,0.92)",
+            "--studio-user-border": "rgba(244,63,94,0.44)",
+            "--live-accent": "#f43f5e",
+            "--live-accent-fg": "#fff8fa",
+            "--live-accent-soft": "rgba(244,63,94,0.16)",
+            "--live-accent-border": "rgba(244,63,94,0.46)"
+          }
+        }
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "波普",
+      "孟菲斯",
+      "粗野主义",
+      "孔版印刷",
+      "霓虹",
+      "微动画",
+      "avant",
+      "kinetic-arcade"
+    ],
+    "previewPreset": "workspace-chat"
+  }
+}

@@ -1,0 +1,1083 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1200" preserveAspectRatio="xMidYMid slice">
+  <title>青瓷竹庭 · Jade Courtyard</title>
+  <desc>宋瓷天青映宣纸留白，月洞门轻拢远岚；幽竹微曳、檀烟一缕、石钵水纹慢漾，夜落竹影月庭。</desc>
+  <style>
+    /* Theme state switching via fragment :target */
+    .night,
+    .night-tone { display: none; }
+    #night:target ~ .day,
+    #night-live:target ~ .day,
+    #night:target ~ .scene .day-tone,
+    #night-live:target ~ .scene .day-tone { display: none; }
+    #night:target ~ .night,
+    #night-live:target ~ .night,
+    #night:target ~ .scene .night-tone,
+    #night-live:target ~ .scene .night-tone { display: inline; }
+
+    /* Day and Night semantic ink colors for shared courtyard layers */
+    .scene {
+      --bamboo-mid: #3a7c6d;
+      --bamboo-near: #1b6051;
+      --bamboo-ink: #1d2b28;
+      --bamboo-rim: #eff8f4;
+      --bamboo-shadow: #7fa89b;
+      --ripple-stroke: #ffffff;
+      --ripple-shadow: #337969;
+    }
+    #night:target ~ .scene,
+    #night-live:target ~ .scene {
+      --bamboo-mid: #2f6c5e;
+      --bamboo-near: #53b59f;
+      --bamboo-ink: #14332c;
+      --bamboo-rim: #b8ece0;
+      --bamboo-shadow: #040908;
+      --ripple-stroke: #b9ece0;
+      --ripple-shadow: #62cbb3;
+    }
+
+    /* Resting stillness defaults (大静 — 90% tranquil negative space) */
+    .ripple-ring { transform-origin: 0 0; }
+    .ripple-1 { opacity: .54; transform: scale(.46); }
+    .ripple-2 { opacity: .30; transform: scale(.86); }
+    .ripple-3 { opacity: 0; transform: scale(.18); }
+    .dew-glint { opacity: .45; transform-origin: 0 0; }
+
+    .incense-wisp-1 { opacity: .46; }
+    .incense-wisp-2 { opacity: .30; }
+    .incense-wisp-3 { opacity: .20; }
+    .ember-core { opacity: .86; }
+    .lantern-halo { opacity: .80; }
+    .firefly { opacity: 0; }
+
+    /* Responsive framing for narrower and portrait viewports */
+    .seal-anchor,
+    .incense-anchor,
+    .bamboo-anchor,
+    .basin-anchor,
+    .moon-anchor {
+      transition: transform .4s ease;
+    }
+    @media (max-aspect-ratio: 4/3) {
+      .seal-anchor { transform: translate(105px, 0); }
+      .incense-anchor { transform: translate(115px, 0); }
+      .bamboo-anchor { transform: translate(-100px, 0); }
+      .basin-anchor { transform: translate(-45px, 0); }
+    }
+    @media (max-aspect-ratio: 1/1) {
+      .seal-anchor { transform: translate(265px, 12px); }
+      .incense-anchor { transform: translate(285px, 80px) scale(.92); }
+      .bamboo-anchor { transform: translate(-220px, 0); }
+      .basin-anchor { transform: translate(-35px, 82px) scale(.92); }
+      .moon-anchor { transform: translate(36px, 14px); }
+    }
+    @media (max-width: 760px) {
+      .seal-anchor { transform: translate(285px, 24px) scale(.92); }
+      .incense-anchor { transform: translate(315px, 142px) scale(.86); }
+      .bamboo-anchor { transform: translate(-265px, 0); }
+      .basin-anchor { transform: translate(20px, 144px) scale(.86); }
+      .moon-anchor { transform: translate(55px, 22px) scale(.92); }
+    }
+
+    /* Poetic 10% micro-motion (微动) — ONLY under #live / #night-live */
+    @media (prefers-reduced-motion: no-preference) {
+      :target[id$="live"] ~ .day .bamboo-far-group,
+      :target[id$="live"] ~ .night .bamboo-far-group {
+        animation: swayFar 16s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .scene .bamboo-shadow-sway {
+        animation: swayMidA 13s ease-in-out -.6s infinite;
+      }
+      :target[id$="live"] ~ .scene .bamboo-mid-a {
+        animation: swayMidA 13s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .scene .bamboo-mid-b {
+        animation: swayMidB 14.5s ease-in-out -4.2s infinite;
+      }
+      :target[id$="live"] ~ .scene .bamboo-near-main {
+        animation: swayNear 11.5s ease-in-out -1.8s infinite;
+      }
+      :target[id$="live"] ~ .scene .bamboo-canopy {
+        animation: swayCanopy 10.5s ease-in-out -3.1s infinite;
+      }
+      :target[id$="live"] ~ .scene .frond-tip-a {
+        animation: leafFlutter 8.2s ease-in-out -1.4s infinite;
+      }
+      :target[id$="live"] ~ .scene .frond-tip-b {
+        animation: leafFlutter 9.4s ease-in-out -4.8s infinite;
+      }
+      :target[id$="live"] ~ .scene .frond-tip-c {
+        animation: leafFlutter 7.6s ease-in-out -2.9s infinite;
+      }
+
+      :target[id$="live"] ~ .scene .ripple-1 {
+        animation: waterRipple 10.5s cubic-bezier(.16, .68, .38, 1) infinite;
+      }
+      :target[id$="live"] ~ .scene .ripple-2 {
+        animation: waterRipple 10.5s cubic-bezier(.16, .68, .38, 1) -3.5s infinite;
+      }
+      :target[id$="live"] ~ .scene .ripple-3 {
+        animation: waterRipple 10.5s cubic-bezier(.16, .68, .38, 1) -7s infinite;
+      }
+      :target[id$="live"] ~ .scene .dew-glint {
+        animation: dewPulse 10.5s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .scene .basin-leaf {
+        animation: leafBob 9.5s ease-in-out infinite;
+      }
+
+      :target[id$="live"] ~ .scene .incense-wisp-1 {
+        animation: incenseRiseA 15s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .scene .incense-wisp-2 {
+        animation: incenseRiseB 19s ease-in-out -6.5s infinite;
+      }
+      :target[id$="live"] ~ .scene .incense-wisp-3 {
+        animation: incenseRiseC 23s ease-in-out -11s infinite;
+      }
+      :target[id$="live"] ~ .scene .ember-core {
+        animation: emberGlow 6.8s ease-in-out infinite alternate;
+      }
+      :target[id$="live"] ~ .scene .lantern-halo {
+        animation: lanternBreathe 8.5s ease-in-out infinite alternate;
+      }
+
+      :target[id$="live"] ~ .day .mist-drift-slow,
+      :target[id$="live"] ~ .night .mist-drift-slow {
+        animation: mistGlide 26s ease-in-out infinite alternate;
+      }
+      :target[id$="live"] ~ .night .moon-corona-pulse {
+        animation: moonBreathe 12s ease-in-out infinite alternate;
+      }
+      :target[id$="live"] ~ .night .firefly-a {
+        animation: sparkDriftA 13s ease-in-out infinite;
+      }
+      :target[id$="live"] ~ .night .firefly-b {
+        animation: sparkDriftB 16s ease-in-out -5.5s infinite;
+      }
+      :target[id$="live"] ~ .night .firefly-c {
+        animation: sparkDriftC 14.5s ease-in-out -9.2s infinite;
+      }
+
+      @keyframes swayFar {
+        0%, 100% { transform: rotate(-.55deg); }
+        50% { transform: rotate(.65deg); }
+      }
+      @keyframes swayMidA {
+        0%, 100% { transform: rotate(-.8deg); }
+        46% { transform: rotate(1.0deg); }
+        74% { transform: rotate(.22deg); }
+      }
+      @keyframes swayMidB {
+        0%, 100% { transform: rotate(.72deg); }
+        52% { transform: rotate(-1.0deg); }
+      }
+      @keyframes swayNear {
+        0%, 100% { transform: rotate(-.9deg); }
+        42% { transform: rotate(1.18deg); }
+        76% { transform: rotate(.14deg); }
+      }
+      @keyframes swayCanopy {
+        0%, 100% { transform: rotate(-1.05deg) translate(0, 0); }
+        48% { transform: rotate(1.3deg) translate(-4px, 3px); }
+      }
+      @keyframes leafFlutter {
+        0%, 100% { transform: rotate(-1.4deg); }
+        50% { transform: rotate(1.75deg); }
+      }
+      @keyframes waterRipple {
+        0% { transform: scale(.12); opacity: 0; }
+        14% { opacity: .78; }
+        68% { opacity: .32; }
+        100% { transform: scale(1.42); opacity: 0; }
+      }
+      @keyframes dewPulse {
+        0%, 84%, 100% { opacity: .18; transform: scale(.82); }
+        90% { opacity: .94; transform: scale(1.18); }
+        96% { opacity: .36; transform: scale(.94); }
+      }
+      @keyframes leafBob {
+        0%, 100% { transform: translate(0, 0) rotate(0deg); }
+        50% { transform: translate(-2px, 1.4px) rotate(-1.5deg); }
+      }
+      @keyframes incenseRiseA {
+        0% { transform: translate(0, 14px) scaleX(.93); opacity: 0; }
+        18% { opacity: .52; }
+        52% { transform: translate(8px, -20px) scaleX(1.07); opacity: .44; }
+        82% { opacity: .20; }
+        100% { transform: translate(-6px, -58px) scaleX(.95); opacity: 0; }
+      }
+      @keyframes incenseRiseB {
+        0% { transform: translate(2px, 16px) scaleX(1.05); opacity: 0; }
+        22% { opacity: .38; }
+        58% { transform: translate(-10px, -24px) scaleX(.91); opacity: .30; }
+        100% { transform: translate(7px, -66px) scaleX(1.08); opacity: 0; }
+      }
+      @keyframes incenseRiseC {
+        0% { transform: translate(-2px, 10px) scaleX(.95); opacity: 0; }
+        24% { opacity: .26; }
+        62% { transform: translate(11px, -30px) scaleX(1.08); opacity: .18; }
+        100% { transform: translate(-5px, -78px) scaleX(.94); opacity: 0; }
+      }
+      @keyframes emberGlow {
+        from { opacity: .66; }
+        to { opacity: 1; }
+      }
+      @keyframes lanternBreathe {
+        from { opacity: .66; }
+        to { opacity: .96; }
+      }
+      @keyframes mistGlide {
+        from { transform: translateX(-28px); }
+        to { transform: translateX(32px); }
+      }
+      @keyframes moonBreathe {
+        from { opacity: .82; }
+        to { opacity: 1; }
+      }
+      @keyframes sparkDriftA {
+        0%, 100% { transform: translate(0, 0); opacity: 0; }
+        22% { opacity: .64; }
+        55% { transform: translate(18px, -26px); opacity: .46; }
+        82% { opacity: .16; }
+      }
+      @keyframes sparkDriftB {
+        0%, 100% { transform: translate(0, 0); opacity: 0; }
+        28% { opacity: .50; }
+        62% { transform: translate(-22px, -32px); opacity: .60; }
+        88% { opacity: .12; }
+      }
+      @keyframes sparkDriftC {
+        0%, 100% { transform: translate(0, 0); opacity: 0; }
+        25% { opacity: .44; }
+        58% { transform: translate(14px, -22px); opacity: .54; }
+        86% { opacity: .1; }
+      }
+    }
+  </style>
+
+  <defs>
+    <!-- Soft atmospheric filters -->
+    <filter id="blur-wisp" x="-40%" y="-20%" width="180%" height="140%">
+      <feGaussianBlur stdDeviation="2.4"/>
+    </filter>
+    <filter id="blur-soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+    <filter id="blur-shadow" x="-30%" y="-20%" width="160%" height="140%">
+      <feGaussianBlur stdDeviation="9.5"/>
+    </filter>
+    <filter id="blur-mist" x="-25%" y="-35%" width="150%" height="170%">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+
+    <!-- Day Palette Gradients: Xuan-paper ivory #f8fbf9, Ru-ware celadon mist #d9ece4, deep jade teal #1b6b5a -->
+    <radialGradient id="day-sky" cx="50%" cy="40%" r="64%">
+      <stop offset="0%" stop-color="#fcfefd"/>
+      <stop offset="50%" stop-color="#f8fbf9"/>
+      <stop offset="82%" stop-color="#eaf5f0"/>
+      <stop offset="100%" stop-color="#d9ece4"/>
+    </radialGradient>
+    <radialGradient id="day-zenith-bloom" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".68"/>
+      <stop offset="58%" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="day-celadon-wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f8fbf9" stop-opacity="0"/>
+      <stop offset="52%" stop-color="#e3f1eb" stop-opacity=".30"/>
+      <stop offset="82%" stop-color="#d4e9e0" stop-opacity=".76"/>
+      <stop offset="100%" stop-color="#c3dfd4" stop-opacity=".88"/>
+    </linearGradient>
+    <linearGradient id="day-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f4f9f6"/>
+      <stop offset="52%" stop-color="#ecf5f0"/>
+      <stop offset="100%" stop-color="#dfede7"/>
+    </linearGradient>
+    <linearGradient id="day-wall-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity=".55"/>
+      <stop offset="46%" stop-color="#f8fbf9" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#c4ddd3" stop-opacity=".34"/>
+    </linearGradient>
+    <linearGradient id="day-hill-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#aecfc3" stop-opacity=".46"/>
+      <stop offset="100%" stop-color="#e8f4ef" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="day-hill-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8bb9aa" stop-opacity=".40"/>
+      <stop offset="100%" stop-color="#d9ece4" stop-opacity=".06"/>
+    </linearGradient>
+    <linearGradient id="day-rim" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+      <stop offset="0%" stop-color="#d2e5dd"/>
+      <stop offset="48%" stop-color="#b4d0c5"/>
+      <stop offset="100%" stop-color="#92b6a8"/>
+    </linearGradient>
+    <linearGradient id="day-sill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e3f0ea"/>
+      <stop offset="50%" stop-color="#cce0d8"/>
+      <stop offset="100%" stop-color="#b5cdc3"/>
+    </linearGradient>
+    <radialGradient id="day-floor-mist" cx="50%" cy="100%" r="65%">
+      <stop offset="0%" stop-color="#d9ece4" stop-opacity=".68"/>
+      <stop offset="100%" stop-color="#f8fbf9" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Night Palette Gradients: 竹影月庭 — ink-emerald #0e1715, moonlit celadon #62cbb3, silver moon-wash #cbd5e1, amber spark #e59866 -->
+    <radialGradient id="night-sky" cx="38%" cy="27%" r="76%">
+      <stop offset="0%" stop-color="#19322b"/>
+      <stop offset="34%" stop-color="#12211e"/>
+      <stop offset="72%" stop-color="#0e1715"/>
+      <stop offset="100%" stop-color="#09100e"/>
+    </radialGradient>
+    <linearGradient id="night-mist-wash" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0e1715" stop-opacity="0"/>
+      <stop offset="58%" stop-color="#18332c" stop-opacity=".26"/>
+      <stop offset="86%" stop-color="#254c42" stop-opacity=".48"/>
+      <stop offset="100%" stop-color="#0f1c19" stop-opacity=".84"/>
+    </linearGradient>
+    <linearGradient id="night-wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0b1311"/>
+      <stop offset="50%" stop-color="#0e1815"/>
+      <stop offset="100%" stop-color="#142420"/>
+    </linearGradient>
+    <linearGradient id="night-hill-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#295247" stop-opacity=".46"/>
+      <stop offset="100%" stop-color="#0e1715" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="night-hill-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d3e35" stop-opacity=".58"/>
+      <stop offset="100%" stop-color="#0e1715" stop-opacity=".08"/>
+    </linearGradient>
+    <linearGradient id="night-rim" x1="0.15" y1="0.1" x2="0.88" y2="0.9">
+      <stop offset="0%" stop-color="#2a4d44"/>
+      <stop offset="50%" stop-color="#1b352e"/>
+      <stop offset="100%" stop-color="#418373"/>
+    </linearGradient>
+    <linearGradient id="night-sill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f3a33"/>
+      <stop offset="48%" stop-color="#142722"/>
+      <stop offset="100%" stop-color="#0c1714"/>
+    </linearGradient>
+    <radialGradient id="moon-corona" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#eef4f8" stop-opacity=".44"/>
+      <stop offset="28%" stop-color="#cbd5e1" stop-opacity=".24"/>
+      <stop offset="60%" stop-color="#62cbb3" stop-opacity=".12"/>
+      <stop offset="100%" stop-color="#62cbb3" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon-disc" cx="38%" cy="34%" r="68%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="48%" stop-color="#ebf1f6"/>
+      <stop offset="82%" stop-color="#cbd5e1"/>
+      <stop offset="100%" stop-color="#9dc9bf"/>
+    </radialGradient>
+    <radialGradient id="amber-spark-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffdfb8" stop-opacity=".86"/>
+      <stop offset="24%" stop-color="#e59866" stop-opacity=".48"/>
+      <stop offset="58%" stop-color="#d47a45" stop-opacity=".16"/>
+      <stop offset="100%" stop-color="#e59866" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber-wall-wash" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e59866" stop-opacity=".22"/>
+      <stop offset="55%" stop-color="#e59866" stop-opacity=".07"/>
+      <stop offset="100%" stop-color="#e59866" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Basin, Censer and Incense Gradients -->
+    <linearGradient id="basin-body-day" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dcece4"/>
+      <stop offset="45%" stop-color="#bdd5cb"/>
+      <stop offset="100%" stop-color="#87a69a"/>
+    </linearGradient>
+    <linearGradient id="basin-body-night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2e5249"/>
+      <stop offset="48%" stop-color="#1a312b"/>
+      <stop offset="100%" stop-color="#0e1b18"/>
+    </linearGradient>
+    <radialGradient id="basin-water-day" cx="44%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#f3faf6"/>
+      <stop offset="52%" stop-color="#cfe6dc"/>
+      <stop offset="100%" stop-color="#9ec0b4"/>
+    </radialGradient>
+    <radialGradient id="basin-water-night" cx="42%" cy="36%" r="68%">
+      <stop offset="0%" stop-color="#2c5b50"/>
+      <stop offset="52%" stop-color="#142b25"/>
+      <stop offset="100%" stop-color="#0a1613"/>
+    </radialGradient>
+    <radialGradient id="basin-shadow-day" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#486b60" stop-opacity=".28"/>
+      <stop offset="68%" stop-color="#688d81" stop-opacity=".12"/>
+      <stop offset="100%" stop-color="#688d81" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="basin-shadow-night" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#020605" stop-opacity=".70"/>
+      <stop offset="72%" stop-color="#040908" stop-opacity=".30"/>
+      <stop offset="100%" stop-color="#040908" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="censer-day" x1="0.15" y1="0.05" x2="0.9" y2="0.95">
+      <stop offset="0%" stop-color="#eef7f3"/>
+      <stop offset="36%" stop-color="#cbe3d9"/>
+      <stop offset="76%" stop-color="#90b8a7"/>
+      <stop offset="100%" stop-color="#628b7c"/>
+    </linearGradient>
+    <linearGradient id="censer-night" x1="0.12" y1="0.05" x2="0.92" y2="0.95">
+      <stop offset="0%" stop-color="#457166"/>
+      <stop offset="34%" stop-color="#24423b"/>
+      <stop offset="78%" stop-color="#152823"/>
+      <stop offset="100%" stop-color="#0d1815"/>
+    </linearGradient>
+    <linearGradient id="incense-fade-day" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#c94a38" stop-opacity=".24"/>
+      <stop offset="14%" stop-color="#688c81" stop-opacity=".62"/>
+      <stop offset="56%" stop-color="#86a99e" stop-opacity=".38"/>
+      <stop offset="100%" stop-color="#d9ece4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="incense-fade-night" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#e59866" stop-opacity=".50"/>
+      <stop offset="16%" stop-color="#cbd5e1" stop-opacity=".60"/>
+      <stop offset="58%" stop-color="#62cbb3" stop-opacity=".32"/>
+      <stop offset="100%" stop-color="#62cbb3" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="plinth-day" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dceae4"/>
+      <stop offset="100%" stop-color="#bdd3c9"/>
+    </linearGradient>
+    <linearGradient id="plinth-night" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1c322c"/>
+      <stop offset="100%" stop-color="#0e1a17"/>
+    </linearGradient>
+
+    <!-- Clip paths -->
+    <clipPath id="moongate-clip">
+      <path d="M 742.06 1045 A 500 500 0 1 1 1177.94 1045 Z"/>
+    </clipPath>
+    <clipPath id="basin-water-clip">
+      <ellipse cx="0" cy="-2" rx="111" ry="22.5"/>
+    </clipPath>
+
+    <!-- Reusable Song calligraphic bamboo leaf clusters (墨竹 个字 / 介字 / 垂梢) -->
+    <!-- Natural offset attachments and subtle curving lance blades -->
+    <g id="leaf-cluster-ge" fill="currentColor">
+      <path d="M 2 -1 C -22 10 -66 28 -114 33 C -70 15 -28 2 2 -1 Z"/>
+      <path d="M -8 5 C -22 30 -38 72 -49 116 C -26 76 -12 36 -8 5 Z"/>
+      <path d="M 8 2 C 26 16 54 38 86 48 C 56 26 28 10 8 2 Z"/>
+    </g>
+    <g id="leaf-cluster-jie" fill="currentColor">
+      <path d="M 4 -2 C -26 2 -78 14 -132 10 C -78 -3 -28 -9 4 -2 Z"/>
+      <path d="M -6 3 C -32 24 -74 60 -110 88 C -66 50 -28 18 -6 3 Z"/>
+      <path d="M -2 8 C -9 38 -18 78 -25 122 C -8 80 3 38 -2 8 Z"/>
+      <path d="M 10 3 C 28 22 60 44 96 52 C 62 32 32 14 10 3 Z"/>
+    </g>
+    <g id="leaf-cluster-arch" fill="currentColor">
+      <path d="M 4 -1 C -30 6 -88 22 -148 30 C -88 10 -34 -3 4 -1 Z"/>
+      <path d="M -8 4 C -36 26 -82 66 -124 100 C -76 56 -34 22 -8 4 Z"/>
+      <path d="M 3 7 C -10 34 -24 76 -34 116 C -14 74 2 36 3 7 Z"/>
+      <path d="M 12 -3 C 36 7 78 20 120 22 C 78 9 36 -4 12 -3 Z"/>
+    </g>
+    <g id="leaf-cluster-up" fill="currentColor">
+      <path d="M 2 -1 C -24 -13 -68 -27 -114 -21 C -68 -11 -26 1 2 -1 Z"/>
+      <path d="M -6 -2 C -24 11 -60 30 -96 44 C -54 21 -22 4 -6 -2 Z"/>
+      <path d="M 8 -3 C 28 -11 64 -18 102 -13 C 64 -5 30 2 8 -3 Z"/>
+    </g>
+  </defs>
+
+  <!-- State anchor targets MUST precede rendered siblings -->
+  <g id="day"/><g id="live"/><g id="night"/><g id="night-live"/>
+
+  <!-- ====================================================================== -->
+  <!-- DAY LAYER: Luminous Xuan-Paper Courtyard and Celadon Mist (大静 90%)   -->
+  <!-- ====================================================================== -->
+  <g class="day">
+    <!-- Pure Xuan-paper and Ru-celadon sky seen through moon-gate -->
+    <rect width="1920" height="1200" fill="url(#day-sky)"/>
+    <rect width="1920" height="1200" fill="url(#day-celadon-wash)"/>
+
+    <!-- Subtle Xuan-paper horizontal silk-fiber sheen inside sanctuary -->
+    <g opacity=".22" stroke="#ffffff" stroke-width="1">
+      <line x1="460" y1="220" x2="1460" y2="220"/>
+      <line x1="440" y1="395" x2="1480" y2="395"/>
+      <line x1="430" y1="570" x2="1490" y2="570"/>
+      <line x1="450" y1="745" x2="1470" y2="745"/>
+      <line x1="490" y1="910" x2="1430" y2="910"/>
+    </g>
+
+    <!-- Distant Song celadon shan-shui hills and pavilion clipped to moon-gate -->
+    <g clip-path="url(#moongate-clip)">
+      <!-- Seamless radial daylight zenith bloom (zero hard edge) -->
+      <ellipse cx="960" cy="390" rx="520" ry="340" fill="url(#day-zenith-bloom)"/>
+
+      <!-- Far misty peak range -->
+      <path d="M 420 960 C 540 845 645 812 765 868 C 875 918 995 832 1120 822 C 1245 812 1355 878 1500 945 L 1500 1070 L 420 1070 Z"
+            fill="url(#day-hill-far)"/>
+
+      <!-- Mid misty hill -->
+      <path d="M 430 1018 C 525 930 635 908 755 952 C 885 998 1030 924 1185 916 C 1300 910 1395 955 1495 1015 L 1495 1070 L 430 1070 Z"
+            fill="url(#day-hill-mid)"/>
+
+      <!-- Whisper-soft distant Song pavilion silhouette nestled cleanly inside mist -->
+      <g transform="translate(642 868)" fill="#85b0a2" opacity=".25">
+        <path d="M -52 8 Q -21 -14 0 -22 Q 21 -14 52 8 Q 21 4 0 3 Q -21 4 -52 8 Z"/>
+        <path d="M -34 -10 Q -13 -24 0 -30 Q 13 -24 34 -10 Q 13 -12 0 -13 Q -13 -12 -34 -10 Z"/>
+        <rect x="-25" y="7" width="2.8" height="28"/>
+        <rect x="22.2" y="7" width="2.8" height="28"/>
+        <rect x="-2" y="-34" width="4" height="6" rx="2"/>
+        <path d="M -36 35 H 36 V 39 H -36 Z" opacity=".7"/>
+      </g>
+
+      <!-- Gentle drifting celadon mist ribbon over lower courtyard horizon -->
+      <g class="mist-drift-slow" filter="url(#blur-mist)">
+        <ellipse cx="780" cy="960" rx="340" ry="44" fill="#f8fbf9" opacity=".68"/>
+        <ellipse cx="1145" cy="990" rx="320" ry="38" fill="#dfefe8" opacity=".78"/>
+      </g>
+
+      <!-- Distant misty celadon bamboo silhouettes behind moon-gate (Day celadon tone) -->
+      <g opacity=".36" color="#83b4a5" stroke="#83b4a5">
+        <g transform="translate(1355 1055)">
+          <g class="bamboo-far-group">
+            <path d="M -10 0 Q -24 -225 -46 -440 Q -62 -585 -86 -720" fill="none" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 52 0 Q 38 -245 24 -485 Q 16 -615 2 -755" fill="none" stroke-width="4" stroke-linecap="round"/>
+            <g transform="translate(-52 -535) scale(.70) rotate(-4)" stroke="none"><use href="#leaf-cluster-ge"/></g>
+            <g transform="translate(-74 -665) scale(.60) rotate(12)" stroke="none"><use href="#leaf-cluster-jie"/></g>
+            <g transform="translate(22 -430) scale(.66) rotate(-10)" stroke="none"><use href="#leaf-cluster-up"/></g>
+            <g transform="translate(8 -625) scale(.62) rotate(4)" stroke="none"><use href="#leaf-cluster-ge"/></g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Song Courtyard Lime-Plaster Wall with Moon-Gate Opening (evenodd cutout) -->
+    <path d="M 0 0 H 1920 V 1200 H 0 Z M 742.06 1045 A 500 500 0 1 1 1177.94 1045 Z"
+          fill="url(#day-wall)" fill-rule="evenodd"/>
+    <path d="M 0 0 H 1920 V 1200 H 0 Z M 742.06 1045 A 500 500 0 1 1 1177.94 1045 Z"
+          fill="url(#day-wall-sheen)" fill-rule="evenodd"/>
+
+    <!-- Subtle floor mist wash along courtyard bottom -->
+    <rect x="0" y="980" width="1920" height="220" fill="url(#day-floor-mist)"/>
+
+    <!-- Subtle architectural tiled eave corner lines (top left and right) -->
+    <g fill="none" stroke="#b9d1c7" opacity=".48">
+      <path d="M 0 68 Q 135 66 238 42 Q 275 33 305 0" stroke-width="1.4"/>
+      <path d="M 0 84 Q 145 81 255 54" stroke-width=".9" opacity=".65"/>
+      <path d="M 1920 68 Q 1785 66 1682 42 Q 1645 33 1615 0" stroke-width="1.4"/>
+      <path d="M 1920 84 Q 1775 81 1665 54" stroke-width=".9" opacity=".65"/>
+    </g>
+
+    <!-- Moon-Gate Architectural Recessed Stone Coping Rings -->
+    <path d="M 742.06 1045 A 500 500 0 1 1 1177.94 1045" fill="none" stroke="#ffffff" stroke-width="2.5" opacity=".78"/>
+    <path d="M 730.82 1045 A 505 505 0 1 1 1189.18 1045" fill="none" stroke="url(#day-rim)" stroke-width="8" opacity=".62"/>
+    <path d="M 707.50 1045 A 516 516 0 1 1 1212.50 1045" fill="none" stroke="#b2ccc1" stroke-width="1.8" opacity=".74"/>
+    <path d="M 676.23 1045 A 532 532 0 1 1 1243.77 1045" fill="none" stroke="#c8ddd4" stroke-width="1" opacity=".66"/>
+
+    <!-- Subtle inner courtyard portal depth shadow on upper arch -->
+    <path d="M 520 355 A 500 500 0 0 1 1400 355" fill="none" stroke="#1b6b5a" stroke-width="10" opacity=".045" filter="url(#blur-soft)"/>
+
+    <!-- Stepped Bluestone Threshold and Courtyard Paving Seams -->
+    <g>
+      <path d="M 670 1045 H 1250 L 1262 1068 H 658 Z" fill="url(#day-sill)" stroke="#b3cbc0" stroke-width="1"/>
+      <line x1="674" y1="1046.5" x2="1246" y2="1046.5" stroke="#ffffff" stroke-width="1.6" opacity=".72"/>
+      <path d="M 636 1068 H 1284 L 1300 1094 H 620 Z" fill="#d7e7e0" stroke="#b8cfc5" stroke-width="1" opacity=".88"/>
+      <line x1="0" y1="1094" x2="1920" y2="1094" stroke="#bfd5cb" stroke-width="1" opacity=".55"/>
+      <g stroke="#c0d6cc" stroke-width="1" opacity=".42">
+        <line x1="560" y1="1094" x2="430" y2="1200"/>
+        <line x1="810" y1="1094" x2="765" y2="1200"/>
+        <line x1="1110" y1="1094" x2="1155" y2="1200"/>
+        <line x1="1360" y1="1094" x2="1490" y2="1200"/>
+        <line x1="0" y1="1148" x2="1920" y2="1148" opacity=".55"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- NIGHT LAYER: 竹影月庭 (Moonlit Bamboo Pavilion)                        -->
+  <!-- ====================================================================== -->
+  <g class="night">
+    <!-- Deep ink-emerald nocturnal sky -->
+    <rect width="1920" height="1200" fill="url(#night-sky)"/>
+    <rect width="1920" height="1200" fill="url(#night-mist-wash)"/>
+
+    <!-- Serene Moonlit Scene inside the Moon-Gate -->
+    <g clip-path="url(#moongate-clip)">
+      <!-- Sparse meditative starlight pinpoints -->
+      <g fill="#cbd5e1">
+        <circle cx="848" cy="196" r="1.3" opacity=".56"/>
+        <circle cx="1118" cy="240" r="1.1" opacity=".44"/>
+        <circle cx="1262" cy="342" r="1.4" opacity=".48"/>
+        <circle cx="992" cy="168" r="1" opacity=".36"/>
+        <circle cx="722" cy="422" r="1.1" opacity=".32"/>
+      </g>
+
+      <!-- Full Moon and Misty Silver-Celadon Corona (unclipped, floating cleanly inside gate!) -->
+      <g class="moon-anchor">
+        <g class="moon-corona-pulse">
+          <circle cx="670" cy="304" r="245" fill="url(#moon-corona)"/>
+          <circle cx="670" cy="304" r="126" fill="url(#moon-corona)" opacity=".78"/>
+        </g>
+        <circle cx="670" cy="304" r="49" fill="url(#moon-disc)"/>
+        <!-- Subtle poetic lunar maria shading -->
+        <g fill="#8ab0aa" opacity=".15">
+          <ellipse cx="655" cy="295" rx="16" ry="11" transform="rotate(-18 655 295)"/>
+          <ellipse cx="685" cy="316" rx="13" ry="8" transform="rotate(14 685 316)"/>
+          <circle cx="678" cy="288" r="6.5"/>
+        </g>
+        <circle cx="670" cy="304" r="49" fill="none" stroke="#f8fafc" stroke-width="1" opacity=".56"/>
+      </g>
+
+      <!-- Nocturnal layered jade-ink mountain peaks -->
+      <path d="M 420 960 C 540 845 645 812 765 868 C 875 918 995 832 1120 822 C 1245 812 1355 878 1500 945 L 1500 1070 L 420 1070 Z"
+            fill="url(#night-hill-far)"/>
+      <path d="M 430 1018 C 525 930 635 908 755 952 C 885 998 1030 924 1185 916 C 1300 910 1395 955 1495 1015 L 1495 1070 L 430 1070 Z"
+            fill="url(#night-hill-mid)"/>
+
+      <!-- Moonlit distant Song pavilion with warm amber lantern spark -->
+      <g transform="translate(642 868)">
+        <g fill="#1c3c34" opacity=".84">
+          <path d="M -52 8 Q -21 -14 0 -22 Q 21 -14 52 8 Q 21 4 0 3 Q -21 4 -52 8 Z"/>
+          <path d="M -34 -10 Q -13 -24 0 -30 Q 13 -24 34 -10 Q 13 -12 0 -13 Q -13 -12 -34 -10 Z"/>
+          <rect x="-25" y="7" width="2.8" height="28"/>
+          <rect x="22.2" y="7" width="2.8" height="28"/>
+          <rect x="-2" y="-34" width="4" height="6" rx="2"/>
+          <path d="M -36 35 H 36 V 39 H -36 Z"/>
+        </g>
+        <path d="M -50 7 Q -21 -14 0 -22 Q 21 -14 50 7" fill="none" stroke="#62cbb3" stroke-width=".9" opacity=".44"/>
+        <circle cx="0" cy="18" r="14" fill="url(#amber-spark-glow)" opacity=".55"/>
+        <circle cx="0" cy="18" r="2.2" fill="#e59866" opacity=".90"/>
+      </g>
+
+      <!-- Moonlit drifting celadon valley mist -->
+      <g class="mist-drift-slow" filter="url(#blur-mist)">
+        <ellipse cx="780" cy="958" rx="350" ry="44" fill="#62cbb3" opacity=".13"/>
+        <ellipse cx="1150" cy="990" rx="320" ry="38" fill="#cbd5e1" opacity=".08"/>
+      </g>
+
+      <!-- Distant misty bamboo silhouettes behind moon-gate (Night jade tone) -->
+      <g opacity=".46" color="#29594d" stroke="#29594d">
+        <g transform="translate(1355 1055)">
+          <g class="bamboo-far-group">
+            <path d="M -10 0 Q -24 -225 -46 -440 Q -62 -585 -86 -720" fill="none" stroke-width="5" stroke-linecap="round"/>
+            <path d="M 52 0 Q 38 -245 24 -485 Q 16 -615 2 -755" fill="none" stroke-width="4" stroke-linecap="round"/>
+            <g transform="translate(-52 -535) scale(.70) rotate(-4)" stroke="none"><use href="#leaf-cluster-ge"/></g>
+            <g transform="translate(-74 -665) scale(.60) rotate(12)" stroke="none"><use href="#leaf-cluster-jie"/></g>
+            <g transform="translate(22 -430) scale(.66) rotate(-10)" stroke="none"><use href="#leaf-cluster-up"/></g>
+            <g transform="translate(8 -625) scale(.62) rotate(4)" stroke="none"><use href="#leaf-cluster-ge"/></g>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- Nocturnal Courtyard Wall with Moon-Gate Opening -->
+    <path d="M 0 0 H 1920 V 1200 H 0 Z M 742.06 1045 A 500 500 0 1 1 1177.94 1045 Z"
+          fill="url(#night-wall)" fill-rule="evenodd"/>
+
+    <!-- Subtle warm amber wash from lower-left garden lantern on plaster wall -->
+    <ellipse cx="170" cy="1025" rx="235" ry="185" fill="url(#amber-wall-wash)"/>
+
+    <!-- Subtle architectural eaves in moonlight -->
+    <g fill="none" stroke="#366257" opacity=".46">
+      <path d="M 0 68 Q 135 66 238 42 Q 275 33 305 0" stroke-width="1.4"/>
+      <path d="M 0 84 Q 145 81 255 54" stroke-width=".9" opacity=".6"/>
+      <path d="M 1920 68 Q 1785 66 1682 42 Q 1645 33 1615 0" stroke-width="1.4"/>
+      <path d="M 1920 84 Q 1775 81 1665 54" stroke-width=".9" opacity=".6"/>
+    </g>
+
+    <!-- Moon-Gate Architectural Rings with Silver-Celadon Moonlit Bevel -->
+    <path d="M 730.82 1045 A 505 505 0 1 1 1189.18 1045" fill="none" stroke="url(#night-rim)" stroke-width="8" opacity=".82"/>
+    <path d="M 742.06 1045 A 500 500 0 1 1 1177.94 1045" fill="none" stroke="#62cbb3" stroke-width="1.6" opacity=".32"/>
+    <path d="M 1298 228 A 500 500 0 0 1 1177.94 1045" fill="none" stroke="#cbd5e1" stroke-width="2" opacity=".40"/>
+    <path d="M 707.50 1045 A 516 516 0 1 1 1212.50 1045" fill="none" stroke="#284c43" stroke-width="1.6" opacity=".78"/>
+    <path d="M 676.23 1045 A 532 532 0 1 1 1243.77 1045" fill="none" stroke="#1f3b34" stroke-width="1" opacity=".72"/>
+
+    <!-- Moonlit Stepped Bluestone Threshold and Paving Seams -->
+    <g>
+      <path d="M 670 1045 H 1250 L 1262 1068 H 658 Z" fill="url(#night-sill)" stroke="#2c5349" stroke-width="1"/>
+      <line x1="674" y1="1046.5" x2="1246" y2="1046.5" stroke="#62cbb3" stroke-width="1.3" opacity=".38"/>
+      <path d="M 636 1068 H 1284 L 1300 1094 H 620 Z" fill="#11201c" stroke="#223e37" stroke-width="1"/>
+      <line x1="0" y1="1094" x2="1920" y2="1094" stroke="#213c35" stroke-width="1" opacity=".68"/>
+      <g stroke="#1f3831" stroke-width="1" opacity=".55">
+        <line x1="560" y1="1094" x2="430" y2="1200"/>
+        <line x1="810" y1="1094" x2="765" y2="1200"/>
+        <line x1="1110" y1="1094" x2="1155" y2="1200"/>
+        <line x1="1360" y1="1094" x2="1490" y2="1200"/>
+        <line x1="0" y1="1148" x2="1920" y2="1148" opacity=".6"/>
+      </g>
+    </g>
+
+    <!-- Ultra-subtle drifting warm amber firefly motes (ONLY visible/animated in #night-live) -->
+    <g fill="#e59866">
+      <g class="firefly firefly-a">
+        <circle cx="332" cy="872" r="9" fill="url(#amber-spark-glow)"/>
+        <circle cx="332" cy="872" r="1.8"/>
+      </g>
+      <g class="firefly firefly-b">
+        <circle cx="1518" cy="818" r="8" fill="url(#amber-spark-glow)"/>
+        <circle cx="1518" cy="818" r="1.6"/>
+      </g>
+      <g class="firefly firefly-c">
+        <circle cx="1395" cy="918" r="7" fill="url(#amber-spark-glow)"/>
+        <circle cx="1395" cy="918" r="1.4"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ====================================================================== -->
+  <!-- SHARED FOREGROUND COURTYARD SCENE (微动 10%: Seal, Incense, Basin, Bamboo) -->
+  <!-- ====================================================================== -->
+  <g class="scene">
+
+    <!-- 1. Traditional Cinnabar Seal Chop Mark (朱印 — unobtrusive upper-left wall) -->
+    <g class="seal-anchor">
+      <g transform="translate(148 152)">
+        <!-- Day vibrant Song cinnabar seal #c94a38 -->
+        <g class="day-tone">
+          <rect x="0" y="0" width="40" height="40" rx="4" fill="#c94a38" opacity=".88"/>
+          <rect x="3" y="3" width="34" height="34" rx="2" fill="none" stroke="#f8fbf9" stroke-width="1.25" opacity=".86"/>
+          <!-- Carved classical seal-script geometry evoking 青瓷竹庭 -->
+          <g fill="none" stroke="#f8fbf9" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity=".92">
+            <!-- Left column: slender bamboo seal strokes -->
+            <path d="M 8 11 H 17 M 12.5 8.5 V 17 M 9.5 14.5 H 16.5 M 9 20 H 17 V 31.5 M 13 20 V 31.5 M 9 25.5 H 17"/>
+            <!-- Right column: courtyard celadon seal strokes -->
+            <path d="M 22 10 H 32 M 27 8.5 V 16.5 M 23 16.5 H 31 M 23 20.5 H 31 V 31.5 H 23 V 20.5 M 27 20.5 V 31.5"/>
+          </g>
+          <line x1="20" y1="52" x2="20" y2="112" stroke="#1b6b5a" stroke-width=".9" opacity=".24"/>
+          <circle cx="20" cy="120" r="1.6" fill="#c94a38" opacity=".52"/>
+        </g>
+        <!-- Night softened seal chop mark -->
+        <g class="night-tone">
+          <rect x="0" y="0" width="40" height="40" rx="4" fill="#c94a38" opacity=".46"/>
+          <rect x="3" y="3" width="34" height="34" rx="2" fill="none" stroke="#e2eeeb" stroke-width="1.25" opacity=".68"/>
+          <g fill="none" stroke="#e2eeeb" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" opacity=".76">
+            <path d="M 8 11 H 17 M 12.5 8.5 V 17 M 9.5 14.5 H 16.5 M 9 20 H 17 V 31.5 M 13 20 V 31.5 M 9 25.5 H 17"/>
+            <path d="M 22 10 H 32 M 27 8.5 V 16.5 M 23 16.5 H 31 M 23 20.5 H 31 V 31.5 H 23 V 20.5 M 27 20.5 V 31.5"/>
+          </g>
+          <line x1="20" y1="52" x2="20" y2="112" stroke="#62cbb3" stroke-width=".9" opacity=".22"/>
+          <circle cx="20" cy="120" r="1.6" fill="#e59866" opacity=".48"/>
+        </g>
+      </g>
+    </g>
+
+    <!-- 2. Bottom-Left Song Celadon Censer, Garden Lantern and Rising Sandalwood Incense -->
+    <g class="incense-anchor">
+      <g transform="translate(242 1036)">
+        <!-- Architectural low stone plinth -->
+        <g class="day-tone">
+          <ellipse cx="4" cy="64" rx="126" ry="15" fill="url(#basin-shadow-day)"/>
+          <path d="M -112 36 H 116 L 122 56 H -118 Z" fill="url(#plinth-day)" stroke="#b5ccc2" stroke-width="1"/>
+          <line x1="-110" y1="37.5" x2="114" y2="37.5" stroke="#ffffff" stroke-width="1.4" opacity=".72"/>
+          <rect x="-102" y="56" width="16" height="14" rx="1.5" fill="#bcd2c8"/>
+          <rect x="86" y="56" width="16" height="14" rx="1.5" fill="#bcd2c8"/>
+        </g>
+        <g class="night-tone">
+          <ellipse cx="4" cy="64" rx="128" ry="16" fill="url(#basin-shadow-night)"/>
+          <path d="M -112 36 H 116 L 122 56 H -118 Z" fill="url(#plinth-night)" stroke="#294c43" stroke-width="1"/>
+          <line x1="-110" y1="37.5" x2="114" y2="37.5" stroke="#e59866" stroke-width="1.1" opacity=".28"/>
+          <rect x="-102" y="56" width="16" height="14" rx="1.5" fill="#101e1a"/>
+          <rect x="86" y="56" width="16" height="14" rx="1.5" fill="#101e1a"/>
+        </g>
+
+        <!-- Minimal Song Courtyard Lantern -->
+        <g transform="translate(-76 8)">
+          <g class="day-tone" opacity=".56">
+            <path d="M -22 -24 Q 0 -37 22 -24 L 18 -20 H -18 Z" fill="#b7cfc5"/>
+            <rect x="-14" y="-20" width="28" height="30" rx="1.5" fill="#e1eee8" stroke="#a6c1b6" stroke-width="1"/>
+            <rect x="-8" y="-14" width="16" height="18" rx="1" fill="#f6faf8" stroke="#bdd3c9" stroke-width=".8"/>
+            <path d="M -18 10 H 18 L 21 28 H -21 Z" fill="#c7dbd2"/>
+          </g>
+          <g class="night-tone">
+            <circle class="lantern-halo" cx="0" cy="-5" r="80" fill="url(#amber-spark-glow)"/>
+            <path d="M -22 -24 Q 0 -37 22 -24 L 18 -20 H -18 Z" fill="#1d352e" stroke="#31584d" stroke-width=".9"/>
+            <rect x="-14" y="-20" width="28" height="30" rx="1.5" fill="#152621" stroke="#355d52" stroke-width="1"/>
+            <rect x="-8.5" y="-14.5" width="17" height="19" rx="1.5" fill="#e59866" opacity=".80"/>
+            <ellipse class="ember-core" cx="0" cy="-4.5" rx="4.5" ry="6.5" fill="#ffebd2"/>
+            <line x1="0" y1="-14.5" x2="0" y2="4.5" stroke="#182a25" stroke-width="1.1"/>
+            <line x1="-8.5" y1="-5" x2="8.5" y2="-5" stroke="#182a25" stroke-width="1"/>
+            <path d="M -18 10 H 18 L 21 28 H -21 Z" fill="#172a24" stroke="#2c4e45" stroke-width=".8"/>
+          </g>
+        </g>
+
+        <!-- Rising Sandalwood Incense Wisps (graceful calligraphic S-curves up left wall) -->
+        <g transform="translate(22 -28)" fill="none" stroke-linecap="round">
+          <g class="day-tone">
+            <path class="incense-wisp-1" filter="url(#blur-wisp)" stroke="url(#incense-fade-day)" stroke-width="3.0"
+                  d="M 1 0 C -18 -46 28 -96 4 -158 C -22 -220 34 -282 0 -354 C -24 -408 18 -454 -8 -502"/>
+            <path class="incense-wisp-2" filter="url(#blur-wisp)" stroke="url(#incense-fade-day)" stroke-width="2.0"
+                  d="M 2 2 C 20 -54 -24 -116 8 -182 C 32 -240 -22 -306 14 -372 C 30 -418 -10 -468 12 -518"/>
+            <path class="incense-wisp-3" filter="url(#blur-soft)" stroke="url(#incense-fade-day)" stroke-width="6.5"
+                  d="M 0 -6 C -14 -72 30 -142 -6 -222 C -28 -286 26 -356 -12 -442"/>
+          </g>
+          <g class="night-tone">
+            <path class="incense-wisp-1" filter="url(#blur-wisp)" stroke="url(#incense-fade-night)" stroke-width="3.0"
+                  d="M 1 0 C -18 -46 28 -96 4 -158 C -22 -220 34 -282 0 -354 C -24 -408 18 -454 -8 -502"/>
+            <path class="incense-wisp-2" filter="url(#blur-wisp)" stroke="url(#incense-fade-night)" stroke-width="2.0"
+                  d="M 2 2 C 20 -54 -24 -116 8 -182 C 32 -240 -22 -306 14 -372 C 30 -418 -10 -468 12 -518"/>
+            <path class="incense-wisp-3" filter="url(#blur-soft)" stroke="url(#incense-fade-night)" stroke-width="6.5"
+                  d="M 0 -6 C -14 -72 30 -142 -6 -222 C -28 -286 26 -356 -12 -442"/>
+          </g>
+        </g>
+
+        <!-- Ru-Ware Celadon Tripod Censer (青瓷双耳三足炉) -->
+        <g transform="translate(22 4)">
+          <line x1="-1" y1="-22" x2="2" y2="-33" stroke="#5b6d66" stroke-width="1.3" stroke-linecap="round"/>
+          <g class="day-tone">
+            <circle class="ember-core" cx="2" cy="-33.5" r="2.2" fill="#c94a38"/>
+            <circle cx="2" cy="-33.5" r="6" fill="#c94a38" opacity=".18" filter="url(#blur-wisp)"/>
+          </g>
+          <g class="night-tone">
+            <circle class="ember-core" cx="2" cy="-33.5" r="2.3" fill="#ffcaa0"/>
+            <circle class="ember-core" cx="2" cy="-33.5" r="9.5" fill="#e59866" opacity=".44" filter="url(#blur-wisp)"/>
+          </g>
+
+          <g class="day-tone">
+            <path d="M -27 16 L -31 32 Q -27 34 -23 32 L -19 18 Z" fill="#8fb3a4"/>
+            <path d="M 27 16 L 31 32 Q 27 34 23 32 L 19 18 Z" fill="#7da394"/>
+            <path d="M -4 20 L -3 33 Q 0 35 3 33 L 4 20 Z" fill="#82a899"/>
+            <path d="M -36 -16 C -48 -18 -49 -2 -36 1" fill="none" stroke="#9ec1b3" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M 36 -16 C 48 -18 49 -2 36 1" fill="none" stroke="#85ab9c" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M -34 -22 C -46 -8 -44 16 -22 22 C -8 25 8 25 22 22 C 44 16 46 -8 34 -22 Z"
+                  fill="url(#censer-day)" stroke="#88ae9f" stroke-width="1"/>
+            <ellipse cx="0" cy="-22" rx="34.5" ry="6.5" fill="#e5f2ec" stroke="#94b9aa" stroke-width="1"/>
+            <ellipse cx="0" cy="-22" rx="28" ry="4" fill="#c4dad0"/>
+            <path d="M -26 -10 C -30 2 -24 12 -12 16" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".68"/>
+          </g>
+
+          <g class="night-tone">
+            <path d="M -27 16 L -31 32 Q -27 34 -23 32 L -19 18 Z" fill="#172c26"/>
+            <path d="M 27 16 L 31 32 Q 27 34 23 32 L 19 18 Z" fill="#12231e"/>
+            <path d="M -4 20 L -3 33 Q 0 35 3 33 L 4 20 Z" fill="#142722"/>
+            <path d="M -36 -16 C -48 -18 -49 -2 -36 1" fill="none" stroke="#30574d" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M 36 -16 C 48 -18 49 -2 36 1" fill="none" stroke="#224139" stroke-width="4.2" stroke-linecap="round"/>
+            <path d="M -34 -22 C -46 -8 -44 16 -22 22 C -8 25 8 25 22 22 C 44 16 46 -8 34 -22 Z"
+                  fill="url(#censer-night)" stroke="#355f54" stroke-width="1"/>
+            <ellipse cx="0" cy="-22" rx="34.5" ry="6.5" fill="#294c43" stroke="#477a6d" stroke-width="1"/>
+            <ellipse cx="0" cy="-22" rx="28" ry="4" fill="#12221e"/>
+            <path d="M -28 -11 C -33 2 -27 12 -14 16" fill="none" stroke="#e59866" stroke-width="2.2" stroke-linecap="round" opacity=".38"/>
+            <path d="M 14 -16 C 24 -12 30 -3 28 7" fill="none" stroke="#62cbb3" stroke-width="1.3" stroke-linecap="round" opacity=".32"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- 3. Shallow Stone Water Basin and Expanding Concentric Ripples (石钵清泉) -->
+    <g class="basin-anchor">
+      <g transform="translate(1312 1044)">
+        <ellipse class="day-tone" cx="0" cy="48" rx="134" ry="18" fill="url(#basin-shadow-day)"/>
+        <ellipse class="night-tone" cx="0" cy="48" rx="136" ry="19" fill="url(#basin-shadow-night)"/>
+
+        <g class="day-tone">
+          <path d="M -132 -2 C -126 30 -88 49 0 51 C 88 49 126 30 132 -2 Z"
+                fill="url(#basin-body-day)" stroke="#9ab8ac" stroke-width="1.1"/>
+          <ellipse cx="0" cy="-2" rx="132" ry="30" fill="#e5f2ec" stroke="#a6c2b7" stroke-width="1.2"/>
+          <ellipse cx="0" cy="-2" rx="124" ry="26.5" fill="none" stroke="#ffffff" stroke-width="1.2" opacity=".76"/>
+          <ellipse cx="0" cy="-2" rx="112" ry="23" fill="url(#basin-water-day)" stroke="#aac7bb" stroke-width=".9"/>
+        </g>
+
+        <g class="night-tone">
+          <path d="M -132 -2 C -126 30 -88 49 0 51 C 88 49 126 30 132 -2 Z"
+                fill="url(#basin-body-night)" stroke="#2e544a" stroke-width="1.1"/>
+          <ellipse cx="0" cy="-2" rx="132" ry="30" fill="#234139" stroke="#3e6f62" stroke-width="1.2"/>
+          <ellipse cx="0" cy="-2" rx="124" ry="26.5" fill="none" stroke="#62cbb3" stroke-width="1" opacity=".36"/>
+          <ellipse cx="0" cy="-2" rx="112" ry="23" fill="url(#basin-water-night)" stroke="#336256" stroke-width=".9"/>
+        </g>
+
+        <!-- Water mirror contents clipped neatly inside basin rim -->
+        <g clip-path="url(#basin-water-clip)">
+          <ellipse class="day-tone" cx="-38" cy="-10" rx="50" ry="6.5" fill="#ffffff" opacity=".48"/>
+          <g class="night-tone" filter="url(#blur-wisp)">
+            <ellipse cx="-44" cy="-7" rx="22" ry="5.5" fill="#cbd5e1" opacity=".38"/>
+            <ellipse cx="-42" cy="-5" rx="34" ry="7.5" fill="#62cbb3" opacity=".20"/>
+          </g>
+
+          <!-- Concentric Expanding Water-Drop Ripples (pivoted cleanly at local 0,0) -->
+          <g transform="translate(-16 2)" fill="none">
+            <g class="ripple-ring ripple-1">
+              <ellipse cx="0" cy="0" rx="68" ry="14.5" stroke="var(--ripple-shadow)" stroke-width="1.5" opacity=".56"/>
+              <ellipse cx="0" cy="-.9" rx="68" ry="14.5" stroke="var(--ripple-stroke)" stroke-width="1.9" opacity=".92"/>
+            </g>
+            <g class="ripple-ring ripple-2">
+              <ellipse cx="0" cy="0" rx="68" ry="14.5" stroke="var(--ripple-shadow)" stroke-width="1.35" opacity=".44"/>
+              <ellipse cx="0" cy="-.9" rx="68" ry="14.5" stroke="var(--ripple-stroke)" stroke-width="1.6" opacity=".80"/>
+            </g>
+            <g class="ripple-ring ripple-3">
+              <ellipse cx="0" cy="0" rx="68" ry="14.5" stroke="var(--ripple-shadow)" stroke-width="1.2" opacity=".36"/>
+              <ellipse cx="0" cy="-.9" rx="68" ry="14.5" stroke="var(--ripple-stroke)" stroke-width="1.4" opacity=".70"/>
+            </g>
+            <ellipse class="dew-glint" cx="0" cy="-.5" rx="5.8" ry="1.9" fill="var(--ripple-stroke)"/>
+          </g>
+
+          <!-- Delicate single fallen bamboo leaf floating near basin's right edge -->
+          <g class="basin-leaf" transform="translate(58 4) rotate(-8)">
+            <path class="day-tone" d="M -24 0 C -8 -4.5 10 -4 26 1 C 10 3.5 -8 3.5 -24 0 Z" fill="#2d7162" opacity=".76"/>
+            <path class="night-tone" d="M -24 0 C -8 -4.5 10 -4 26 1 C 10 3.5 -8 3.5 -24 0 Z" fill="#62cbb3" opacity=".68"/>
+          </g>
+        </g>
+      </g>
+    </g>
+
+    <!-- 4. Layered Ink-Wash Bamboo Grove and Soft Wall Shadows (墨竹影 — Right Edge) -->
+    <g class="bamboo-anchor">
+
+      <!-- Poetic Soft Bamboo Shadow cast onto Right Courtyard Plaster Wall (竹影粉墙) -->
+      <g transform="translate(1705 1210)">
+        <g class="bamboo-shadow-sway" color="var(--bamboo-shadow)" opacity=".14" filter="url(#blur-shadow)">
+          <g transform="translate(-1705 -1210)">
+            <path d="M 1690 1200 Q 1665 920 1638 640 Q 1612 370 1582 80"
+                  fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round"/>
+            <g transform="translate(1555 615) scale(1.05) rotate(-14)"><use href="#leaf-cluster-jie"/></g>
+            <g transform="translate(1590 365) scale(1.1) rotate(-6)"><use href="#leaf-cluster-arch"/></g>
+            <g transform="translate(1735 510) scale(.95) rotate(12)"><use href="#leaf-cluster-ge"/></g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Layer A: Slender Mid-Far Courtyard Bamboo Culm (gracefully arcing inward) -->
+      <g transform="translate(1648 1215)">
+        <g class="bamboo-mid-a" color="var(--bamboo-mid)" opacity=".60">
+          <g transform="translate(-1648 -1215)">
+            <!-- Naturally curved tapering culm -->
+            <path d="M 1644 1215 Q 1618 1005 1594 810 Q 1570 615 1554 415 Q 1540 230 1522 -15 L 1528 -15 Q 1546 230 1561 415 Q 1578 615 1603 810 Q 1628 1005 1655 1215 Z"
+                  fill="currentColor"/>
+            <!-- Bamboo node collars (竹节) -->
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="1615" y1="1008" x2="1631" y2="1006" stroke-width="3.2"/>
+              <line x1="1592" y1="848" x2="1607" y2="846" stroke-width="3.0"/>
+              <line x1="1574" y1="696" x2="1589" y2="694" stroke-width="2.8"/>
+              <line x1="1558" y1="546" x2="1572" y2="544" stroke-width="2.6"/>
+              <line x1="1546" y1="402" x2="1559" y2="400" stroke-width="2.4"/>
+              <line x1="1536" y1="264" x2="1548" y2="262" stroke-width="2.2"/>
+              <line x1="1526" y1="132" x2="1538" y2="130" stroke-width="2.0"/>
+            </g>
+            <g stroke="var(--bamboo-rim)" stroke-width="1.1" opacity=".46" stroke-linecap="round">
+              <line x1="1616" y1="1005" x2="1630" y2="1003"/>
+              <line x1="1593" y1="845" x2="1606" y2="843"/>
+              <line x1="1575" y1="693" x2="1588" y2="691"/>
+              <line x1="1559" y1="543" x2="1571" y2="541"/>
+              <line x1="1547" y1="399" x2="1558" y2="397"/>
+              <line x1="1537" y1="261" x2="1547" y2="259"/>
+            </g>
+            <!-- Delicate nodal branches sprouting authentically from bamboo joints -->
+            <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round">
+              <path d="M 1565 545 Q 1522 522 1478 534"/>
+              <path d="M 1552 401 Q 1604 370 1656 364"/>
+              <path d="M 1542 263 Q 1492 232 1445 244"/>
+              <path d="M 1532 131 Q 1484 102 1438 114"/>
+            </g>
+            <g transform="translate(1484 534) scale(.76) rotate(-8)"><use href="#leaf-cluster-ge"/></g>
+            <g transform="translate(1650 365) scale(.74) rotate(12)"><use href="#leaf-cluster-up"/></g>
+            <g transform="translate(1452 244) scale(.82) rotate(-10)"><use href="#leaf-cluster-jie"/></g>
+            <g transform="translate(1444 114) scale(.70) rotate(5)"><use href="#leaf-cluster-ge"/></g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Layer B: Secondary Mid Courtyard Bamboo Stalk (gentle S-curve sway) -->
+      <g transform="translate(1766 1215)">
+        <g class="bamboo-mid-b" color="var(--bamboo-mid)" opacity=".78">
+          <g transform="translate(-1766 -1215)">
+            <!-- Tapering arched culm -->
+            <path d="M 1760 1215 Q 1742 1005 1722 805 Q 1704 605 1692 405 Q 1682 215 1670 -15 L 1678 -15 Q 1691 215 1702 405 Q 1715 605 1734 805 Q 1755 1005 1774 1215 Z"
+                  fill="currentColor"/>
+            <!-- Nodes -->
+            <g stroke="currentColor" stroke-linecap="round">
+              <line x1="1736" y1="972" x2="1755" y2="969" stroke-width="3.8"/>
+              <line x1="1719" y1="814" x2="1738" y2="811" stroke-width="3.5"/>
+              <line x1="1705" y1="658" x2="1723" y2="655" stroke-width="3.3"/>
+              <line x1="1694" y1="504" x2="1711" y2="501" stroke-width="3.0"/>
+              <line x1="1685" y1="354" x2="1701" y2="352" stroke-width="2.8"/>
+              <line x1="1677" y1="210" x2="1692" y2="208" stroke-width="2.5"/>
+              <line x1="1671" y1="76" x2="1685" y2="75" stroke-width="2.3"/>
+            </g>
+            <g stroke="var(--bamboo-rim)" stroke-width="1.2" opacity=".48" stroke-linecap="round">
+              <line x1="1737" y1="969" x2="1754" y2="966"/>
+              <line x1="1720" y1="811" x2="1737" y2="808"/>
+              <line x1="1706" y1="655" x2="1722" y2="652"/>
+              <line x1="1695" y1="501" x2="1710" y2="498"/>
+              <line x1="1686" y1="351" x2="1700" y2="349"/>
+              <line x1="1678" y1="207" x2="1691" y2="205"/>
+            </g>
+            <!-- Nodal branches and swaying frond tip -->
+            <g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M 1712 657 Q 1666 618 1618 606"/>
+              <path d="M 1702 503 Q 1758 468 1810 460"/>
+              <path d="M 1692 353 Q 1638 316 1584 304"/>
+              <path d="M 1684 209 Q 1622 178 1564 172"/>
+            </g>
+            <g transform="translate(1624 607)">
+              <g class="frond-tip-c">
+                <g transform="scale(.86) rotate(-10)"><use href="#leaf-cluster-jie"/></g>
+              </g>
+            </g>
+            <g transform="translate(1804 461) scale(.80) rotate(14)"><use href="#leaf-cluster-ge"/></g>
+            <g transform="translate(1590 306) scale(.90) rotate(-6)"><use href="#leaf-cluster-arch"/></g>
+            <g transform="translate(1570 174) scale(.82) rotate(7)"><use href="#leaf-cluster-jie"/></g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Layer C: Foreground Crisp Ink-Jade Bamboo Stalk (far right edge) -->
+      <g transform="translate(1866 1215)">
+        <g class="bamboo-near-main" color="var(--bamboo-near)" opacity=".92">
+          <g transform="translate(-1866 -1215)">
+            <!-- Tapering sturdy foreground culm with natural lean -->
+            <path d="M 1859 1215 Q 1844 995 1834 785 Q 1824 580 1818 375 Q 1813 185 1808 -15 L 1820 -15 Q 1826 185 1832 375 Q 1840 580 1851 785 Q 1862 995 1877 1215 Z"
+                  fill="currentColor"/>
+            <!-- Subtle moonlight/daylight rim catch along left edge -->
+            <path d="M 1861 1215 Q 1846 995 1836 785 Q 1826 580 1820 375 Q 1815 185 1810 -15"
+                  fill="none" stroke="var(--bamboo-rim)" stroke-width="1.9" opacity=".46" stroke-linecap="round"/>
+            <!-- Foreground double-collar nodes -->
+            <g stroke="var(--bamboo-ink)" stroke-linecap="round" opacity=".74">
+              <line x1="1841" y1="1012" x2="1865" y2="1009" stroke-width="4.5"/>
+              <line x1="1832" y1="836" x2="1856" y2="833" stroke-width="4.2"/>
+              <line x1="1824" y1="664" x2="1847" y2="661" stroke-width="3.9"/>
+              <line x1="1818" y1="494" x2="1840" y2="491" stroke-width="3.6"/>
+              <line x1="1813" y1="326" x2="1834" y2="324" stroke-width="3.4"/>
+              <line x1="1809" y1="164" x2="1829" y2="162" stroke-width="3.1"/>
+            </g>
+            <g stroke="var(--bamboo-rim)" stroke-width="1.5" opacity=".54" stroke-linecap="round">
+              <line x1="1842" y1="1008" x2="1864" y2="1005"/>
+              <line x1="1833" y1="832" x2="1855" y2="829"/>
+              <line x1="1825" y1="660" x2="1846" y2="657"/>
+              <line x1="1819" y1="490" x2="1839" y2="487"/>
+              <line x1="1814" y1="322" x2="1833" y2="320"/>
+              <line x1="1810" y1="160" x2="1828" y2="158"/>
+            </g>
+
+            <!-- Foreground nodal twigs framing the stone basin below -->
+            <g fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round">
+              <path d="M 1838 835 Q 1782 790 1720 778 Q 1680 772 1646 786"/>
+              <path d="M 1830 663 Q 1772 632 1714 640"/>
+              <path d="M 1824 493 Q 1764 454 1702 460"/>
+            </g>
+            <g transform="translate(1656 784) scale(.94) rotate(-14)"><use href="#leaf-cluster-jie"/></g>
+            <g transform="translate(1744 780) scale(.80) rotate(10)"><use href="#leaf-cluster-ge"/></g>
+            <g transform="translate(1720 640) scale(.90) rotate(-6)"><use href="#leaf-cluster-arch"/></g>
+            <g transform="translate(1708 460) scale(.84) rotate(5)"><use href="#leaf-cluster-ge"/></g>
+          </g>
+        </g>
+      </g>
+
+      <!-- Layer D: Poetic Upper-Right Overhanging Canopy Frond (gently framing the moon-gate rim) -->
+      <g transform="translate(1935 128)">
+        <g class="bamboo-canopy" color="var(--bamboo-near)" opacity=".88">
+          <g transform="translate(-1935 -128)">
+            <path d="M 1935 128 Q 1795 148 1665 186 Q 1558 218 1474 268"
+                  fill="none" stroke="currentColor" stroke-width="3.0" stroke-linecap="round"/>
+            <path d="M 1765 158 Q 1672 212 1588 272"
+                  fill="none" stroke="currentColor" stroke-width="2.0" stroke-linecap="round"/>
+            <path d="M 1640 194 Q 1556 172 1476 188"
+                  fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+
+            <g transform="translate(1772 158) scale(.96) rotate(6)"><use href="#leaf-cluster-jie"/></g>
+            <g transform="translate(1668 188) scale(.92) rotate(-8)"><use href="#leaf-cluster-arch"/></g>
+            <g transform="translate(1588 272)">
+              <g class="frond-tip-a">
+                <g transform="scale(.86) rotate(-12)"><use href="#leaf-cluster-ge"/></g>
+              </g>
+            </g>
+            <g transform="translate(1480 190)">
+              <g class="frond-tip-b">
+                <g transform="scale(.82) rotate(8)"><use href="#leaf-cluster-ge"/></g>
+                <g transform="translate(2 76) scale(.74) rotate(-16)"><use href="#leaf-cluster-arch"/></g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

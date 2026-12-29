@@ -1,0 +1,148 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.jade-courtyard",
+  "name": "青瓷竹庭",
+  "enName": "Jade Courtyard",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "宋瓷天青映宣纸留白，月洞门轻拢远岚；幽竹微曳、檀烟一缕、石钵水纹慢漾，入夜清辉成竹影月庭。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "themes": [
+      {
+        "id": "jade-courtyard",
+        "name": "青瓷竹庭",
+        "enName": "Jade Courtyard",
+        "category": "minimal",
+        "badge": "青瓷竹影",
+        "layoutMode": "zen-focus",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "minimal",
+        "scene": "none",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/jade-courtyard.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "solid",
+          "headerSurface": "minimal",
+          "workbenchSurface": "floating",
+          "chatWidth": "narrow",
+          "execRailStyle": "minimal",
+          "composerStyle": "floating"
+        },
+        "description": "天青汝窑与宣纸留白之间，月洞门轻拢远岚；风拂墨竹、檀烟微升、石钵涟漪轻漾，夜落竹影月庭。",
+        "layoutHint": "禅意聚焦 · 窄幅编排 · 浮窗工作台",
+        "liveFxLabel": "竹影 · 檀烟 · 石钵水纹",
+        "themeColorLight": "#f8fbf9",
+        "themeColorDark": "#0e1715",
+        "preview": {
+          "canvas": "#f8fbf9",
+          "surface": "#ffffff",
+          "sidebar": "#f1f7f4",
+          "accent": "#1b6b5a",
+          "accentSoft": "rgba(27,107,90,0.10)",
+          "text": "#1d2b28",
+          "border": "rgba(27,107,90,0.15)",
+          "isDarkBias": false
+        },
+        "tokens": {
+          "light": {
+            "--background": "#f8fbf9",
+            "--foreground": "#1d2b28",
+            "--card": "#ffffff",
+            "--card-foreground": "#1d2b28",
+            "--popover": "#ffffff",
+            "--popover-foreground": "#1d2b28",
+            "--primary": "#1b6b5a",
+            "--primary-foreground": "#f8fbf9",
+            "--secondary": "#e8f3ee",
+            "--secondary-foreground": "#1f332e",
+            "--muted": "#ebf4f0",
+            "--muted-foreground": "#4b615b",
+            "--accent": "#d9ece4",
+            "--accent-foreground": "#18352e",
+            "--border": "rgba(27,107,90,0.16)",
+            "--input": "rgba(27,107,90,0.24)",
+            "--ring": "#27826f",
+            "--sidebar": "#f1f7f4",
+            "--sidebar-foreground": "#20312d",
+            "--sidebar-accent": "#dfefe8",
+            "--sidebar-accent-foreground": "#17352e",
+            "--sidebar-border": "rgba(27,107,90,0.13)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "#ffffff",
+            "--studio-user-bg": "rgba(255,255,255,0.88)",
+            "--studio-user-border": "rgba(27,107,90,0.16)",
+            "--live-accent": "#1b6b5a",
+            "--live-accent-fg": "#f8fbf9",
+            "--live-accent-soft": "rgba(27,107,90,0.10)",
+            "--live-accent-border": "rgba(27,107,90,0.28)"
+          },
+          "dark": {
+            "--background": "#0e1715",
+            "--foreground": "#e2eeeb",
+            "--card": "#152320",
+            "--card-foreground": "#e2eeeb",
+            "--popover": "#152320",
+            "--popover-foreground": "#e2eeeb",
+            "--primary": "#62cbb3",
+            "--primary-foreground": "#0b1513",
+            "--secondary": "#1c2f2b",
+            "--secondary-foreground": "#d5e6e1",
+            "--muted": "#1c2f2b",
+            "--muted-foreground": "#99b3ac",
+            "--accent": "#223934",
+            "--accent-foreground": "#d8ece6",
+            "--border": "rgba(148,213,198,0.16)",
+            "--input": "rgba(148,213,198,0.25)",
+            "--ring": "#62cbb3",
+            "--sidebar": "#121e1b",
+            "--sidebar-foreground": "#d4e3df",
+            "--sidebar-accent": "#1f342f",
+            "--sidebar-accent-foreground": "#e2eeeb",
+            "--sidebar-border": "rgba(148,213,198,0.13)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "#152320",
+            "--studio-user-bg": "rgba(28,47,43,0.88)",
+            "--studio-user-border": "rgba(98,203,179,0.22)",
+            "--live-accent": "#62cbb3",
+            "--live-accent-fg": "#0b1513",
+            "--live-accent-soft": "rgba(98,203,179,0.12)",
+            "--live-accent-border": "rgba(98,203,179,0.32)"
+          }
+        }
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "青瓷",
+      "竹影",
+      "新中式",
+      "极简禅意",
+      "宋瓷",
+      "大静微动",
+      "minimal",
+      "jade-courtyard"
+    ],
+    "previewPreset": "workspace-chat"
+  }
+}

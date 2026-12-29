@@ -1,0 +1,109 @@
+{
+  "schemaVersion": 3,
+  "id": "official.focus-ritual",
+  "name": "心流仪式台",
+  "enName": "Focus Ritual",
+  "version": "1.0.0",
+  "kind": "workbench",
+  "author": "Omni Core Team",
+  "description": "将工作台化为声画一体的深度心流空间：内置深度专注、心流冲刺、轻盈小憩与 4-4-6 呼吸引导四种仪式模式，搭配零依赖 Web Audio 实时合成环境声景（雨窗微雨、林间松风、壁炉暖噪）与完成颂钵提示音，支持状态栏快捷启停、/focus 斜杠指令、今日心流统计与并行 AI 任务感知。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "inject": [],
+  "optionalInject": [
+    "omni.sessions"
+  ],
+  "provides": [],
+  "overrides": [],
+  "permissions": [
+    "ui:workbench",
+    "ui:statusbar",
+    "workspace:read"
+  ],
+  "entrypoints": {
+    "client": "dist/client.mjs"
+  },
+  "contributes": {
+    "regions": [],
+    "statusbar": [
+      {
+        "id": "focus-ritual-pill",
+        "label": "心流仪式台",
+        "alignment": "right",
+        "priority": 10
+      }
+    ],
+    "views": [
+      {
+        "id": "focus-ritual",
+        "container": "workbench.right",
+        "title": "心流仪式台"
+      }
+    ],
+    "commands": [
+      {
+        "command": "focus-ritual.toggle",
+        "title": "心流仪式台：开始 / 暂停计时",
+        "keybinding": "Mod+Shift+F",
+        "slash": "/focus"
+      }
+    ],
+    "menus": {},
+    "aiTools": [],
+    "themes": [],
+    "shaders": [],
+    "configuration": [
+      {
+        "key": "focusMinutes",
+        "label": "深度专注时长 (分钟)",
+        "description": "「深度专注」仪式模式的单轮专注时长（10–90 分钟）。",
+        "type": "number",
+        "default": 25,
+        "min": 10,
+        "max": 90
+      },
+      {
+        "key": "breakMinutes",
+        "label": "轻盈小憩时长 (分钟)",
+        "description": "「轻盈小憩」护眼与伸展休息时长（1–30 分钟）。",
+        "type": "number",
+        "default": 5,
+        "min": 1,
+        "max": 30
+      },
+      {
+        "key": "chimeEnabled",
+        "label": "完成时播放颂钵提示音",
+        "description": "计时完成时敲响温和的泛音颂钵声。",
+        "type": "boolean",
+        "default": true
+      },
+      {
+        "key": "masterVolume",
+        "label": "环境音主音量 (%)",
+        "description": "控制实时合成环境声景与颂钵提示音的总体音量。",
+        "type": "number",
+        "default": 45,
+        "min": 0,
+        "max": 100
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "workbench-tool",
+    "tags": [
+      "心流专注",
+      "番茄钟",
+      "呼吸引导",
+      "环境音",
+      "白噪音",
+      "状态栏"
+    ],
+    "screenshots": [],
+    "previewPreset": "workspace-chat"
+  }
+}

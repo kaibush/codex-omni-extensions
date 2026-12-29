@@ -1,0 +1,117 @@
+{
+  "schemaVersion": 3,
+  "id": "official.code-pet",
+  "name": "桌面灵宠",
+  "enName": "Omni Desk Companion",
+  "version": "1.0.0",
+  "kind": "workbench",
+  "author": "Omni Core Team",
+  "description": "驻守工作台的互动灵宠伙伴：内置极光狐、像素猫、磁浮球与玉青龙 4 种动态 SVG 形象，实时感知 AI 会话运行状态——编写时点亮专注光环，完工时撒花欢呼，空闲时小憩并温和提醒喝水活动。支持摸摸互动、投喂开发零食升级、状态栏迷你宠物以及 20 秒「接住灵感星」解压小游戏。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "inject": [
+    "omni.projects",
+    "omni.sessions"
+  ],
+  "optionalInject": [
+    "omni.runtime"
+  ],
+  "provides": [],
+  "overrides": [],
+  "permissions": [
+    "workspace:read",
+    "ui:workbench",
+    "ui:statusbar"
+  ],
+  "entrypoints": {
+    "client": "dist/client.mjs"
+  },
+  "contributes": {
+    "regions": [],
+    "statusbar": [
+      {
+        "id": "code-pet-badge",
+        "label": "桌面灵宠",
+        "alignment": "right",
+        "priority": 10
+      }
+    ],
+    "views": [
+      {
+        "id": "code-pet",
+        "container": "workbench.right",
+        "title": "桌面灵宠"
+      }
+    ],
+    "commands": [
+      {
+        "command": "code-pet.pet",
+        "title": "摸摸桌面灵宠",
+        "slash": "/pet",
+        "keybinding": "Mod+Shift+E"
+      }
+    ],
+    "menus": {},
+    "aiTools": [],
+    "themes": [],
+    "shaders": [],
+    "configuration": [
+      {
+        "key": "species",
+        "label": "灵宠品种",
+        "description": "选择陪伴你的工作台灵宠形象，也可在灵宠栖息地面板随时切换。",
+        "type": "select",
+        "default": "aurora-fox",
+        "options": [
+          {
+            "label": "极光狐 · Aurora Fox",
+            "value": "aurora-fox"
+          },
+          {
+            "label": "像素猫 · Pixel Cat",
+            "value": "pixel-cat"
+          },
+          {
+            "label": "磁浮球 · Orb Bot",
+            "value": "orb-bot"
+          },
+          {
+            "label": "玉青龙 · Jade Dragon",
+            "value": "jade-dragon"
+          }
+        ]
+      },
+      {
+        "key": "petName",
+        "label": "灵宠昵称",
+        "description": "为你的桌面灵宠取一个专属名字。",
+        "type": "string",
+        "default": "小光"
+      },
+      {
+        "key": "wellnessTips",
+        "label": "空闲健康提醒",
+        "description": "工作台空闲小憩时，灵宠会温和提醒你喝口水、远眺或活动肩颈。",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "workbench-tool",
+    "tags": [
+      "桌面灵宠",
+      "互动伙伴",
+      "状态感知",
+      "摸鱼小游戏",
+      "状态栏",
+      "健康提醒"
+    ],
+    "screenshots": [],
+    "previewPreset": "workspace-chat"
+  }
+}

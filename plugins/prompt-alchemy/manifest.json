@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 3,
+  "id": "official.prompt-alchemy",
+  "name": "提示词炼金炉",
+  "enName": "Prompt Alchemy",
+  "version": "1.0.0",
+  "kind": "workbench",
+  "author": "Omni Core Team",
+  "description": "内置 8 套 SOTA 工程提示词配方库（支持 {{变量}} 实时插值、搜索、收藏与自定义配方）与趣味「炼金融合」坩埚，10 种模块化提示词精华一键融合成结构化提示词；实时估算当前聊天草稿的 CJK/英文 Token 与结构完整度评分，支持一键润色加料、/alchemy 快捷指令与追加/覆盖注入输入框。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "inject": [
+    "omni.conversation"
+  ],
+  "optionalInject": [
+    "omni.window"
+  ],
+  "provides": [],
+  "overrides": [],
+  "permissions": [
+    "ui:workbench",
+    "workspace:read",
+    "conversation:control"
+  ],
+  "entrypoints": {
+    "client": "dist/client.mjs"
+  },
+  "contributes": {
+    "regions": [],
+    "statusbar": [],
+    "views": [
+      {
+        "id": "prompt-alchemy",
+        "container": "workbench.right",
+        "title": "提示词炼金炉"
+      }
+    ],
+    "commands": [
+      {
+        "command": "prompt-alchemy.open",
+        "title": "打开提示词炼金炉",
+        "keybinding": "Mod+Shift+P",
+        "slash": "/alchemy"
+      }
+    ],
+    "menus": {},
+    "aiTools": [],
+    "themes": [],
+    "shaders": [],
+    "configuration": [
+      {
+        "key": "injectMode",
+        "label": "默认注入方式",
+        "description": "将配方或炼金产物注入聊天输入框时采用追加还是替换。",
+        "type": "select",
+        "default": "append",
+        "options": [
+          {
+            "label": "追加到草稿末尾",
+            "value": "append"
+          },
+          {
+            "label": "替换当前草稿",
+            "value": "replace"
+          }
+        ]
+      },
+      {
+        "key": "showTokenMeter",
+        "label": "显示草稿 Token 与评分仪表",
+        "description": "实时分析当前聊天草稿的估算 Token、字符数与结构完整度建议。",
+        "type": "boolean",
+        "default": true
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "workbench-tool",
+    "tags": [
+      "提示词",
+      "Prompt",
+      "模板库",
+      "炼金融合",
+      "Token估算",
+      "工程效率"
+    ],
+    "screenshots": [],
+    "previewPreset": "workspace-chat"
+  }
+}
