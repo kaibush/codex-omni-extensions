@@ -6,8 +6,8 @@
     #night:target ~ .day, #night-live:target ~ .day { display: none; }
     #night:target ~ .night, #night-live:target ~ .night { display: inline; }
     .meteor { opacity: 0; }
-    .astro-outer { transform-origin: 1540px 310px; }
-    .astro-inner { transform-origin: 1540px 310px; }
+    .astro-outer { opacity: .72; transform-origin: 1540px 310px; }
+    .astro-inner { opacity: .55; transform-origin: 1540px 310px; }
     .astro-dial { transform-origin: 1540px 310px; }
     .halo-breath { transform-origin: 1540px 310px; }
     .aurora-a { transform-origin: 960px 260px; }
@@ -17,11 +17,24 @@
     .day-veil-b { transform-origin: 1080px 260px; }
     .water-glint { transform-origin: 960px 1090px; }
 
-    @media (max-aspect-ratio: 1/1) {
-      .astro-anchor { transform: translate(-180px, -24px) scale(0.92); transform-origin: 1540px 310px; }
-      .observatory-headland { transform: translate(-120px, 0px); }
+    .observatory-headland { transform-origin: 1665px 938px }
+    @media (max-width: 800px) and (min-aspect-ratio: 4/3) {
+      .observatory-headland { transform: scale(1.48) }
+      .halo-breath { translate: -30px 46px }
+      .astro-anchor { transform: translate(-30px, 46px) }
     }
-
+    @media (max-aspect-ratio: 4/3) {
+      .astro-anchor { transform-origin: 1540px 310px; transform: translate(-206px, -98px) scale(.68) }
+      .halo-breath { translate: -206px -98px }
+      .observatory-headland { transform: translateX(-270px) }
+    }
+    @media (min-aspect-ratio: 2/1) {
+      .fjord { transform: translateY(-200px) }
+      .observatory-headland { transform: translateX(-160px) scale(1.74) }
+      .polar-sky { transform: translateY(190px) }
+      .astro-anchor { transform-origin: 1540px 310px; transform: translate(-80px, 180px) scale(.72) }
+      .halo-breath { translate: -80px 180px }
+    }
     @media (prefers-reduced-motion: no-preference) {
       :target[id$="live"] ~ .day .day-veil-a { animation: veil-drift-a 22s ease-in-out infinite alternate; }
       :target[id$="live"] ~ .day .day-veil-b { animation: veil-drift-b 28s ease-in-out infinite alternate; }
@@ -347,7 +360,7 @@
     </g>
 
     <!-- Translucent Polar Ice-Cirrus & Aurora-Mint Daylight Veils -->
-    <g filter="url(#blur-soft)">
+    <g class="polar-sky" filter="url(#blur-soft)">
       <path class="day-veil-a"
         d="M-60 220 C240 120, 560 290, 920 190 C1240 100, 1520 245, 1980 135 L1980 305 C1540 375, 1210 250, 900 320 C560 395, 250 255, -60 350 Z"
         fill="url(#day-veil-grad-1)"/>
@@ -407,7 +420,7 @@
     </g>
 
     <!-- Crisp Scandinavian Fjord Silhouettes & Mirror Water -->
-    <g>
+    <g class="fjord">
       <!-- Far Glacial Mountain Range -->
       <path d="M0 995 L130 920 L275 955 L435 882 L610 950 L795 928 L970 968 L1155 916 L1335 952 L1520 885 L1715 924 L1920 870 L1920 1015 L0 1015 Z"
         fill="url(#fjord-far-day)"/>
@@ -535,7 +548,7 @@
     </g>
 
     <!-- Layered Volumetric Bioluminescent Aurora Curtains -->
-    <g>
+    <g class="polar-sky">
       <!-- Ambient Wide Veil -->
       <path class="aurora-c" filter="url(#blur-soft)"
         d="M-80 265 C220 140, 520 330, 880 220 C1230 115, 1520 275, 2000 150 L2000 410 C1540 495, 1210 345, 860 420 C510 495, 220 335, -80 435 Z"
@@ -607,7 +620,7 @@
     </g>
 
     <!-- Arctic Night Fjord, Aurora Reflection & Illuminated Observatory Dome -->
-    <g>
+    <g class="fjord">
       <!-- Far Arctic Ridges -->
       <path d="M0 995 L130 920 L275 955 L435 882 L610 950 L795 928 L970 968 L1155 916 L1335 952 L1520 885 L1715 924 L1920 870 L1920 1015 L0 1015 Z"
         fill="url(#fjord-far-night)"/>

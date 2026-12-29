@@ -125,15 +125,16 @@ async function compileAndPack(relDir) {
   }
 
   // Verify declared asset:// references exist in the package
-  for (const theme of manifest.contributes.themes) {
-    const media = theme.layoutConfig?.canvasBgMedia;
-    if (typeof media === "string" && media.startsWith("asset://")) {
-      const assetRel = media.slice("asset://".length);
-      if (!files[assetRel]) {
-        throw new Error(`${relDir}: declared canvasBgMedia "${media}" missing file "${assetRel}"`);
-      }
+  const checkAsset = (field, media) => {
+    if (typeof media !== "string" || !media.startsWith("asset://")) return;
+    const file = media.slice("asset://".length);
+    if (!Object.hasOwn(files, file)) {
+      throw new Error(`${relDir}: declared ${field} "${media}" missing file "${file}"`);
     }
-  }
+  };
+  checkAsset("coverAsset", manifest.marketplace?.coverAsset);
+  for (const screenshot of manifest.marketplace?.screenshots ?? []) checkAsset("screenshots", screenshot);
+  for (const theme of manifest.contributes.themes) checkAsset("canvasBgMedia", theme.layoutConfig?.canvasBgMedia);
 
   // Verify declared entrypoints exist
   if (manifest.entrypoints.client && !files[manifest.entrypoints.client]) {

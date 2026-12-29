@@ -50,13 +50,6 @@
     .firefly { opacity: 0; }
 
     /* Responsive framing for narrower and portrait viewports */
-    .seal-anchor,
-    .incense-anchor,
-    .bamboo-anchor,
-    .basin-anchor,
-    .moon-anchor {
-      transition: transform .4s ease;
-    }
     @media (max-aspect-ratio: 4/3) {
       .seal-anchor { transform: translate(105px, 0); }
       .incense-anchor { transform: translate(115px, 0); }
@@ -70,7 +63,7 @@
       .basin-anchor { transform: translate(-35px, 82px) scale(.92); }
       .moon-anchor { transform: translate(36px, 14px); }
     }
-    @media (max-width: 760px) {
+    @media (max-aspect-ratio: 4/5) {
       .seal-anchor { transform: translate(285px, 24px) scale(.92); }
       .incense-anchor { transform: translate(315px, 142px) scale(.86); }
       .bamboo-anchor { transform: translate(-265px, 0); }
@@ -78,7 +71,13 @@
       .moon-anchor { transform: translate(55px, 22px) scale(.92); }
     }
 
-    /* Poetic 10% micro-motion (微动) — ONLY under #live / #night-live */
+    @media (min-aspect-ratio: 2/1) {
+      .moon-anchor { transform: translate(288px, 148px) }
+      .swallows { transform: translateX(220px) scale(1.08) }
+      .bamboo-anchor { transform: translate(-146px, 156px) }
+      .pavilion { transform: translate(677px, 686px) }
+      .ink-hills { transform: translateY(-182px) }
+    }
     @media (prefers-reduced-motion: no-preference) {
       :target[id$="live"] ~ .day .bamboo-far-group,
       :target[id$="live"] ~ .night .bamboo-far-group {
@@ -299,11 +298,11 @@
       <stop offset="100%" stop-color="#c4ddd3" stop-opacity=".34"/>
     </linearGradient>
     <linearGradient id="day-hill-far" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#aecfc3" stop-opacity=".46"/>
+      <stop offset="0%" stop-color="#8cbfae" stop-opacity=".65"/>
       <stop offset="100%" stop-color="#e8f4ef" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="day-hill-mid" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#8bb9aa" stop-opacity=".40"/>
+      <stop offset="0%" stop-color="#74ad9c" stop-opacity=".62"/>
       <stop offset="100%" stop-color="#d9ece4" stop-opacity=".06"/>
     </linearGradient>
     <linearGradient id="day-rim" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
@@ -504,16 +503,22 @@
       <!-- Seamless radial daylight zenith bloom (zero hard edge) -->
       <ellipse cx="960" cy="390" rx="520" ry="340" fill="url(#day-zenith-bloom)"/>
 
+      <g class="swallows" stroke="#477d72" stroke-width="3.8" fill="none" stroke-linecap="round" opacity=".66">
+        <path d="M738 477q16-2 26 12 2-16 20-23"/>
+        <path d="M788 440q13-1 20 9 4-12 16-16"/>
+        <path d="M698 460q10 0 15 8 4-9 13-12"/>
+      </g>
+
       <!-- Far misty peak range -->
-      <path d="M 420 960 C 540 845 645 812 765 868 C 875 918 995 832 1120 822 C 1245 812 1355 878 1500 945 L 1500 1070 L 420 1070 Z"
+      <path class="ink-hills" d="M 420 960 C 540 845 645 812 765 868 C 875 918 995 832 1120 822 C 1245 812 1355 878 1500 945 L 1500 1070 L 420 1070 Z"
             fill="url(#day-hill-far)"/>
 
       <!-- Mid misty hill -->
-      <path d="M 430 1018 C 525 930 635 908 755 952 C 885 998 1030 924 1185 916 C 1300 910 1395 955 1495 1015 L 1495 1070 L 430 1070 Z"
+      <path class="ink-hills" d="M 430 1018 C 525 930 635 908 755 952 C 885 998 1030 924 1185 916 C 1300 910 1395 955 1495 1015 L 1495 1070 L 430 1070 Z"
             fill="url(#day-hill-mid)"/>
 
       <!-- Whisper-soft distant Song pavilion silhouette nestled cleanly inside mist -->
-      <g transform="translate(642 868)" fill="#85b0a2" opacity=".25">
+      <g class="pavilion" transform="translate(642 868)" fill="#608f83" opacity=".52">
         <path d="M -52 8 Q -21 -14 0 -22 Q 21 -14 52 8 Q 21 4 0 3 Q -21 4 -52 8 Z"/>
         <path d="M -34 -10 Q -13 -24 0 -30 Q 13 -24 34 -10 Q 13 -12 0 -13 Q -13 -12 -34 -10 Z"/>
         <rect x="-25" y="7" width="2.8" height="28"/>
@@ -621,13 +626,13 @@
       </g>
 
       <!-- Nocturnal layered jade-ink mountain peaks -->
-      <path d="M 420 960 C 540 845 645 812 765 868 C 875 918 995 832 1120 822 C 1245 812 1355 878 1500 945 L 1500 1070 L 420 1070 Z"
+      <path class="ink-hills" d="M 420 960 C 540 845 645 812 765 868 C 875 918 995 832 1120 822 C 1245 812 1355 878 1500 945 L 1500 1070 L 420 1070 Z"
             fill="url(#night-hill-far)"/>
-      <path d="M 430 1018 C 525 930 635 908 755 952 C 885 998 1030 924 1185 916 C 1300 910 1395 955 1495 1015 L 1495 1070 L 430 1070 Z"
+      <path class="ink-hills" d="M 430 1018 C 525 930 635 908 755 952 C 885 998 1030 924 1185 916 C 1300 910 1395 955 1495 1015 L 1495 1070 L 430 1070 Z"
             fill="url(#night-hill-mid)"/>
 
       <!-- Moonlit distant Song pavilion with warm amber lantern spark -->
-      <g transform="translate(642 868)">
+      <g class="pavilion" transform="translate(642 868)">
         <g fill="#1c3c34" opacity=".84">
           <path d="M -52 8 Q -21 -14 0 -22 Q 21 -14 52 8 Q 21 4 0 3 Q -21 4 -52 8 Z"/>
           <path d="M -34 -10 Q -13 -24 0 -30 Q 13 -24 34 -10 Q 13 -12 0 -13 Q -13 -12 -34 -10 Z"/>

@@ -3,10 +3,10 @@
   "id": "official.code-pet",
   "name": "桌面灵宠",
   "enName": "Omni Desk Companion",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "workbench",
   "author": "Omni Core Team",
-  "description": "驻守工作台的互动灵宠伙伴：内置极光狐、像素猫、磁浮球与玉青龙 4 种动态 SVG 形象，实时感知 AI 会话运行状态——编写时点亮专注光环，完工时撒花欢呼，空闲时小憩并温和提醒喝水活动。支持摸摸互动、投喂开发零食升级、状态栏迷你宠物以及 20 秒「接住灵感星」解压小游戏。",
+  "description": "极光狐陪你写代码，任务完成时会撒花。摸摸它、喂点零食，或玩一局接星星。（可切换像素猫、磁浮球和玉青龙，也可在状态栏查看伙伴心情。）",
   "engines": {
     "codexOmni": ">=0.1.22"
   },
@@ -111,6 +111,7 @@
       "状态栏",
       "健康提醒"
     ],
+    "coverAsset": "asset://illustrations/cover.svg",
     "screenshots": [],
     "previewPreset": "workspace-chat"
   }

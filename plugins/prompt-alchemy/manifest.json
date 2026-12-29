@@ -3,10 +3,10 @@
   "id": "official.prompt-alchemy",
   "name": "提示词炼金炉",
   "enName": "Prompt Alchemy",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "workbench",
   "author": "Omni Core Team",
-  "description": "内置 8 套 SOTA 工程提示词配方库（支持 {{变量}} 实时插值、搜索、收藏与自定义配方）与趣味「炼金融合」坩埚，10 种模块化提示词精华一键融合成结构化提示词；实时估算当前聊天草稿的 CJK/英文 Token 与结构完整度评分，支持一键润色加料、/alchemy 快捷指令与追加/覆盖注入输入框。",
+  "description": "从 8 套配方中填写变量，或自由组合 10 种提示词模块，一键写入聊天草稿。（支持收藏、自建配方、Token 估算、结构评分，以及追加和覆盖两种写入方式。）",
   "engines": {
     "codexOmni": ">=0.1.22"
   },
@@ -88,6 +88,7 @@
       "Token估算",
       "工程效率"
     ],
+    "coverAsset": "asset://illustrations/cover.svg",
     "screenshots": [],
     "previewPreset": "workspace-chat"
   }

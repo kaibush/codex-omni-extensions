@@ -12,11 +12,27 @@
     .prism-tl { transform: translate(256px, 254px); }
     .prism-br { transform: translate(1676px, 932px); }
     .goniometer-tr { transform: translate(1692px, 212px); }
-    .caustic-ribbon { opacity: 0.88; }
     @media (max-aspect-ratio: 1/1) {
-      .prism-tl { transform: translate(310px, 210px) scale(0.92); }
-      .prism-br { transform: translate(1580px, 990px) scale(0.92); }
       .goniometer-tr { transform: translate(1590px, 210px) scale(0.86); }
+    }
+    @media (max-width: 800px) and (min-aspect-ratio: 4/3) {
+      .prism-tl { transform: translate(310px, 292px) scale(1.42) }
+      .prism-br { transform: translate(1600px, 887px) scale(1.42) }
+      .caustic-ribbon { transform-origin: 256px 254px; transform: translate(54px, 38px) scale(1.42) }
+    }
+    @media (max-aspect-ratio: 4/3) {
+      .prism-tl { transform: translate(1320px, 220px) scale(1.14) }
+      .caustic-ribbon { transform: translate(1064px, -34px) }
+      .prism-br { transform: translate(1400px, 834px) scale(.76) }
+    }
+    /* Recompose the ray and its prism together; the text occupies the left third. */
+    @media (min-aspect-ratio: 2/1) {
+      .caustic-ribbon { transform-origin: 256px 254px; transform: translate(940px, 310px) scale(1.64) }
+      .prism-tl { transform: translate(1196px, 564px) scale(1.64) }
+      .prism-br { transform: translate(1630px, 644px) scale(.82) }
+      .scene > .ribbon-shimmer-late { display: none }
+      .goniometer-tr { transform: translate(1630px, 594px) scale(1.32) }
+      .scene > .caustic-sweep, .scene > .caustic-sweep-slow { translate: 0 268px }
     }
     @media (prefers-reduced-motion: no-preference) {
       :target[id$="live"] ~ .scene .prism-float {
@@ -119,12 +135,12 @@
       <stop offset="100%" stop-color="#f7faff" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="day-aura-cyan" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.24"/>
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.36"/>
       <stop offset="52%" stop-color="#0284c7" stop-opacity="0.10"/>
       <stop offset="100%" stop-color="#0284c7" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="day-aura-magenta" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#db2777" stop-opacity="0.20"/>
+      <stop offset="0%" stop-color="#db2777" stop-opacity="0.33"/>
       <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.09"/>
       <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
     </radialGradient>

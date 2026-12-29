@@ -79,26 +79,34 @@
     #night:target ~ .scene .blossom-core, #night-live:target ~ .scene .blossom-core { fill: #fde68a }
 
     /* Hero tram resting position (right of center, clear of left rail &amp; open reading canvas) */
-    .tram-stage { transform: translateX(1235px) }
+    .tram-stage { transform: translateX(1235px) scale(1.23); transform-origin: 0 872px }
     .canopy-left-wrap { transform-origin: 0px 0px; transform: translate(0px, 0px) }
     .canopy-right-wrap { transform-origin: 1920px 0px; transform: translate(0px, 0px) }
     .celestial-wrap { transform: translate(0px, 0px) }
 
     /* Responsive framing for narrow &amp; portrait screens (brings both sakura canopies, moon &amp; tram inward) */
-    @media (max-width: 960px), (max-aspect-ratio: 11/10) {
+    @media (max-aspect-ratio: 11/10) {
       .canopy-left-wrap { transform: translate(225px, -12px) scale(.86) }
       .canopy-right-wrap { transform: translate(-225px, -12px) scale(.86) }
       .celestial-wrap { transform: translate(-185px, 16px) }
-      .tram-stage { transform: translateX(1040px) }
     }
-    @media (max-width: 640px), (max-aspect-ratio: 3/4) {
+    @media (max-aspect-ratio: 3/4) {
       .canopy-left-wrap { transform: translate(420px, -16px) scale(.76) }
       .canopy-right-wrap { transform: translate(-420px, -16px) scale(.76) }
       .celestial-wrap { transform: translate(-355px, 28px) }
       .tram-stage { transform: translateX(960px) }
     }
 
-    /* Poetic motion: active ONLY in #live / #night-live with prefers-reduced-motion: no-preference */
+    @media (min-aspect-ratio: 3/4) and (max-aspect-ratio: 4/3) {
+      .tram-stage { transform: translateX(1200px) scale(1.13) }
+    }
+    /* Leave room for the controls below the bridge in a panoramic crop. */
+    @media (min-aspect-ratio: 2/1) {
+      .scene { transform: translateY(-166px) }
+      .canopy-left-wrap { transform: translate(-30px, 338px) }
+      .canopy-right-wrap { transform: translate(0, 358px) scale(.94) }
+      .celestial-wrap { transform: translate(-158px, 385px) }
+    }
     @media (prefers-reduced-motion: no-preference) {
       :target[id$="live"] ~ .scene .tram-runner {
         animation: tram-glide 38s linear -21.5s infinite;

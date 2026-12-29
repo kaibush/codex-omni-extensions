@@ -3,10 +3,10 @@
   "id": "official.theme.kinetic-arcade",
   "name": "波普电玩城",
   "enName": "Kinetic Pop Studio",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "theme",
   "author": "Omni Core Team",
-  "description": "新粗野主义孟菲斯波普与孔版印刷海报工作室：白昼是奶油色版画纸上的电光钴蓝与珊瑚红跃动，入夜化作霓虹线框与街机扫描线流转的赛博印刷俱乐部。",
+  "description": "钴蓝、珊瑚红和明黄在奶油色纸上跳动，入夜切换成霓虹街机的线框与扫描线。",
   "engines": {
     "codexOmni": ">=0.1.22"
   },

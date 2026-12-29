@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" preserveAspectRatio="xMidYMid slice">
+  <title>心流仪式台 · 深度专注计时与声景</title>
+  <defs>
+    <radialGradient id="sea" cy=".35" r=".76">
+      <stop stop-color="#237673"/><stop offset=".56" stop-color="#123b44"/><stop offset="1" stop-color="#0a1929"/>
+    </radialGradient>
+    <linearGradient id="ring" x2=".85" y2="1">
+      <stop stop-color="#e0fff9"/><stop offset=".55" stop-color="#4defce"/><stop offset="1" stop-color="#0ca7be"/>
+    </linearGradient>
+    <linearGradient id="wave" x2="0" y2="1">
+      <stop stop-color="#79fce3" stop-opacity=".84"/><stop offset="1" stop-color="#22c4e0" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="face" cy="0" r="1">
+      <stop stop-color="#174950"/><stop offset="1" stop-color="#0b202e"/>
+    </radialGradient>
+    <filter id="bloom" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="tide" d="M-10 113Q47 73 100 119T220 126T305 102T370 81"/>
+    <g id="ripple" fill="none" stroke="url(#wave)" stroke-width=".7">
+      <use href="#tide"/><use href="#tide" y="3"/><use href="#tide" y="6"/>
+      <use href="#tide" y="9"/><use href="#tide" y="12"/><use href="#tide" y="15"/>
+    </g>
+    <path id="mark" d="M0 -63V-60" stroke="#acdcd9" stroke-linecap="round"/>
+    <g id="ticks"><use href="#mark"/><use href="#mark" transform="rotate(30)"/><use href="#mark" transform="rotate(60)"/></g>
+  </defs>
+  <rect width="360" height="216" fill="url(#sea)"/>
+  <use href="#ripple" opacity=".72"/>
+  <use href="#ripple" transform="translate(360 40) scale(-1 .8)" opacity=".5"/>
+  <use href="#ripple" transform="translate(0 32) scale(1 .89)" opacity=".32"/>
+  <g fill="#91fff2">
+    <circle cx="61" cy="98" r="2.1"/><circle cx="86" cy="58" r="1.3"/><circle cx="277" cy="126" r="2.2"/>
+    <circle cx="304" cy="64" r="1.3"/><circle cx="271" cy="37" r=".8"/><circle cx="78" cy="154" r="1.2"/>
+  </g>
+  <g transform="translate(180 108)" fill="none">
+    <circle r="92" stroke="#a8fff1" stroke-opacity=".12"/>
+    <circle r="84" stroke="#83fff0" stroke-opacity=".4" stroke-dasharray="1 5.6" stroke-width="3"/>
+    <circle r="74" fill="url(#face)" stroke="#4b787e" stroke-width="4"/>
+    <circle r="74" stroke="#22f4d4" stroke-width="5" filter="url(#bloom)" opacity=".45"/>
+    <circle r="74" stroke="url(#ring)" stroke-width="4" stroke-linecap="round" stroke-dasharray="393 80" transform="rotate(-90)"/>
+    <circle cy="-74" r="5" fill="#ebfffb" stroke="#2fe8c6" stroke-width="2"/>
+    <circle r="62" stroke="#a2f5f0" stroke-opacity=".42" stroke-dasharray=".9 5.59" stroke-width="2"/>
+    <use href="#ticks"/><use href="#ticks" transform="rotate(90)"/>
+    <use href="#ticks" transform="rotate(180)"/><use href="#ticks" transform="rotate(270)"/>
+    <g text-anchor="middle">
+      <text y="-22" fill="#95fff0" font-family="system-ui,sans-serif" font-size="11" letter-spacing="2">深度专注</text>
+      <text y="14" fill="#f1fffd" font-family="ui-monospace,monospace" font-size="33" font-weight="600" letter-spacing="-1.5">25:00</text>
+    </g>
+    <path d="M-18 34v3m6-7v11m6-15v19m6-14v9m6-12v15m6-12v9m6-6v3" stroke-linecap="round" stroke-width="2.4" stroke="#4de7cf"/>
+  </g>
+</svg>

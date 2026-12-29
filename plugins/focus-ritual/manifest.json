@@ -3,10 +3,10 @@
   "id": "official.focus-ritual",
   "name": "心流仪式台",
   "enName": "Focus Ritual",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "workbench",
   "author": "Omni Core Team",
-  "description": "将工作台化为声画一体的深度心流空间：内置深度专注、心流冲刺、轻盈小憩与 4-4-6 呼吸引导四种仪式模式，搭配零依赖 Web Audio 实时合成环境声景（雨窗微雨、林间松风、壁炉暖噪）与完成颂钵提示音，支持状态栏快捷启停、/focus 斜杠指令、今日心流统计与并行 AI 任务感知。",
+  "description": "用番茄钟安排专注和休息，混合雨声、松风与炉火，或跟随光环练习呼吸。（可在状态栏或用 /focus 启停计时，查看今日专注时长和并行任务。）",
   "engines": {
     "codexOmni": ">=0.1.22"
   },
@@ -103,6 +103,7 @@
       "白噪音",
       "状态栏"
     ],
+    "coverAsset": "asset://illustrations/cover.svg",
     "screenshots": [],
     "previewPreset": "workspace-chat"
   }

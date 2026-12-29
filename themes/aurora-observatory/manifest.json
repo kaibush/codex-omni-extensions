@@ -3,10 +3,10 @@
   "id": "official.theme.aurora-observatory",
   "name": "极光星台",
   "enName": "Aurora Observatory",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "theme",
   "author": "Omni Core Team",
-  "description": "光时六境终章 · 昼静夜澜。白昼是北欧冰晶晴空与精密黄铜星盘秩序，入夜则化作北极观测穹顶、流动翡翠极光与可自由连星的交互式天文星台。（经典左栏 · 去框排版）",
+  "description": "白昼的冰晕映着黄铜星盘，入夜极光掠过峡湾。打开「观测星台」，连星成图。",
   "engines": {
     "codexOmni": ">=0.1.22"
   },

@@ -3,10 +3,10 @@
   "id": "official.theme.prism-atelier",
   "name": "流光画室",
   "enName": "Prism Atelier",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "theme",
   "author": "Omni Core Team",
-  "description": "光学玻璃拟态与瑞士动态画廊：日间瓷白画室流光色散，夜间黑曜暗房激光焦散。打开「流光巡展」体验五章光影叙事与物理棱镜折射实验室。（经典左栏 · 琉璃悬浮）",
+  "description": "一束白光穿过棱镜，在瓷白画室里铺开彩虹。打开「流光巡展」，亲手调节折射角。",
   "engines": {
     "codexOmni": ">=0.1.22"
   },

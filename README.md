@@ -53,6 +53,10 @@ pnpm ext:pack       # 打包全部 .omni-pkg 到 dist-packages/ 并生成 SHA256
 
 > SDK 自动解析顺序：`OMNI_STUDIO_SDK_ROOT` 环境变量 -> 同级目录 `../codex-omni-studio` -> 自动浅克隆 `codex-omni-studio` 到 `.studio-sdk/`。本地开发与 GitHub Actions 均开箱即用。
 
+## 市场封面
+
+在 `manifest.json` 的 `marketplace.coverAsset` 中填写包内封面路径，例如 `asset://illustrations/cover.svg`。Studio 会在首页插件列表、市场卡片和详情页显示这张图。未声明封面时，Studio 优先使用 `marketplace.screenshots` 中的首张有效包内图片。首页主题切换栏与在线模拟器仍读取主题的 `canvasBgMedia`。运行 `pnpm ext:check` 可检查这些文件是否已放入扩展目录。
+
 ## 开发新主题或新插件
 
 ### 1. 一键生成脚手架

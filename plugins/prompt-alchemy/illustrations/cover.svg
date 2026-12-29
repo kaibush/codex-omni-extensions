@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" preserveAspectRatio="xMidYMid slice">
+  <title>提示词炼金炉 · 变量与提示词精华融合</title>
+  <defs>
+    <linearGradient id="sky" x2=".91" y2=".47">
+      <stop stop-color="#17142f"/><stop offset=".53" stop-color="#392458"/><stop offset="1" stop-color="#613634"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ec926b" stop-opacity=".72"/><stop offset=".58" stop-color="#c35ee6" stop-opacity=".32"/><stop offset="1" stop-color="#863fdf" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".65" y2="1">
+      <stop stop-color="#ffeac1"/><stop offset=".6" stop-color="#ffb268"/><stop offset="1" stop-color="#ffdbe9"/>
+    </linearGradient>
+    <linearGradient id="glass">
+      <stop stop-color="#ffd6b2" stop-opacity=".4"/><stop offset=".3" stop-color="#ffe3dd" stop-opacity=".08"/>
+      <stop offset=".76" stop-color="#df9dfb" stop-opacity=".25"/><stop offset="1" stop-color="#ffedbd" stop-opacity=".46"/>
+    </linearGradient>
+    <linearGradient id="potion" x2=".22" y2="1">
+      <stop stop-color="#ffe78a"/><stop offset=".32" stop-color="#fd9070"/><stop offset=".65" stop-color="#ed74b7"/><stop offset="1" stop-color="#a974ff"/>
+    </linearGradient>
+    <path id="star" d="M0-9 Q1.2-1 7 0 Q1.2 1 0 9 Q-1 1-7 0 Q-1-1 0-9" fill="#ffe3a4"/>
+    <g id="orbit" fill="none" stroke="#ffdaa5">
+      <circle r="84" opacity=".3"/><circle r="79" opacity=".38" stroke-dasharray="1 5.2"/>
+      <ellipse rx="121" ry="40" transform="rotate(-27)" opacity=".44"/>
+      <ellipse rx="121" ry="40" transform="rotate(27)" opacity=".24"/>
+    </g>
+  </defs>
+  <rect width="360" height="216" fill="url(#sky)"/>
+  <circle cx="180" cy="128" r="146" fill="url(#light)"/>
+  <use href="#orbit" x="180" y="108"/>
+  <g fill="#ffdc9b">
+    <circle cx="88" cy="121" r="2"/><circle cx="115" cy="55" r="2"/>
+    <circle cx="268" cy="96" r="2.2"/><circle cx="246" cy="153" r="1.6"/>
+    <circle cx="48" cy="143" r="1.6"/><circle cx="310" cy="79" r="1.4"/>
+  </g>
+  <use href="#star" x="119" y="155"/><use href="#star" x="245" y="56"/>
+  <use href="#star" x="109" y="84"/><use href="#star" x="298" y="157"/>
+  <g transform="translate(180 110)" stroke-linejoin="round">
+    <path d="M-16-47V-19L-50 36Q-60 56-38 56H38Q60 56 50 36L16-19V-47Z" stroke="url(#rim)" stroke-width="2.6" fill="url(#glass)"/>
+    <path d="M-27 11Q-14 6 0 12T28 11L45 40Q49 50 36 50H-36Q-49 50-45 40Z" fill="url(#potion)"/>
+    <path d="M-27 11Q-14 6 0 12T28 11" stroke="#ffeba8" stroke-width="2" fill="none"/>
+    <path d="M-9-38V-17L-21 3" fill="none" stroke="#fff" stroke-opacity=".7" stroke-linecap="round" stroke-width="3"/>
+    <rect x="-22" y="-56" width="44" height="10" rx="5" stroke="#ffe2a3" stroke-width="2.5" fill="#aa6c81"/>
+    <g fill="#fff2c2">
+      <circle cx="-11" cy="30" r="4" opacity=".6"/><circle cx="23" cy="38" r="2" opacity=".7"/>
+      <circle cx="5" cy="1" r="3"/><circle cx="10" cy="-75" r="2.5"/><circle cx="-7" cy="-66" r="4" opacity=".7"/>
+    </g>
+    <use href="#star" x="11" y="26"/><use href="#star" x="-29" y="-78"/>
+  </g>
+  <g text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" font-weight="500">
+    <g transform="translate(66 80) rotate(-7)">
+      <rect x="-40" y="-15" width="80" height="30" rx="10" fill="#423066" stroke="#c09af8"/>
+      <text y="4" fill="#f6efff" font-family="monospace">{{目标}}</text>
+    </g>
+    <g transform="translate(291 117) rotate(6)">
+      <rect x="-37" y="-15" width="74" height="30" rx="15" fill="#6e423f" stroke="#f9be80"/>
+      <text y="4" fill="#ffe7b9">深度推理</text>
+    </g>
+  </g>
+</svg>

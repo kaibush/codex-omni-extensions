@@ -3,10 +3,10 @@
   "id": "official.theme.jade-courtyard",
   "name": "青瓷竹庭",
   "enName": "Jade Courtyard",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "theme",
   "author": "Omni Core Team",
-  "description": "宋瓷天青映宣纸留白，月洞门轻拢远岚；幽竹微曳、檀烟一缕、石钵水纹慢漾，入夜清辉成竹影月庭。",
+  "description": "月洞门框住一幅青绿山水。竹影轻摇，石钵里漾开一圈圈细纹。",
   "engines": {
     "codexOmni": ">=0.1.22"
   },

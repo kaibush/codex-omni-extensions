@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 216" preserveAspectRatio="xMidYMid slice">
+  <title>桌面灵宠 · 极光狐陪伴编码</title>
+  <style>
+    .night {display:none}
+    #night:target ~ .day, #night-live:target ~ .day {display:none}
+    #night:target ~ .night, #night-live:target ~ .night {display:inline}
+  </style>
+  <defs>
+    <linearGradient id="sky" x2=".18" y2="1">
+      <stop stop-color="#9ad9ff"/><stop offset=".61" stop-color="#dff4ff"/><stop offset="1" stop-color="#fff3be"/>
+    </linearGradient>
+    <linearGradient id="dusk" x2=".3" y2="1">
+      <stop stop-color="#101a3a"/><stop offset=".52" stop-color="#273979"/><stop offset="1" stop-color="#7764a6"/>
+    </linearGradient>
+    <linearGradient id="aurora" x2=".05" y2="1">
+      <stop stop-color="#7fffee" stop-opacity="0"/><stop offset="1" stop-color="#49f6de" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="fox-tail" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#0f766e"/><stop offset=".48" stop-color="#2dd4bf"/>
+      <stop offset=".78" stop-color="#38bdf8"/><stop offset="1" stop-color="#fcd34d"/>
+    </linearGradient>
+    <linearGradient id="fox-body" x2=".9" y2="1">
+      <stop stop-color="#2dd4bf"/><stop offset=".6" stop-color="#0ea5e9"/><stop offset="1" stop-color="#0f766e"/>
+    </linearGradient>
+    <path id="cloud" d="M-62 0Q-64-9-34-10Q-16-39 6-16Q24-22 30-9Q62-9 61-1Z" fill="white"/>
+    <path id="star" d="M0-10Q2-2 9 0Q2 2 0 10Q-2 2-9 0Q-2-2 0-10" fill="#fff9d1"/>
+    <path id="meadow" d="M-10 185Q154 137 370 181V230H-10Z"/>
+  </defs>
+  <g id="night"/><g id="night-live"/>
+  <g class="day">
+    <rect width="360" height="216" fill="url(#sky)"/>
+    <circle cx="305" cy="47" r="27" fill="#fffbdb" opacity=".52"/>
+    <circle cx="305" cy="47" r="20" fill="#ffdf80"/>
+    <use href="#cloud" x="35" y="95" opacity=".82"/><use href="#cloud" x="324" y="102" opacity=".55"/>
+    <path d="M0 135Q53 130 128 170Q244 167 360 132V216H0Z" fill="#9de4dc"/>
+    <use href="#meadow" fill="#d2f9de"/>
+  </g>
+  <g class="night">
+    <rect width="360" height="216" fill="url(#dusk)"/>
+    <path d="M0 0H360V38C244 129 124 2 0 111Z" fill="url(#aurora)"/>
+    <path d="M0 40C95-10 176 132 360 38V74C210 145 96 36 0 70Z" fill="url(#aurora)" opacity=".58"/>
+    <path d="M312 30A20 20 0 1 0 328 61A19 19 0 0 1 312 30" fill="#fff6bb"/>
+    <path d="M0 135Q53 130 128 170Q244 167 360 132V216H0Z" fill="#243a63"/>
+    <use href="#meadow" fill="#1d284a"/>
+  </g>
+  <g fill="#fff"><circle cx="104" cy="43" r="2"/><circle cx="239" cy="54" r="2"/>
+    <circle cx="91" cy="125" r="2.5"/><circle cx="290" cy="112" r="2"/></g>
+  <use href="#star" x="65" y="126"/><use href="#star" x="261" y="33"/><use href="#star" x="296" y="139"/>
+  <circle cx="177" cy="114" r="70" fill="#5bdcef" fill-opacity=".12" stroke="#49bace" stroke-opacity=".64" stroke-width="1.6" stroke-dasharray="7 6"/>
+  <ellipse cx="179" cy="177" rx="57" ry="9" fill="#135566" opacity=".28"/>
+  <g fill="#3088b5" font-family="monospace" font-size="14" font-weight="bold">
+    <text x="72" y="71" transform="rotate(-12 72 71)">&lt;/&gt;</text>
+    <text x="251" y="86" transform="rotate(10 251 86)">{ }</text>
+  </g>
+  <!-- The plugin's default Aurora Fox in its coding pose. -->
+  <g transform="translate(59 9) scale(1.27)">
+    <g class="pet-tail-wag">
+      <path d="M112 114 C146 112 162 84 150 58 C144 45 129 47 125 60 C121 73 119 88 106 96 Z" fill="url(#fox-tail)" />
+      <path d="M148 56 C153 64 151 74 143 79 C140 72 135 66 130 63 C133 50 144 48 148 56 Z" fill="#fef3c7" opacity="0.92" />
+    </g>
+    <ellipse cx="88" cy="108" rx="30" ry="24" fill="url(#fox-body)" />
+    <path d="M72 95 Q88 124 104 95 Q95 104 88 102 Q81 104 72 95 Z" fill="#fffbeb" />
+    <ellipse cx="74" cy="127" rx="9" ry="5.5" fill="#fffbeb" />
+    <ellipse cx="102" cy="127" rx="9" ry="5.5" fill="#fffbeb" />
+    <g class="pet-ear-left">
+      <path d="M56 64 L52 24 L80 49 Z" fill="#0d9488" />
+      <path d="M58.5 58 L56.5 32 L74 49 Z" fill="#fde68a" />
+    </g>
+    <g class="pet-ear-right">
+      <path d="M120 64 L124 24 L96 49 Z" fill="#0ea5e9" />
+      <path d="M117.5 58 L119.5 32 L102 49 Z" fill="#fde68a" />
+    </g>
+    <path d="M50 72 C50 48 68 42 88 42 C108 42 126 48 126 72 C126 92 108 103 88 103 C68 103 50 92 50 72 Z" fill="url(#fox-body)" />
+    <path d="M44 76 L56 71 L54 83 Z" fill="#5eead4" />
+    <path d="M132 76 L120 71 L122 83 Z" fill="#7dd3fc" />
+    <path d="M54 78 Q88 94 122 78 C120 94 106 103 88 103 C70 103 56 94 54 78 Z" fill="#fffbeb" />
+    <polygon points="88,49 92,55 88,61 84,55" fill="#fef08a" opacity="0.92" />
+    <ellipse cx="66" cy="83" rx="6" ry="3.2" fill="#fda4af" opacity="0.42" />
+    <ellipse cx="110" cy="83" rx="6" ry="3.2" fill="#fda4af" opacity="0.42" />
+    <circle cx="74" cy="73" r="5.6" fill="#0f172a" />
+    <circle cx="102" cy="73" r="5.6" fill="#0f172a" />
+    <circle cx="76" cy="71" r="2.1" fill="#67e8f9" />
+    <circle cx="104" cy="71" r="2.1" fill="#67e8f9" />
+    <circle cx="72" cy="75.4" r="1.1" fill="#fde68a" />
+    <circle cx="100" cy="75.4" r="1.1" fill="#fde68a" />
+    <polygon points="84.5,82 91.5,82 88,86.2" fill="#0f172a" />
+    <path d="M82 88 Q85 91.5 88 88.5 Q91 91.5 94 88" fill="none" stroke="#0f172a" stroke-width="2" stroke-linecap="round" />
+  </g>
+</svg>
