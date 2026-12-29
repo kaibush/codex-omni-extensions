@@ -9,6 +9,7 @@
 ```text
 codex-omni-extensions/
 ├── themes/                         # 主题包（每个子目录独立对应一个 .omni-pkg）
+│   ├── paper-cove/                 # 晴湾纸舟（银白水面、纸舟与涟漪）
 │   ├── rain-pond/                  # 听雨小池（柔焦雨窗散景 + 动态微雨）
 │   ├── wind-meadow/                # 风过草甸
 │   ├── tide-post/                  # 潮汐邮局
@@ -23,6 +24,7 @@ codex-omni-extensions/
 ├── scripts/
 │   ├── link-sdk.mjs                # 自动同步并链接 @codex-omni/plugin-sdk 与 @omni-studio/packager
 │   ├── omni-ext.mjs                # 校验 / 打包 / 热发布 / 真机热推 / 脚手架 CLI
+│   ├── render-paper-cove.py        # 重新渲染晴湾纸舟的日夜水面（NumPy、Pillow）
 │   └── render-wallpapers.py        # 自然光影壁纸渲染脚本
 └── .github/workflows/
     ├── validate.yml                # PR / Push 自动类型检查、单测与打包校验
