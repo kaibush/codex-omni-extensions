@@ -3,7 +3,7 @@
   "id": "official.theme.kinetic-arcade",
   "name": "波普电玩城",
   "enName": "Kinetic Pop Studio",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "theme",
   "author": "Omni Core Team",
   "description": "钴蓝、珊瑚红和明黄在奶油色纸上跳动，入夜切换成霓虹街机的线框与扫描线。",
@@ -33,6 +33,7 @@
         "chatStyle": "brutal-zine",
         "headerPreset": "strip",
         "scene": "none",
+        "customCss": "html[data-ui-theme=\"kinetic-arcade\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]) .live-workbench-panel { background: linear-gradient(155deg, color-mix(in srgb, var(--card) 84%, transparent), color-mix(in srgb, var(--card) 69%, transparent)), color-mix(in srgb, var(--live-accent) 3%, transparent); box-shadow: inset 0 1px 0 #ffffff38, 0 10px 34px -22px #14253c45; } @media not (prefers-reduced-transparency: reduce) { html[data-ui-theme=\"kinetic-arcade\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]):not([data-omni-perf-tier=\"eco\"]) .live-workbench-panel { -webkit-backdrop-filter: blur(18px) saturate(135%) !important; backdrop-filter: blur(18px) saturate(135%) !important; } }",
         "layoutConfig": {
           "canvasBgMedia": "asset://illustrations/kinetic-arcade.svg",
           "canvasBgMediaKind": "image",
@@ -41,9 +42,9 @@
           "canvasBgMediaBlur": "none",
           "sidebarSurface": "solid",
           "headerSurface": "flat",
-          "workbenchSurface": "docked",
+          "workbenchSurface": "glass",
           "chatWidth": "standard",
-          "execRailStyle": "minimal",
+          "execRailStyle": "soft-chip",
           "composerStyle": "floating"
         },
         "description": "孔版网点、孟菲斯波浪与等距几何图腾环绕在洁净海报留白四周，入夜点亮霓虹线框与电玩扫描光轨。",

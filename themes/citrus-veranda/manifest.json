@@ -3,7 +3,7 @@
   "id": "official.theme.citrus-veranda",
   "name": "澄橘晴廊",
   "enName": "Citrus Veranda",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "theme",
   "author": "Omni Core Team",
   "description": "橘子挂在向海的拱廊上，陶瓷风铃随风轻摆。入夜，铁艺提灯照亮蓝白花砖。",
@@ -25,6 +25,7 @@
         "chatStyle": "editorial",
         "headerPreset": "strip",
         "scene": "none",
+        "customCss": "html[data-ui-theme=\"citrus-veranda\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]) .live-workbench-panel { background: linear-gradient(155deg, color-mix(in srgb, var(--card) 84%, transparent), color-mix(in srgb, var(--card) 69%, transparent)), color-mix(in srgb, var(--live-accent) 3%, transparent); box-shadow: inset 0 1px 0 #ffffff38, 0 10px 34px -22px #14253c45; } @media not (prefers-reduced-transparency: reduce) { html[data-ui-theme=\"citrus-veranda\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]):not([data-omni-perf-tier=\"eco\"]) .live-workbench-panel { -webkit-backdrop-filter: blur(18px) saturate(135%) !important; backdrop-filter: blur(18px) saturate(135%) !important; } }",
         "layoutConfig": {
           "canvasBgMedia": "asset://illustrations/citrus-veranda.svg",
           "canvasBgMediaKind": "image",
@@ -33,9 +34,9 @@
           "canvasBgMediaBlur": "none",
           "sidebarSurface": "solid",
           "headerSurface": "flat",
-          "workbenchSurface": "docked",
+          "workbenchSurface": "glass",
           "chatWidth": "standard",
-          "execRailStyle": "minimal",
+          "execRailStyle": "soft-chip",
           "composerStyle": "floating"
         },
         "description": "暖白石灰拱廊与陶釉瓷砖围出明亮庭院，晴日橄榄叶影与柑橘风铃轻摆，夜幕降临时提灯漾起琥珀暖晕。",

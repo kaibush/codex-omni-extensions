@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
-  ArrowLeft, ArrowUp, Check, ChevronDown, ChevronRight, ChevronsUpDown, Copy, FileCode2, FileText,
+  ArrowLeft, ArrowUp, FolderInput, Maximize2, Minimize2, SquarePen, Check, ChevronDown, ChevronRight, ChevronsUpDown, Copy, FileCode2, FileText,
   Folder, FolderClosed, FolderOpen, FolderTree, Folders, GripHorizontal, House, List, Minus,
   RefreshCw, Search, X
 } from "lucide-react";
@@ -8,7 +8,7 @@ import {
   defineClientPlugin, OmniServices, type OmniFilesService, type OmniProjectSummary
 } from "@codex-omni/plugin-sdk";
 
-type FileSource = Pick<OmniFilesService, "listDirectory" | "readFile">;
+type FileSource = Pick<OmniFilesService, "listDirectory" | "readFile"> & { localFile?: (path: string) => File | undefined };
 type Entry = Awaited<ReturnType<FileSource["listDirectory"]>>[number];
 type Project = Pick<OmniProjectSummary, "id" | "name" | "path">;
 type Mode = "tree" | "folders";
@@ -35,6 +35,100 @@ export function childrenOf(path: string, entries: Entry[]) {
   return [...unique.values()].sort((a, b) => Number(b.isDir) - Number(a.isDir) || collate.compare(a.name, b.name));
 }
 
+export function resolvePath(value: string, root: string, relativeTo = "") {
+  const normalize = (s: string) => s.replace(/\\/g, "/");
+  let path = normalize(value);
+  const base = normalize(root).replace(/\/+$/, "");
+  if (!path || /[\0\r\n]/.test(path)) throw new Error("请输入文件或文件夹路径");
+  if (/^(?:\/|[a-z]:)/i.test(path)) {
+    if (!root || (path !== base && !path.startsWith(base + "/"))) {
+      throw new Error("路径超出项目范围，请切换项目或选择本机文件夹");
+    }
+    path = path.slice(base.length);
+    relativeTo = "";
+  }
+  const parts = relativeTo ? relativeTo.split("/") : [];
+  for (const part of path.split("/")) {
+    if (!part || part === ".") continue;
+    if (part === "..") {
+      if (!parts.length) throw new Error("路径超出当前目录范围");
+      parts.pop();
+    } else parts.push(part);
+  }
+  return parts.join("/");
+}
+
+export function localFolder(files: File[]) {
+  const root = files[0]?.webkitRelativePath.split("/")[0] || "本机文件";
+  const byPath = new Map<string, File>();
+  const dirs = new Map<string, Map<string, Entry>>([["", new Map()]]);
+  for (const file of files) {
+    const parts = file.webkitRelativePath ? file.webkitRelativePath.split("/").slice(1) : [file.name];
+    if (parts.some(part => !part || part === ".." || part === "." || part.includes("\\"))) continue;
+    let parent = "";
+    for (const [i, name] of parts.entries()) {
+      const path = parent ? parent + "/" + name : name;
+      const isDir = i < parts.length - 1;
+      dirs.get(parent)!.set(name, { name, path, isDir });
+      if (isDir && !dirs.has(path)) dirs.set(path, new Map());
+      if (!isDir) byPath.set(path, file);
+      parent = path;
+    }
+  }
+  const source: FileSource = {
+    localFile: path => byPath.get(path),
+    async listDirectory(_, path = "") {
+      const folder = dirs.get(path);
+      if (!folder) throw new Error("文件夹不存在");
+      return [...folder.values()];
+    },
+    async readFile(_, path) {
+      const file = byPath.get(path);
+      if (!file) throw new Error("文件不存在");
+      if (file.size > 2 * 1024 * 1024) throw new Error("文本超过 2 MB");
+      const content = await file.text();
+      return { content, encoding: "utf8" };
+    }
+  };
+  return { version: Date.now(), project: { name: root, id: "local:" + root, path: "" }, source };
+}
+
+function PathPicker({ project, source, directory, move, dismiss }: {
+  project: Project; source: FileSource; directory: string;
+  move: (path: string, isDirectory: boolean) => void; dismiss: () => void;
+}) {
+  const [input, setInput] = useState(directory || ".");
+  const [message, setMessage] = useState("");
+  const request = useRef(0);
+  useEffect(() => () => { request.current++; }, []);
+  async function go() {
+    const id = ++request.current;
+    try {
+      const text = input.trim();
+      const target = resolvePath(text, project.path, /^\.{1,2}([/\\]|$)/.test(text) ? directory : "");
+      if (!target) return move("", true);
+      const parent = parentPath(target);
+      setMessage("正在查找…");
+      const rows = childrenOf(parent, await source.listDirectory(project.id, parent));
+      if (request.current !== id) return;
+      const item = rows.find(row => row.path === target);
+      if (!item) throw new Error("找不到该路径，请检查项目和文件名");
+      move(item.path, item.isDir);
+    } catch (error) {
+      if (request.current === id) setMessage(error instanceof Error ? error.message : "路径不可用");
+    }
+  }
+  return <form className="fa-jump" onSubmit={e => { e.preventDefault(); void go(); }}>
+    <div>
+      <input autoFocus aria-label="输入路径" placeholder="src/index.ts 或项目内完整路径" value={input}
+        onKeyDown={e => { if (e.key === "Escape") { e.stopPropagation(); dismiss(); } }} onFocus={e => e.currentTarget.select()} onChange={e => { request.current++; setInput(e.target.value); setMessage(""); }}/>
+      <button type="submit">前往</button>
+      <button type="button" aria-label="取消路径输入" onClick={dismiss}><X size={15}/></button>
+    </div>
+    <span role="status">{message || (project.path ? "项目根目录 " + project.path : "从所选文件夹开始，可输入相对路径")}</span>
+  </form>;
+}
+
 export function previewText({ content, encoding }: Awaited<ReturnType<FileSource["readFile"]>>) {
   if (!/^(utf-?8|text)$/i.test(encoding) || content.includes("\0")) {
     return { message: "仅支持预览文本文件" } as const;
@@ -47,6 +141,20 @@ export function previewText({ content, encoding }: Awaited<ReturnType<FileSource
 // A failed workspace request never falls back to the example data.
 export function exampleSource(project: Project): FileSource {
   const files = new Map([
+    ["index.html", `<!doctype html><html lang="zh-CN"><head><meta name="viewport" content="width=device-width"><link rel="stylesheet" href="./demo.css"></head>
+<body><main><div></div><h1>潮汐时钟</h1><p>点击圆环暂停</p></main><script src="./demo.js"></script></body></html>`],
+    ["demo.css", `body { margin:0; display:grid; place-items:center; min-height:100vh; background:linear-gradient(155deg,#f6f7f9,#eceff4); color:#262d38; font:14px system-ui; text-align:center }
+div { width:min(30vw,32vh); aspect-ratio:1; border:1px solid #9aa5b4; border-radius:50%; margin:auto; cursor:pointer; animation:orbit 4s linear infinite; box-shadow:inset 0 0 30px #8c98a936 }
+div:before { content:""; display:block; width:20%; aspect-ratio:1; margin:-10% auto; border-radius:50%; background:#3c4654; box-shadow:0 0 0 6px #3c46541f }
+@keyframes orbit { to { transform:rotate(360deg) } }
+h1 { font-size:20px; margin:24px auto 0 }
+p { margin:6px auto; color:#5a6575 }`],
+    ["demo.js", `const ring = document.querySelector("div");
+ring.onclick = () => {
+  const pause = ring.style.animationPlayState !== "paused";
+  ring.style.animationPlayState = pause ? "paused" : "running";
+  document.querySelector("p").textContent = pause ? "点击继续" : "点击圆环暂停";
+};`],
     ["README.md", "# " + project.name + "\n\n这是市场预览中的示例项目。\n\n- src  存放源代码\n- docs  存放项目文档\n\n安装后可在此查看工作区文件。"],
     ["package.json", JSON.stringify({ name: project.name, version: "1.0.0", private: true }, null, 2)],
     ["docs/guide.md", "# 快速开始\n\n在项目选择器里切换项目，点击目录逐层浏览。"],
@@ -118,10 +226,231 @@ function Feedback({ message, retry }: { message: string; retry?: () => void }) {
 }
 
 type Location = { projectId: string; path: string; source: FileSource };
+const mediaTypes: Record<string, string> = {
+  png: "image/png", jpeg: "image/jpeg", jpg: "image/jpeg", webp: "image/webp", gif: "image/gif",
+  avif: "image/avif", bmp: "image/bmp", svg: "image/svg+xml", webm: "video/webm", mp4: "video/mp4",
+  mp3: "audio/mpeg", wav: "audio/wav", ogg: "audio/ogg", pdf: "application/pdf"
+};
+function extension(path: string) {
+  return path.split(".").pop()?.toLowerCase() ?? "";
+}
+function mediaType(path: string) {
+  const ext = extension(path);
+  return Object.hasOwn(mediaTypes, ext) ? mediaTypes[ext] : "";
+}
+
+export function companionPath(owner: string, value: string) {
+  const ref = value.trim().split(/[?#]/)[0];
+  if (!ref) return;
+  try {
+    const path = decodeURIComponent(ref);
+    if (/^(?:[a-z][\w+.-]*:|[/\\])/i.test(path)) return;
+    return resolvePath(path, "", parentPath(owner)) || undefined;
+  } catch { return; }
+}
+
+async function dataUri(blob: Blob) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => resolve(String(reader.result));
+    reader.onerror = () => reject(reader.error);
+    reader.readAsDataURL(blob);
+  });
+}
+
+// Build the preview off-document. Only adjacent, typed resources are resolved
+// through the selected source. No frame receives a bridge to the file service.
+export async function htmlDocument({ source, projectId, path }: Location, text: string) {
+  const doc = document.implementation.createHTMLDocument("");
+  doc.documentElement.innerHTML = text;
+  doc.querySelectorAll("base,meta[http-equiv],iframe,object,embed,frame,link:not([rel~=stylesheet])").forEach(el => el.remove());
+  doc.querySelectorAll("a,area").forEach(el => {
+    if (!el.getAttribute("href")?.startsWith("#")) el.removeAttribute("href");
+  });
+  const cache = new Map<string, string>();
+  let budget = 8 * 1024 * 1024;
+  let missing = 0;
+  let requests = 0;
+  async function resource(owner: string, ref: string, kind: "script" | "style" | "media") {
+    if (!ref || /^(?:#|data:)/i.test(ref)) return ref;
+    const target = companionPath(owner, ref);
+    const mime = target && mediaType(target);
+    const valid = target && (kind === "script" ? /\.m?js$/i.test(target)
+      : kind === "style" ? /\.css$/i.test(target) : mime && mime !== "application/pdf");
+    try {
+      if (!valid || !target || budget <= 0) throw new Error();
+      let url = cache.get(target);
+      if (!url) {
+        if (++requests > 48) throw new Error();
+        let blob = source.localFile?.(target);
+        if (!blob || kind !== "media") {
+          if (kind === "media" && extension(target) !== "svg") throw new Error();
+          const data = previewText(await source.readFile(projectId, target));
+          if (data.text === undefined) throw new Error();
+          const body = kind === "style" ? await css(target, data.text) : data.text;
+          blob = new File([body], target, { type: kind === "style" ? "text/css" : kind === "script" ? "text/javascript" : "image/svg+xml" });
+        }
+        if (blob.size > budget) throw new Error();
+        url = await dataUri(blob);
+        cache.set(target, url);
+      }
+      budget -= url.length;
+      if (budget < 0) throw new Error();
+      return url + (ref.includes("#") ? "#" + ref.split("#")[1] : "");
+    } catch {
+      missing++;
+      return "data:,";
+    }
+  }
+  async function css(owner: string, raw: string) {
+    let output = "", offset = 0;
+    for (const item of raw.matchAll(/url\(\s*["']?([^"')\s]+)["']?\s*\)/gi)) {
+      if (/^(#|data:)/i.test(item[1])) continue;
+      output += raw.slice(offset, item.index) + 'url("' + await resource(owner, item[1], "media") + '")';
+      offset = item.index! + item[0].length;
+    }
+    return output + raw.slice(offset);
+  }
+  for (const el of doc.querySelectorAll("link[href],script[src],img[src],video[src],audio[src],source[src],style,[style]")) {
+    const kind = el.localName === "link" ? "style" : el.localName === "script" ? "script" : "media";
+    const attr = kind === "style" ? "href" : "src";
+    const ref = el.getAttribute(attr);
+    if (ref) {
+      el.removeAttribute("integrity");
+      el.setAttribute(attr, await resource(path, ref, kind));
+    }
+    if (el.localName === "style") el.textContent = await css(path, el.textContent ?? "");
+    if (el.hasAttribute("style")) el.setAttribute("style", await css(path, el.getAttribute("style")!));
+  }
+  const policy = "default-src 'none'; script-src 'unsafe-inline' data:; style-src 'unsafe-inline' data:; img-src data: blob:; media-src data: blob:; font-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'; object-src 'none'";
+  const meta = doc.createElement("meta");
+  meta.httpEquiv = "Content-Security-Policy";
+  meta.content = policy;
+  doc.head.prepend(meta);
+  return { html: "<!doctype html>" + doc.documentElement.outerHTML, missing };
+}
+
+function HtmlPreview({ location, text }: { location: Location; text: string }) {
+  const { result, retry } = useReader(() => htmlDocument(location, text));
+  const [run, setRun] = useState(0);
+  const [phone, setPhone] = useState(false);
+  if (!result) return <Feedback message="正在准备预览…"/>;
+  if ("error" in result) return <Feedback message={result.error} retry={retry}/>;
+  const { html, missing } = result.data;
+  return <>
+    <div className="fa-run">
+      <span>隔离运行 · 仅本地</span>
+      <button onClick={() => setPhone(!phone)} aria-pressed={phone}>{phone ? "自适应" : "手机宽度"}</button>
+      <button title="重新运行" aria-label="重新运行" onClick={() => setRun(n => n + 1)}><RefreshCw size={14}/></button>
+    </div>
+    {missing > 0 && <div role="status" className="fa-warning">{missing} 项资源未加载，请检查相对路径或外部依赖。</div>}
+    <iframe className="fa-frame" data-phone={phone} title="HTML 动态预览" key={run}
+      sandbox="allow-scripts" referrerPolicy="no-referrer" srcDoc={html}/>
+  </>;
+}
+
+function Media({ blob, type, path }: { blob: Blob; type: string; path: string }) {
+  const [url, setUrl] = useState("");
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    const href = URL.createObjectURL(blob);
+    setUrl(href);
+    return () => URL.revokeObjectURL(href);
+  }, [blob]);
+  if (!url || failed) return <Feedback message={failed ? "无法预览该格式" : "正在加载…"}/>;
+  return <div className="fa-media">
+    {type.startsWith("image/") ? <img src={url} alt={path} onError={() => setFailed(true)}/> :
+      type.startsWith("audio/") ? <audio controls src={url} onError={() => setFailed(true)}/> :
+      type.startsWith("video/") ? <video controls src={url} onError={() => setFailed(true)}/> :
+      <iframe title="PDF 预览" src={url}/>}
+  </div>;
+}
+
+export function tableRows(text: string, separator: string) {
+  const rows: string[][] = [];
+  let row: string[] = [], value = "", quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (char === '"') {
+      if (quoted && text[i + 1] === '"') { value += '"'; i++; }
+      else quoted = !quoted;
+    } else if (!quoted && (char === separator || char === "\n" || char === "\r")) {
+      row.push(value);
+      value = "";
+      if (char !== separator) {
+        if (char === "\r" && text[i + 1] === "\n") i++;
+        rows.push(row);
+        row = [];
+        if (rows.length > 300) return rows;
+      }
+    } else value += char;
+  }
+  if (row.length || value) rows.push([...row, value]);
+  return rows;
+}
+
+function inlineMarkdown(text: string) {
+  return text.split(/(\*\*[^*\n]+\*\*|`[^`\n]+`)/g).map((part, i) =>
+    i % 2 === 0 ? part : part[0] === "`" ? <code key={i}>{part.slice(1, -1)}</code> : <strong key={i}>{part.slice(2, -2)}</strong>);
+}
+
+function Markdown({ text }: { text: string }) {
+  const lines = text.split(/\r?\n/);
+  const blocks: React.ReactNode[] = [];
+  for (let i = 0; i < lines.length && i < 3000; i++) {
+    const line = lines[i];
+    if (!line.trim()) continue;
+    if (line.startsWith("```")) {
+      const start = i + 1;
+      while (++i < lines.length && !lines[i].startsWith("```")) { /* collect code lines */ }
+      blocks.push(<pre key={i}>{lines.slice(start, i).join("\n")}</pre>);
+    } else if (/^#{1,6} /.test(line)) {
+      blocks.push(<h3 key={i} data-level={line.indexOf(" ")}>{inlineMarkdown(line.slice(line.indexOf(" ") + 1))}</h3>);
+    } else if (/^> /.test(line)) blocks.push(<blockquote key={i}>{inlineMarkdown(line.slice(2))}</blockquote>);
+    else if (/^[-*+] /.test(line)) blocks.push(<div key={i}>•　{inlineMarkdown(line.slice(2))}</div>);
+    else blocks.push(<p key={i}>{inlineMarkdown(line)}</p>);
+  }
+  return <article className="fa-markdown">{blocks}{lines.length > 3000 && <small>长文档请切换至原始内容</small>}</article>;
+}
+
+function Preview({ location, text }: { location: Location; text: string }) {
+  const ext = extension(location.path);
+  const svg = React.useMemo(() => ext === "svg" ? new Blob([text], { type: "image/svg+xml" }) : null, [text, ext]);
+  if (svg) return <Media type={svg.type} blob={svg} path={location.path}/>;
+  if (ext === "html" || ext === "htm") return <HtmlPreview text={text} location={location}/>;
+  if (ext === "md" || ext === "markdown") return <Markdown text={text}/>;
+  if (ext === "csv" || ext === "tsv") {
+    const rows = tableRows(text, ext === "csv" ? "," : "\t");
+    return <div className="fa-table">
+      {(rows.length > 300 || rows.some(row => row.length > 60)) && <small>表格预览最多显示 300 行、60 列</small>}
+      <table><tbody>{rows.slice(0, 300).map((row, i) => <tr key={i}>{row.slice(0, 60).map((cell, j) =>
+        i ? <td key={j}>{cell}</td> : <th key={j}>{cell}</th>)}</tr>)}</tbody></table>
+    </div>;
+  }
+  if (ext === "json") {
+    try { return <pre className="fa-json">{JSON.stringify(JSON.parse(text), null, 2)}</pre>; }
+    catch { return <Feedback message="JSON 格式有误，请查看原始内容"/>; }
+  }
+  const lines = text.split("\n");
+  if (lines.length > 4000) return <pre className="fa-wrapped">{text}</pre>;
+  return <pre className="fa-wrapped">{lines.map((line, i) =>
+    <span key={i} className="fa-code-line" data-number={i + 1}>{line || " "}</span>)}</pre>;
+}
+
 function Reader({ projectId, source, path, back }: Location & { back: () => void }) {
-  const { result, retry } = useReader(async () => previewText(await source.readFile(projectId, path)));
   const name = path.split("/").at(-1);
-  const text = result && "data" in result ? result.data.text : undefined;
+  const type = mediaType(path);
+  const binary = type && type !== "image/svg+xml";
+  const [preview, setPreview] = useState(false);
+  const { result, retry } = useReader(async () => {
+    if (binary) {
+      const blob = source.localFile?.(path);
+      if (!blob) throw new Error("项目接口仅提供文本，可通过本机文件选择器打开该媒体文件。");
+      return { blob } as const;
+    }
+    return previewText(await source.readFile(projectId, path));
+  });
+  const text = result && "data" in result && "text" in result.data ? result.data.text : undefined;
   return <div className="fa-reader">
     <div className="fa-filerow">
       <button aria-label="返回目录" title="返回目录" onClick={back}><ArrowLeft size={16}/></button>
@@ -130,11 +459,20 @@ function Reader({ projectId, source, path, back }: Location & { back: () => void
     </div>
     {!result ? <Feedback message="正在读取…"/> :
       "error" in result ? <Feedback message={"读取失败 · " + result.error} retry={retry}/> :
+      "blob" in result.data ? <Media type={type} path={path} blob={result.data.blob}/> :
       "message" in result.data ? <Feedback message={result.data.message}/> :
-      !text ? <Feedback message="空文件"/> :
-      <pre tabIndex={0} aria-label="文件内容" dir="auto">{text}</pre>}
+      !text ? <Feedback message="空文件"/> : <>
+        <div className="fa-switch" role="group" aria-label="文件视图">
+          <button aria-pressed={!preview} onClick={() => setPreview(false)}>原始</button>
+          <button aria-pressed={preview} onClick={() => setPreview(true)}>预览</button>
+          <span>{/\.html?$/i.test(path) ? "预览会运行脚本" : text.length.toLocaleString() + " 字符"}</span>
+        </div>
+        {preview ? <Preview location={{ projectId, source, path }} text={text}/> :
+          <pre tabIndex={0} aria-label="文件内容" dir="auto">{text}</pre>}
+      </>}
   </div>;
 }
+
 
 type BranchProps = Location & {
   tree: boolean;
@@ -196,6 +534,7 @@ function Branch(props: BranchProps) {
 function Browser({ project, source, mode, setMode }: {
   project: Project; source: FileSource; mode: Mode; setMode: (mode: Mode) => void;
 }) {
+  const [jump, setJump] = useState(false);
   const [directory, setDirectory] = useState("");
   const [expanded, setExpanded] = useState(new Set<string>());
   const [file, setFile] = useState("");
@@ -210,6 +549,7 @@ function Browser({ project, source, mode, setMode }: {
   }, [directory, file]);
 
   function navigate(target: string, next: Mode = mode) {
+    setJump(false);
     setDirectory(target);
     setExpanded(previous => {
       const opened = new Set([...previous, ...ancestors(target)]);
@@ -248,15 +588,20 @@ function Browser({ project, source, mode, setMode }: {
       <button title="返回上级" aria-label="返回上级" disabled={!directory && !file} onClick={() => navigate(file ? directory : parentPath(directory))}><ArrowUp size={16}/></button>
       <button title="刷新" aria-label="刷新" onClick={() => setRevision(n => n + 1)}><RefreshCw size={15}/></button>
     </div>
-    <div className="fa-path">
+    {jump ? <PathPicker project={project} source={source} directory={directory} dismiss={() => setJump(false)}
+      move={(target, isDir) => {
+        navigate(isDir ? target : parentPath(target), "folders");
+        if (!isDir) setFile(target);
+      }}/> : <div className="fa-path">
       <nav aria-label="目录路径" ref={crumbs}>
         <button title={project.name} aria-label="项目根目录" onClick={() => navigate("")}><House size={14}/>根目录</button>
         {ancestors(directory).map(target => <React.Fragment key={target}>
           <ChevronRight size={13}/><button aria-label={"前往 " + target} onClick={() => navigate(target)} title={target}>{target.split("/").at(-1)}</button>
         </React.Fragment>)}
       </nav>
+      <button className="fa-edit" aria-label="输入路径" title="输入文件或目录路径" onClick={() => setJump(true)}><SquarePen size={13}/>路径</button>
       <CopyButton key={file || directory} value={file || directory || "."} label="复制相对路径"/>
-    </div>
+    </div>}
     <div className="fa-listing" hidden={!!file}>
       <label className="fa-search"><Search size={15}/>
         <input placeholder="筛选当前目录" aria-label="筛选当前目录" value={query} onChange={e => setQuery(e.target.value)}/>
@@ -351,7 +696,22 @@ export default defineClientPlugin({
 
     function Assistant() {
       const { projects, chosen, active, dark, visible, minimized, source } = useSyncExternalStore(subscribe, snapshot, snapshot);
-      const project = projects.find(p => p.id === chosen) ?? projects[0];
+      const [local, setLocal] = useState<ReturnType<typeof localFolder>>();
+      const [wide, setWide] = useState(false);
+      const [pick, setPick] = useState(false);
+      const inputDir = useRef<HTMLInputElement>(null);
+      const inputFiles = useRef<HTMLInputElement>(null);
+      useEffect(() => {
+        if (!visible) { setLocal(undefined); setWide(false); setPick(false); }
+      }, [visible]);
+      function selectLocal(e: React.ChangeEvent<HTMLInputElement>) {
+        const files = Array.from(e.target.files ?? []);
+        e.target.value = "";
+        if (!files.length) return;
+        setLocal(localFolder(files));
+        setPick(false);
+      }
+      const project = local?.project ?? projects.find(p => p.id === chosen) ?? projects[0];
       const [mode, setMode] = useState<Mode>("tree");
       const launch = useDrag();
       const panel = useDrag();
@@ -363,6 +723,7 @@ export default defineClientPlugin({
         dialog.current?.focus({ preventScroll: true });
         function escape(e: KeyboardEvent) {
           if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
+          if (e.target instanceof HTMLInputElement && e.target.closest(".fa-jump")) return;
           e.stopPropagation();
           close();
           trigger.current?.focus({ preventScroll: true });
@@ -370,7 +731,7 @@ export default defineClientPlugin({
         window.addEventListener("keydown", escape, true);
         return () => window.removeEventListener("keydown", escape, true);
       }, [shown]);
-      const example = React.useMemo(() => project && !source ? exampleSource(project) : undefined, [project, source]);
+      const example = React.useMemo(() => project && !local && !source ? exampleSource(project) : undefined, [project, source, local]);
       if (!visible && !project) return null;
       return <div className="omni-fa" data-dark={dark} data-open={shown}>
         <style>{styles}</style>
@@ -380,27 +741,42 @@ export default defineClientPlugin({
           <FolderClosed size={20}/>{minimized && <i/>}
         </button>
         {visible && <section data-float="" role="dialog" aria-label="文件助手" className="fa-panel" hidden={minimized}
-          style={panel.position} ref={dialog} tabIndex={-1}>
+          data-wide={wide} style={panel.position} ref={dialog} tabIndex={-1}>
           <header>
             <div className="fa-handle" {...panel.handlers} title="拖动文件助手">
               <Folders size={18}/><strong>文件助手</strong>
-              {!source && project && <small>示例文件</small>}
+              {local ? <small>本机</small> : !source && project && <small>示例文件</small>}
               <GripHorizontal className="fa-grip" size={16}/>
             </div>
+            <button title={wide ? "还原大小" : "放大预览"} aria-label={wide ? "还原大小" : "放大预览"} onClick={() => setWide(!wide)}>
+              {wide ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}
+            </button>
             <button aria-label="收起文件助手" title="收起并保留位置" onClick={() => update({ minimized: true })}><Minus size={17}/></button>
             <button aria-label="关闭文件助手" title="关闭" onClick={close}><X size={17}/></button>
           </header>
           {!project ? <Feedback message="请先打开一个项目"/> : <>
             <div className="fa-project">
               <label title={project.path}><FolderOpen size={17}/>
-                <select value={project.id} aria-label="选择项目" onChange={e => update({ chosen: e.target.value === active ? "" : e.target.value })}>
+                <select value={project.id} aria-label="选择项目" onChange={e => {
+                  setLocal(undefined); setPick(false);
+                  update({ chosen: e.target.value === active ? "" : e.target.value });
+                }}>
+                  {local && <option value={local.project.id}>{local.project.name} · 本机</option>}
                   {projects.map(p => <option key={p.id} value={p.id}>{p.name}{active === p.id ? " · 当前项目" : ""}</option>)}
                 </select>
                 <ChevronsUpDown size={15}/>
               </label>
-              {active && chosen && <button onClick={() => update({ chosen: "" })}>回到当前</button>}
+              {active && (chosen || local) && <button onClick={() => { setLocal(undefined); setPick(false); update({ chosen: "" }); }}>回到当前</button>}
+              <button title="选择本机文件或文件夹" aria-label="选择本机路径" aria-expanded={pick} onClick={() => setPick(!pick)}><FolderInput size={18}/></button>
             </div>
-            <Browser key={JSON.stringify([project.id, project.path, !!source])} project={project} source={source ?? example!} mode={mode} setMode={setMode}/>
+            <input hidden multiple type="file" ref={inputDir} {...{ webkitdirectory: "" }} onChange={selectLocal}/>
+            <input hidden multiple type="file" ref={inputFiles} onChange={selectLocal}/>
+            {pick && <div className="fa-local">
+              <button onClick={() => inputDir.current?.click()}>选择本机文件夹</button>
+              <button onClick={() => inputFiles.current?.click()}>选择本机文件</button>
+              <span>仅在此窗口读取，关闭后清除。</span>
+            </div>}
+            <Browser key={JSON.stringify([project.id, project.path, !!source, local?.version])} project={project} source={local?.source ?? source ?? example!} mode={mode} setMode={setMode}/>
           </>}
         </section>}
       </div>;
@@ -414,13 +790,27 @@ export default defineClientPlugin({
 const styles = `
 .omni-fa {
   position:absolute; inset:0; pointer-events:none; z-index:58; color-scheme:light; container-type:inline-size;
-  --fa-bg:#fff; --fa-fg:#1a2a38; --fa-sub:#657586; --fa-edge:#e1e8eb; --fa-soft:#f3f6f8;
-  --fa-ink:#096d69; --fa-wash:#e6f5f2; --fa-folder:#56a99a; --fa-doc:#627da0;
+  --fa-bg:var(--popover,var(--background,#ffffff));
+  --fa-fg:var(--foreground,#1f2329);
+  --fa-sub:var(--muted-foreground,#66707d);
+  --fa-edge:var(--border,rgba(31,35,41,.12));
+  --fa-soft:var(--muted,color-mix(in srgb,var(--fa-fg) 6%,transparent));
+  --fa-ink:var(--live-accent,var(--primary,#323842));
+  --fa-wash:var(--live-accent-soft,color-mix(in srgb,var(--fa-ink) 10%,transparent));
+  --fa-folder:color-mix(in srgb,var(--fa-ink) 78%,var(--fa-fg));
+  --fa-doc:var(--fa-sub);
   color:var(--fa-fg); font:13px/1.5 system-ui,sans-serif;
 }
 .omni-fa[data-dark=true] {
-  --fa-bg:#1d252c; --fa-fg:#e4edf5; --fa-sub:#acbbc7; --fa-edge:#354049; --fa-soft:#27323b;
-  --fa-ink:#81dcca; --fa-wash:#193d3e; --fa-folder:#67beae; --fa-doc:#a4bee1; color-scheme:dark;
+  --fa-bg:var(--popover,var(--background,#1b1e24));
+  --fa-fg:var(--foreground,#eef0f4);
+  --fa-sub:var(--muted-foreground,#9ea7b4);
+  --fa-edge:var(--border,rgba(238,240,244,.14));
+  --fa-soft:var(--muted,color-mix(in srgb,var(--fa-fg) 8%,transparent));
+  --fa-ink:var(--live-accent,var(--primary,#cfd6e2));
+  --fa-wash:var(--live-accent-soft,color-mix(in srgb,var(--fa-ink) 16%,transparent));
+  --fa-folder:color-mix(in srgb,var(--fa-ink) 80%,var(--fa-fg));
+  --fa-doc:var(--fa-sub); color-scheme:dark;
 }
 .omni-fa[data-open=true] { z-index:61 }
 .omni-fa * { box-sizing:border-box }
@@ -446,7 +836,7 @@ const styles = `
 .omni-fa .fa-launch svg { fill:var(--fa-wash) }
 .omni-fa .fa-launch i { width:9px; height:9px; border:2px solid var(--fa-bg); background:var(--fa-ink); border-radius:50%; position:absolute; right:1px; top:1px }
 .omni-fa .fa-panel {
-  --fa-w:min(374px,calc(100% - 16px)); --fa-h:min(534px,calc(100% - 20px)); --fa-top:calc((100% - var(--fa-h)) / 2);
+  --fa-w:min(404px,calc(100% - 16px)); --fa-h:min(592px,calc(100% - 20px)); --fa-top:calc((100% - var(--fa-h)) / 2);
   display:flex; flex-direction:column; border-radius:20px; overflow:hidden; outline:0;
   box-shadow:0 18px 54px #0c1c3926,0 4px 12px #0c1c390d;
 }
@@ -501,11 +891,43 @@ const styles = `
 .omni-fa .fa-feedback { padding:14px 10px; font-size:12px; overflow-wrap:anywhere; text-align:center; color:var(--fa-sub) }
 .omni-fa .fa-feedback button { margin-left:7px; color:var(--fa-ink) }
 .omni-fa .fa-notice { position:absolute; right:0; top:100%; z-index:1; font-size:12px; padding:4px 10px; white-space:nowrap; border-radius:8px; color:var(--fa-bg); background:var(--fa-fg) }
+ .omni-fa .fa-panel[data-wide=true] { --fa-w:calc(100% - 16px); --fa-h:calc(100% - 16px); border-radius:14px }
+.omni-fa .fa-local,.omni-fa .fa-jump div { display:flex; flex-wrap:wrap; align-items:center; gap:5px }
+.omni-fa .fa-local,.omni-fa .fa-jump { margin:6px 14px; font-size:12px; color:var(--fa-sub) }
+.omni-fa .fa-local span,.omni-fa .fa-jump span { display:block; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.omni-fa .fa-local button,.omni-fa .fa-jump button[type=submit],.omni-fa .fa-path .fa-edit { padding:0 8px; background:var(--fa-soft); color:var(--fa-ink) }
+.omni-fa .fa-jump input { flex:1; min-width:0; border:1px solid var(--fa-edge); border-radius:8px; height:32px; padding:0 6px }
+.omni-fa .fa-path .fa-edit { font-size:12px; flex:none }
+.omni-fa .fa-listing,.omni-fa .fa-reader { overflow:auto }
+.omni-fa .fa-switch,.omni-fa .fa-run { display:flex; align-items:center; gap:4px; font-size:12px; padding-top:5px; flex:none; color:var(--fa-sub) }
+.omni-fa .fa-switch span { margin-left:auto; font-size:11px }
+.omni-fa .fa-switch button { padding:0 12px }
+.omni-fa .fa-switch button[aria-pressed=true] { color:var(--fa-ink); background:var(--fa-wash); font-weight:600 }
+.omni-fa .fa-run span { flex:1; padding-left:5px }
+.omni-fa .fa-run button { color:var(--fa-ink); padding:0 4px }
+.omni-fa .fa-warning { color:var(--fa-sub); font-size:11px; padding:4px 6px }
+.omni-fa .fa-frame,.omni-fa .fa-media,.omni-fa .fa-media iframe { display:block; background:white; border:0; border-radius:10px; flex:1; width:100%; min-height:100px; margin:5px auto 0 }
+.omni-fa .fa-frame[data-phone=true] { max-width:390px }
+.omni-fa .fa-media { display:flex; align-items:center; justify-content:center; overflow:auto; background:var(--fa-soft) }
+.omni-fa .fa-media img,.omni-fa .fa-media video,.omni-fa .fa-media audio { max-width:100%; max-height:100%; object-fit:contain }
+.omni-fa .fa-media iframe { height:100% }
+.omni-fa .fa-markdown,.omni-fa .fa-table { flex:1; overflow:auto; overflow-wrap:anywhere; overscroll-behavior:contain; padding:6px 10px; line-height:1.7; user-select:text; scrollbar-width:thin }
+.omni-fa .fa-markdown h3 { font-weight:650; margin:12px 0 6px; font-size:15px }
+.omni-fa .fa-markdown h3[data-level="1"] { margin-top:3px; font-size:21px }
+.omni-fa .fa-markdown h3[data-level="2"] { font-size:17px }
+.omni-fa .fa-markdown p { margin:6px 0 }
+.omni-fa .fa-markdown code,.omni-fa .fa-markdown blockquote { background:var(--fa-soft); border-radius:6px; padding:3px 5px; margin:0 }
+.omni-fa .fa-table table { border-spacing:0; text-align:left; font-size:12px; width:100% }
+.omni-fa .fa-table th,.omni-fa .fa-table td { border-bottom:1px solid var(--fa-edge); padding:6px 9px; white-space:pre }
+.omni-fa .fa-table th { position:sticky; top:0; background:var(--fa-wash); color:var(--fa-ink) }
+.omni-fa .fa-wrapped { white-space:pre-wrap; overflow-wrap:anywhere }
+.omni-fa .fa-code-line { display:grid; grid-template-columns:4ch 1fr; column-gap:10px }
+.omni-fa .fa-code-line::before { content:attr(data-number); font-size:11px; text-align:right; color:var(--fa-sub); user-select:none }
 @container (max-width:480px) {
   .omni-fa select,.omni-fa input { font-size:16px }
   .omni-fa .fa-item { min-height:40px }
 }
-@container (max-width:310px) {
+@container (max-width:360px) {
   .omni-fa .fa-modes button { padding:0 6px }
   .omni-fa .fa-grip { display:none }
 }

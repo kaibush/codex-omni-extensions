@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
 <style>
-.canvas{fill:url(#bg)}.paper{fill:#fff;stroke:#fff}.label{fill:#183b43}.muted{fill:#597274}.line{fill:#e7eeef}.code{fill:#f0f6f6}
-#night:target~.canvas{fill:#13292d}#night:target~g .paper{fill:#202e34;stroke:#425659}#night:target~g .label{fill:#e7f6f4}#night:target~g .muted{fill:#b3cfcc}#night:target~g .code{fill:#172429}#night:target~g .line{fill:#435653}
+.canvas{fill:url(#bg)}.paper{fill:#fff;stroke:#eef0f4}.label{fill:#222831}.muted{fill:#66707d}.line{fill:#e7eaef}.code{fill:#f3f5f8}
+#night:target~.canvas{fill:#161920}#night:target~g .paper{fill:#21252e;stroke:#383f4d}#night:target~g .label{fill:#edf0f6}#night:target~g .muted{fill:#a7b0be}#night:target~g .code{fill:#181c23}#night:target~g .line{fill:#353c49}
 text{font-family:system-ui,sans-serif}
 </style>
 <defs>
- <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#f1fbfa"/><stop offset="1" stop-color="#b7e1dc"/></linearGradient>
- <linearGradient id="wash" x2="1" y2=".2"><stop stop-color="#95d6ca"/><stop offset="1" stop-color="#92bacb"/></linearGradient>
- <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dy="16" stdDeviation="20" flood-color="#1a4b52" flood-opacity=".19"/></filter>
- <path id="folder" d="M0 3h12l5 6h16v18H0z" stroke-linejoin="round" stroke-width="3" stroke="#329687" fill="#c0e9e1"/>
- <g id="doc" fill="none" stroke="#6b8aa6" stroke-linejoin="round" stroke-width="2.5"><path d="M0 0h14l9 9v19H0zM14 0v9h9M5 15h13M5 21h8"/></g>
+ <linearGradient id="bg" x2=".8" y2="1"><stop stop-color="#fafbfc"/><stop offset="1" stop-color="#e5e9f0"/></linearGradient>
+ <linearGradient id="wash" x2="1" y2=".2"><stop stop-color="#d5dce6"/><stop offset="1" stop-color="#c6d0de"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dy="16" stdDeviation="20" flood-color="#1c2432" flood-opacity=".14"/></filter>
+ <path id="folder" d="M0 3h12l5 6h16v18H0z" stroke-linejoin="round" stroke-width="3" stroke="#455061" fill="#e4e8ef"/>
+ <g id="doc" fill="none" stroke="#6e7a8a" stroke-linejoin="round" stroke-width="2.5"><path d="M0 0h14l9 9v19H0zM14 0v9h9M5 15h13M5 21h8"/></g>
 </defs>
 <g id="night"/>
 <rect class="canvas" width="960" height="540"/>
@@ -17,28 +17,29 @@ text{font-family:system-ui,sans-serif}
 <path d="M0 431Q393 524 632 159Q744 12 960 116" stroke="white" fill="none" opacity=".6" stroke-width="2"/>
 <g filter="url(#shadow)">
  <rect class="paper" x="114" y="53" width="426" height="434" rx="36"/>
- <rect x="139" y="80" width="375" height="65" rx="16" fill="#e0f4f0"/>
+ <rect x="139" y="80" width="375" height="65" rx="16" fill="#eef1f5"/>
  <use href="#folder" x="159" y="97"/>
- <text x="214" y="123" fill="#125f57" font-size="31" font-weight="600">codex-omni</text>
- <path fill="none" stroke="#357167" stroke-width="4" d="m461 107 10 10 10-10"/>
- <g class="muted" font-size="24"><text x="183" y="194" fill="#118573" font-weight="600">树形</text><text x="291" y="194">下钻</text></g>
+ <text x="214" y="123" fill="#2c3440" font-size="31" font-weight="600">codex-omni</text>
+ <path fill="none" stroke="#505b6b" stroke-width="4" d="m461 107 10 10 10-10"/>
+ <g class="muted" font-size="24"><text x="183" y="194" fill="#2c3440" font-weight="600">树形</text><text x="291" y="194">下钻</text></g>
  <rect class="line" x="150" y="210" width="320" height="3"/>
- <rect x="173" y="208" width="68" height="5" rx="2" fill="#349d8d"/>
- <path fill="none" stroke="#7e9d9d" stroke-width="3" d="m155 247 9 9 9-9M165 278v95h28M165 317h28"/>
+ <rect x="173" y="208" width="68" height="5" rx="2" fill="#465162"/>
+ <path fill="none" stroke="#9aa4b2" stroke-width="3" d="m155 247 9 9 9-9M165 278v95h28M165 317h28"/>
  <use href="#folder" x="190" y="235"/><use href="#folder" x="205" y="300"/>
  <use href="#doc" x="210" y="358"/><use href="#doc" x="191" y="418"/>
- <g class="label" font-size="26"><text x="240" y="259">src</text><text x="252" y="324">components</text><text x="252" y="382">index.ts</text><text x="232" y="442">README.md</text></g>
+ <g class="label" font-size="26"><text x="240" y="259">src</text><text x="252" y="324">components</text><text x="252" y="382">index.html</text><text x="232" y="442">README.md</text></g>
 </g>
 <g filter="url(#shadow)">
  <rect class="paper" x="485" y="157" width="360" height="266" rx="28"/>
  <use href="#doc" x="516" y="187"/>
- <text class="label" x="556" y="211" font-size="26" font-weight="600">index.ts</text>
- <rect fill="#e0f4f0" x="742" y="183" width="78" height="38" rx="12"/><text x="759" y="210" fill="#167263" font-size="22">只读</text>
+ <text class="label" x="554" y="211" font-size="26" font-weight="600">index.html</text>
+ <rect fill="#eef1f5" x="742" y="183" width="78" height="38" rx="12"/><text x="759" y="210" fill="#2c3440" font-size="22">预览</text>
  <rect class="code" x="507" y="244" width="317" height="156" rx="15"/>
- <g fill="none" stroke-linecap="round" stroke-width="11">
-  <path stroke="#44a591" d="M533 274h54m64 33h82m-114 32h52m-138 31h24"/>
-  <path stroke="#94abc7" d="M613 274h104m-149 33h56m-56 32h26m104 0h47"/>
-  <path stroke="#e6ad70" d="M742 274h42m-23 33h18"/>
+ <g fill="none" stroke="#8d99a8" stroke-width="3">
+  <circle cx="665" cy="322" r="54"/>
+  <circle cx="665" cy="322" r="42" fill="#e5e9f0" stroke="none"/>
+  <circle cx="709" cy="291" r="14" fill="#465162" stroke="#dce2ea" stroke-width="6"/>
  </g>
+ <path d="M652 300v44l36-22z" fill="#3a4454"/>
 </g>
 </svg>

@@ -1,45 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540">
 <style>
-.canvas{fill:url(#paper)}.sheet{fill:#fff;stroke:#fefefe}.label{fill:#263345}.muted{fill:#53647f}.line{fill:#e6eaf1}
-#night:target~.canvas{fill:#17223a}#night:target~g .sheet{fill:#242f45;stroke:#445472}#night:target~g .label{fill:#f0f6ff}#night:target~g .muted{fill:#d7e7ff}#night:target~g .line{fill:#414e68}
-text{font-family:system-ui,sans-serif}
+.bg{fill:url(#mist)} .panel{fill:#ffffff} .text{fill:#243b3b} .muted{fill:#a2b5b4} .soft{fill:#e7efee} .ink{fill:#426362}
+#night:target~.bg{fill:#1b3032}#night:target~g .panel{fill:#293f40}#night:target~g .text{fill:#e8f4f1}
+#night:target~g .muted{fill:#819793}#night:target~g .soft{fill:#405859}#night:target~g .ink{fill:#bcded2}
+text{font-family:system-ui,sans-serif;font-weight:620;font-size:31px}
 </style>
 <defs>
- <linearGradient id="paper" x2="1" y2=".7"><stop stop-color="#f4f7ff"/><stop offset=".61" stop-color="#d5e5fa"/><stop offset="1" stop-color="#c8dfed"/></linearGradient>
- <linearGradient id="wash" x2=".95" y2=".32"><stop stop-color="#a8bff8"/><stop offset="1" stop-color="#d7fff0"/></linearGradient>
- <filter id="shade" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dy="13" stdDeviation="20" flood-color="#213d72" flood-opacity=".16"/></filter>
- <g id="folder" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M1 3h10l5 5h14v18H1z"/><path d="M2 12h28"/></g>
- <g id="dot" fill="white" stroke="#4d75c5" stroke-width="5"><circle r="12"/></g>
+ <linearGradient id="mist" x2="1" y2=".85"><stop stop-color="#f0f6f3"/><stop offset=".62" stop-color="#c6e0db"/><stop offset="1" stop-color="#cddae6"/></linearGradient>
+ <filter id="shadow" x="-40%" y="-35%" width="185%" height="190%"><feDropShadow dy="12" stdDeviation="15" flood-color="#254749" flood-opacity=".19"/></filter>
+ <g id="message" fill="none" stroke="#7a9996" stroke-width="3" stroke-linejoin="round"><path d="M2 8Q2 2 8 2H23Q29 2 29 8V17Q29 23 23 23H13L4 29V22Q2 21 2 17Z"/></g>
+ <g id="folder" fill="#aacac4" stroke="#4d7d77" stroke-width="2.8" stroke-linejoin="round"><path d="M2 3H13L18 8H34V29H2Z"/><path d="M2 13H34"/></g>
+ <g id="row"><use href="#message"/><rect x="46" y="8" width="126" height="13" rx="6" class="muted"/></g>
+ <g id="clock" fill="none" stroke="#769592" stroke-width="3.5" stroke-linecap="round"><circle r="16"/><path d="M0 -9V0L7 5"/></g>
 </defs>
 <g id="night"/>
-<rect class="canvas" width="960" height="540"/>
-<path fill="url(#wash)" opacity=".65" d="M0 466Q216 198 544 296T960 45v495H0z"/>
-<path fill="none" stroke="white" opacity=".67" stroke-width="2" d="M0 467Q216 199 544 297T960 46"/>
-<g filter="url(#shade)">
- <rect class="sheet" x="120" y="60" width="408" height="420" rx="34" opacity=".89"/>
- <g transform="translate(158 111)" fill="#758bad"><rect width="32" height="28" rx="6" fill="none" stroke="#758bad" stroke-width="3"/><rect x="5" y="5" width="8" height="18" rx="2"/></g>
- <text class="label" x="209" y="136" font-size="30" font-weight="650">工作空间</text>
- <path class="line" d="M158 168h326v2H158z"/>
- <use href="#folder" x="159" y="201" color="#5078c1"/>
- <text x="208" y="226" class="label" font-size="27" font-weight="580">codex-omni</text>
- <path d="M176 247v119" stroke="#c0ccdc" stroke-width="2"/>
- <rect x="197" y="251" width="278" height="58" rx="15" fill="#dce9ff"/>
- <path d="M200 265v30" stroke="#4571c7" stroke-width="6" stroke-linecap="round"/>
- <text x="225" y="290" fill="#295396" font-size="26">界面设计稿</text>
- <text class="muted" x="225" y="356" font-size="26">项目文档</text>
- <use href="#folder" x="159" y="398" color="#869abc"/>
- <text class="muted" x="208" y="423" font-size="27">omni-studio</text>
+<rect width="960" height="540" class="bg"/>
+<path d="M0 432Q150 303 368 386T960 148V540H0Z" fill="#ffffff" opacity=".34"/>
+<g filter="url(#shadow)">
+ <rect x="54" y="98" width="265" height="345" rx="30" class="panel"/>
+ <text class="text" x="81" y="160">项目岛</text>
+ <circle cx="235" cy="170" r="32" fill="#ebce9a"/>
+ <path d="M55 252L111 222L127 228L197 193L221 205L304 160V290H55Z" fill="#80aaa2" opacity=".35"/>
+ <path d="M55 264L144 241L190 250L290 195V290H55Z" fill="#6c9692" opacity=".54"/>
+ <rect x="75" y="249" width="196" height="62" rx="18" class="panel"/>
+ <g transform="translate(88 261)"><rect width="38" height="38" rx="11" class="ink"/><rect x="55" width="38" height="38" rx="11" fill="#d4b888"/><rect x="110" width="38" height="38" rx="11" fill="#aeb7d7"/></g>
+ <use href="#row" x="83" y="336"/><use href="#row" x="83" y="384"/>
 </g>
-<g filter="url(#shade)">
- <rect class="sheet" x="485" y="111" width="357" height="325" rx="32"/>
- <g transform="translate(520 151)">
-  <circle cx="18" cy="15" r="18" fill="#e9ebf4"/><circle cx="101" cy="15" r="23" fill="none" stroke="#517acb" stroke-width="3"/>
-  <circle cx="101" cy="15" r="18" fill="#a6c8ff"/><path d="m93 16 6 6 10-14" stroke="#294d9f" stroke-width="4" fill="none"/>
-  <circle cx="184" cy="15" r="18" fill="#a5dfcc"/><circle cx="267" cy="15" r="18" fill="#ffd7a8"/>
+<g filter="url(#shadow)">
+ <rect class="panel" x="636" y="98" width="270" height="345" rx="30"/>
+ <text class="text" x="712" y="160">时间流</text><use href="#clock" x="861" y="148"/>
+ <g transform="translate(712 189)">
+  <rect width="50" height="56" rx="13" fill="#caeadd"/><path d="M8 28h9l6-14 6 26 5-12h8" fill="none" stroke="#3e8772" stroke-width="3"/>
+  <rect x="58" width="50" height="56" rx="13" fill="#d9e5f6"/><g fill="none" stroke="#5875a3" stroke-width="3"><rect x="70" y="17" width="26" height="22" rx="3"/><path d="M70 20l13 10 13-10"/></g>
+  <rect x="116" width="50" height="56" rx="13" fill="#f8e7cb"/><path d="M141 12l5 10 12 2-9 8 3 11-11-6-11 6 3-11-9-8 12-2z" fill="#d79d49"/>
  </g>
- <g font-size="23" class="label"><text x="517" y="246">透明度</text><text x="517" y="312">毛玻璃</text><text x="517" y="378">圆角</text></g>
- <path stroke="#acbdd9" stroke-width="7" stroke-linecap="round" d="M616 237h180m-180 66h180m-180 66h180"/>
- <path stroke="#4d75c5" stroke-width="7" stroke-linecap="round" d="M616 237h60m-60 66h127m-127 66h91"/>
- <use href="#dot" x="676" y="237"/><use href="#dot" x="743" y="303"/><use href="#dot" x="707" y="369"/>
+ <use href="#row" x="708" y="279"/><use href="#row" x="708" y="331"/><use href="#row" x="708" y="383"/>
+</g>
+<g filter="url(#shadow)">
+ <rect class="soft" x="270" y="53" width="420" height="434" rx="39"/>
+ <rect class="panel" x="354" y="63" width="326" height="414" rx="30"/>
+ <rect x="286" y="86" width="52" height="52" rx="16" fill="#375959"/>
+ <path d="M300 112H324M312 100V124" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+ <use href="#folder" x="294" y="176"/><use href="#message" x="297" y="239"/>
+ <g fill="#89a7a4"><circle cx="304" cy="303" r="6"/><circle cx="321" cy="303" r="6"/><circle cx="304" cy="320" r="6"/><circle cx="321" cy="320" r="6"/></g>
+ <use href="#clock" x="312" y="430"/>
+ <text class="text" x="389" y="132" style="font-size:37px">双栏目录</text>
+ <path d="M611 113H637M624 100V126" stroke="#769592" stroke-width="4" stroke-linecap="round"/>
+ <use href="#folder" x="389" y="177"/>
+ <text class="text" x="440" y="203" style="font-size:27px">codex-omni</text>
+ <rect x="376" y="229" width="282" height="62" rx="19" class="soft"/>
+ <use href="#message" x="402" y="245"/>
+ <text class="ink" x="448" y="269" style="font-size:25px">侧栏设计稿</text>
+ <use href="#row" x="403" y="315"/><use href="#row" x="403" y="368"/>
+ <circle cx="402" cy="442" r="7" fill="#3aae8e"/><rect x="427" y="436" width="67" height="12" rx="6" class="muted"/>
 </g>
 </svg>

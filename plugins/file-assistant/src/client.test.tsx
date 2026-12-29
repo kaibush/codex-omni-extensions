@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
-import plugin, { ancestors, childrenOf, exampleSource, orderProjects, parentPath, previewText } from "./client";
+import plugin, { ancestors, childrenOf, companionPath, exampleSource, localFolder, orderProjects, parentPath, previewText, resolvePath, tableRows } from "./client";
 
 const manifest = OmniPluginManifestSchema.parse(JSON.parse(
   readFileSync(new URL("../manifest.json", import.meta.url), "utf8")
@@ -97,4 +97,37 @@ it("tracks the current project, never navigates or writes and cleans up on disab
     await scope.dispose();
     vi.useRealTimers();
   }
+});
+
+it("accepts relative and full paths inside the selected project", () => {
+  expect(resolvePath("/docs/界面/index.html", "/docs/")).toBe("界面/index.html");
+  expect(resolvePath("C:\\work\\ui\\page.html", "C:\\work")).toBe("ui/page.html");
+  expect(resolvePath("../styles.css", "/app", "src/view")).toBe("src/styles.css");
+  expect(resolvePath("/app", "/app")).toBe("");
+  for (const path of ["../other", "/app2/page", "/app/../other", "/app/file\n"]) {
+    expect(() => resolvePath(path, "/app")).toThrow();
+  }
+});
+
+it("resolves local HTML assets from the referring file", () => {
+  expect(companionPath("docs/a.html", "../lib/main.js?v=1")).toBe("lib/main.js");
+  expect(companionPath("docs/a.css", "./星%20云.svg#sun")).toBe("docs/星 云.svg");
+  for (const ref of ["../../main.js", "https://example.com/x", "//example.com/x", "/elsewhere", "#icon"]) {
+    expect(companionPath("docs/a.html", ref)).toBeUndefined();
+  }
+});
+
+it("keeps a user-selected directory separate from project services", async () => {
+  const file = new File(["# Guide"], "guide.md");
+  Object.defineProperty(file, "webkitRelativePath", { value: "My Folder/docs/guide.md" });
+  const { project, source } = localFolder([file]);
+  expect(project.name).toBe("My Folder");
+  expect(await source.listDirectory(project.id)).toEqual([{ name: "docs", path: "docs", isDir: true }]);
+  expect((await source.readFile(project.id, "docs/guide.md")).content).toBe("# Guide");
+  await expect(source.readFile(project.id, "guide.md")).rejects.toThrow();
+});
+
+it("keeps quoted separators and multi-line text in table previews", () => {
+  expect(tableRows('x,y\r\n"one,two","a""b\nc"\n', ",")).toEqual([["x", "y"], ["one,two", 'a"b\nc']]);
+  expect(tableRows("a\tb\t", "\t")).toEqual([["a", "b", ""]]);
 });

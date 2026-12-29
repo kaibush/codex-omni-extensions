@@ -3,7 +3,7 @@
   "id": "official.theme.sakura-tram",
   "name": "春樱电车",
   "enName": "Sakura Tram",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "theme",
   "author": "Omni Core Team",
   "description": "薄荷色电车驶过海湾石桥，樱花落在水面。夜幕降临，车窗一扇扇亮起。",
@@ -25,6 +25,7 @@
         "chatStyle": "magazine",
         "headerPreset": "adaptive",
         "scene": "none",
+        "customCss": "html[data-ui-theme=\"sakura-tram\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]) .live-workbench-panel { background: linear-gradient(155deg, color-mix(in srgb, var(--card) 84%, transparent), color-mix(in srgb, var(--card) 69%, transparent)), color-mix(in srgb, var(--live-accent) 3%, transparent); box-shadow: inset 0 1px 0 #ffffff38, 0 10px 34px -22px #14253c45; } @media not (prefers-reduced-transparency: reduce) { html[data-ui-theme=\"sakura-tram\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]):not([data-omni-perf-tier=\"eco\"]) .live-workbench-panel { -webkit-backdrop-filter: blur(18px) saturate(135%) !important; backdrop-filter: blur(18px) saturate(135%) !important; } }",
         "layoutConfig": {
           "canvasBgMedia": "asset://illustrations/sakura-tram.svg",
           "canvasBgMediaKind": "image",
@@ -33,9 +34,9 @@
           "canvasBgMediaBlur": "none",
           "sidebarSurface": "glass",
           "headerSurface": "flat",
-          "workbenchSurface": "floating",
+          "workbenchSurface": "glass",
           "chatWidth": "standard",
-          "execRailStyle": "minimal",
+          "execRailStyle": "soft-chip",
           "composerStyle": "floating"
         },
         "description": "光时六境 · 第三境。春樱垂枝轻覆晴空，复古双节电车驶过海湾拱桥，花瓣随微风飘落；夜幕降临时灯笼点亮夜樱与暖金车窗。",

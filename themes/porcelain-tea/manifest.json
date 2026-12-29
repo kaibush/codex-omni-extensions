@@ -3,7 +3,7 @@
   "id": "official.theme.porcelain-tea",
   "name": "白瓷茶歇",
   "enName": "Porcelain Tea",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "kind": "theme",
   "author": "Omni Core Team",
   "description": "瓷杯映着窗光，叶影轻晃，茶汽缓缓散开。",
@@ -33,6 +33,7 @@
         "chatStyle": "editorial",
         "headerPreset": "minimal",
         "scene": "none",
+        "customCss": "html[data-ui-theme=\"porcelain-tea\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]) .live-workbench-panel { background: linear-gradient(155deg, color-mix(in srgb, var(--card) 84%, transparent), color-mix(in srgb, var(--card) 69%, transparent)), color-mix(in srgb, var(--live-accent) 3%, transparent); box-shadow: inset 0 1px 0 #ffffff38, 0 10px 34px -22px #14253c45; } @media not (prefers-reduced-transparency: reduce) { html[data-ui-theme=\"porcelain-tea\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]):not([data-omni-perf-tier=\"eco\"]) .live-workbench-panel { -webkit-backdrop-filter: blur(18px) saturate(135%) !important; backdrop-filter: blur(18px) saturate(135%) !important; } }",
         "layoutConfig": {
           "canvasBgMedia": "asset://illustrations/porcelain-tea.svg",
           "canvasBgMediaKind": "image",
@@ -41,9 +42,9 @@
           "canvasBgMediaBlur": "none",
           "sidebarSurface": "glass",
           "headerSurface": "minimal",
-          "workbenchSurface": "docked",
+          "workbenchSurface": "glass",
           "chatWidth": "standard",
-          "execRailStyle": "minimal",
+          "execRailStyle": "soft-chip",
           "composerStyle": "floating"
         },
         "description": "瓷杯映着窗光，叶影轻晃，茶汽缓缓散开。",
