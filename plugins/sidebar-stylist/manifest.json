@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 3,
+  "id": "official.sidebar-stylist",
+  "name": "侧栏美化大师",
+  "enName": "Sidebar Stylist",
+  "version": "1.0.0",
+  "kind": "ui-region",
+  "author": "Omni Core Team",
+  "description": "用瓷白、雾蓝、青竹、暖杏四套预设装饰原生侧栏。点悬浮调色盘或按 Mod+Shift+L，实时调整透明度、毛玻璃、圆角、字体、行距、高亮与分隔线。可对比原貌、恢复默认，无需读取会话或文件。",
+  "engines": { "codexOmni": ">=0.1.22" },
+  "activationEvents": ["onStartup"],
+  "inject": ["omni.theme"],
+  "optionalInject": ["omni.storage"],
+  "permissions": ["ui:theme", "ui:regions:wrap", "ui:workbench", "storage:kv"],
+  "entrypoints": { "client": "dist/client.mjs" },
+  "contributes": {
+    "regions": [
+      { "region": "shell.sidebar", "mode": "wrap", "description": "装饰原生侧栏" },
+      { "region": "shell.overlays", "mode": "wrap", "description": "悬浮调色盘" }
+    ],
+    "commands": [
+      { "command": "sidebar-stylist.toggle", "title": "侧栏美化大师", "keybinding": "Mod+Shift+L", "slash": "/sidebar-style" }
+    ]
+  },
+  "marketplace": {
+    "category": "layout-sidebar",
+    "tags": ["侧栏", "毛玻璃", "字体", "高亮", "透明度"],
+    "screenshots": [],
+    "coverAsset": "asset://illustrations/cover.svg",
+    "previewPreset": "sidebar-focus"
+  }
+}

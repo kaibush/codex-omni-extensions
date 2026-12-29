@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540">
+<style>
+.canvas{fill:url(#paper)}.sheet{fill:#fff;stroke:#fefefe}.label{fill:#263345}.muted{fill:#53647f}.line{fill:#e6eaf1}
+#night:target~.canvas{fill:#17223a}#night:target~g .sheet{fill:#242f45;stroke:#445472}#night:target~g .label{fill:#f0f6ff}#night:target~g .muted{fill:#d7e7ff}#night:target~g .line{fill:#414e68}
+text{font-family:system-ui,sans-serif}
+</style>
+<defs>
+ <linearGradient id="paper" x2="1" y2=".7"><stop stop-color="#f4f7ff"/><stop offset=".61" stop-color="#d5e5fa"/><stop offset="1" stop-color="#c8dfed"/></linearGradient>
+ <linearGradient id="wash" x2=".95" y2=".32"><stop stop-color="#a8bff8"/><stop offset="1" stop-color="#d7fff0"/></linearGradient>
+ <filter id="shade" x="-40%" y="-40%" width="180%" height="200%"><feDropShadow dy="13" stdDeviation="20" flood-color="#213d72" flood-opacity=".16"/></filter>
+ <g id="folder" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"><path d="M1 3h10l5 5h14v18H1z"/><path d="M2 12h28"/></g>
+ <g id="dot" fill="white" stroke="#4d75c5" stroke-width="5"><circle r="12"/></g>
+</defs>
+<g id="night"/>
+<rect class="canvas" width="960" height="540"/>
+<path fill="url(#wash)" opacity=".65" d="M0 466Q216 198 544 296T960 45v495H0z"/>
+<path fill="none" stroke="white" opacity=".67" stroke-width="2" d="M0 467Q216 199 544 297T960 46"/>
+<g filter="url(#shade)">
+ <rect class="sheet" x="120" y="60" width="408" height="420" rx="34" opacity=".89"/>
+ <g transform="translate(158 111)" fill="#758bad"><rect width="32" height="28" rx="6" fill="none" stroke="#758bad" stroke-width="3"/><rect x="5" y="5" width="8" height="18" rx="2"/></g>
+ <text class="label" x="209" y="136" font-size="30" font-weight="650">工作空间</text>
+ <path class="line" d="M158 168h326v2H158z"/>
+ <use href="#folder" x="159" y="201" color="#5078c1"/>
+ <text x="208" y="226" class="label" font-size="27" font-weight="580">codex-omni</text>
+ <path d="M176 247v119" stroke="#c0ccdc" stroke-width="2"/>
+ <rect x="197" y="251" width="278" height="58" rx="15" fill="#dce9ff"/>
+ <path d="M200 265v30" stroke="#4571c7" stroke-width="6" stroke-linecap="round"/>
+ <text x="225" y="290" fill="#295396" font-size="26">界面设计稿</text>
+ <text class="muted" x="225" y="356" font-size="26">项目文档</text>
+ <use href="#folder" x="159" y="398" color="#869abc"/>
+ <text class="muted" x="208" y="423" font-size="27">omni-studio</text>
+</g>
+<g filter="url(#shade)">
+ <rect class="sheet" x="485" y="111" width="357" height="325" rx="32"/>
+ <g transform="translate(520 151)">
+  <circle cx="18" cy="15" r="18" fill="#e9ebf4"/><circle cx="101" cy="15" r="23" fill="none" stroke="#517acb" stroke-width="3"/>
+  <circle cx="101" cy="15" r="18" fill="#a6c8ff"/><path d="m93 16 6 6 10-14" stroke="#294d9f" stroke-width="4" fill="none"/>
+  <circle cx="184" cy="15" r="18" fill="#a5dfcc"/><circle cx="267" cy="15" r="18" fill="#ffd7a8"/>
+ </g>
+ <g font-size="23" class="label"><text x="517" y="246">透明度</text><text x="517" y="312">毛玻璃</text><text x="517" y="378">圆角</text></g>
+ <path stroke="#acbdd9" stroke-width="7" stroke-linecap="round" d="M616 237h180m-180 66h180m-180 66h180"/>
+ <path stroke="#4d75c5" stroke-width="7" stroke-linecap="round" d="M616 237h60m-60 66h127m-127 66h91"/>
+ <use href="#dot" x="676" y="237"/><use href="#dot" x="743" y="303"/><use href="#dot" x="707" y="369"/>
+</g>
+</svg>
