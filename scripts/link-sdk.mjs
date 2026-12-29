@@ -74,7 +74,7 @@ function resolveStudioRoot() {
     );
     execFileSync(
       "git",
-      ["-C", cachedRoot, "sparse-checkout", "set", "packages/plugin-sdk", "packages/packager", "tsconfig.base.json"],
+      ["-C", cachedRoot, "sparse-checkout", "set", "packages/plugin-sdk", "packages/packager"],
       { stdio: "inherit" }
     );
   }

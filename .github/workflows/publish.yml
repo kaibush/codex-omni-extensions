@@ -23,7 +23,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 0
 
       - uses: pnpm/action-setup@v4
         with:
@@ -57,17 +57,27 @@ jobs:
           path: dist-packages/
 
       - name: Hot-publish changed extensions to Studio Marketplace
-        if: ${{ !inputs.dry_run && secrets.OMNI_STUDIO_REGISTRY_URL != '' && secrets.OMNI_STUDIO_PUBLISH_TOKEN != '' }}
+        if: ${{ !inputs.dry_run }}
         env:
           OMNI_STUDIO_REGISTRY_URL: ${{ secrets.OMNI_STUDIO_REGISTRY_URL }}
           OMNI_STUDIO_PUBLISH_TOKEN: ${{ secrets.OMNI_STUDIO_PUBLISH_TOKEN }}
+          TARGET: ${{ inputs.target }}
+          EVENT_NAME: ${{ github.event_name }}
+          BEFORE_SHA: ${{ github.event.before }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            if [ -n "${{ inputs.target }}" ]; then
-              pnpm ext:publish "${{ inputs.target }}"
+          if [ -z "$OMNI_STUDIO_REGISTRY_URL" ] || [ -z "$OMNI_STUDIO_PUBLISH_TOKEN" ]; then
+            echo "Studio publish secrets are not configured; skipping hot-publish."
+            exit 0
+          fi
+
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            if [ -n "$TARGET" ]; then
+              pnpm ext:publish "$TARGET"
             else
               pnpm ext:publish
             fi
+          elif [ -z "$BEFORE_SHA" ] || [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "${BEFORE_SHA}^{commit}" 2>/dev/null; then
+            pnpm ext:publish
           else
-            pnpm ext:publish --changed HEAD~1
+            pnpm ext:publish --changed "$BEFORE_SHA"
           fi
