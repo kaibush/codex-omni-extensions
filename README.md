@@ -9,6 +9,9 @@
 ```text
 codex-omni-extensions/
 ├── themes/                         # 主题包（每个子目录独立对应一个 .omni-pkg）
+│   ├── porcelain-tea/              # 白瓷茶歇（纯白瓷碟、窗影与茶汽）
+│   ├── crane-mist/                 # 云岫归鹤（雾白山林与滑翔的丹顶鹤）
+│   ├── silver-silk/                # 银绢流光（银白细绢与浮动珠光）
 │   ├── citrus-veranda/             # 澄橘晴廊（地中海明暖橘光 + 斑驳橄榄摇影 / 暮色铁艺灯笼）
 │   ├── prism-atelier/              # 流光画室（琉璃棱镜色散 + WebGL 着色器 + 五章交互光影巡展）
 │   ├── sakura-tram/                # 春樱电车（晴空樱瓣 + 跨河电车穿梭 / 夜樱灯火）

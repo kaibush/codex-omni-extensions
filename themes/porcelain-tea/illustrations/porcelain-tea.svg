@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+  <title>白瓷茶歇</title>
+  <desc>窗影落在白瓷上，浅茶映出窗格，杯沿升起两缕茶汽。</desc>
+  <style>
+    .room {
+      --paper:#fff; --lit:#fff; --satin:#f8f7f4; --edge:#d6d3cc; --shade:#999792;
+      --shadow:#554d44; --china:#efeeeb; --gold:#bd9c70; --tea:#c19456; --water:#f8e7c5;
+      --steam:#ac9a82; --leaf:#7e8079;
+    }
+    #night:target ~ .room, #night-live:target ~ .room {
+      --paper:#1b1918; --lit:#989189; --satin:#504d49; --edge:#403d3a; --shade:#211f1e;
+      --shadow:#000; --china:#312f2f; --gold:#b49872; --tea:#704b30; --water:#cca673;
+      --steam:#fff2e6; --leaf:#080604;
+    }
+    .still-life { transform:translate(1180px,595px) }
+    .canopy { transform-origin:1580px 90px }
+    .wisp { opacity:.4; transform-origin:0 -120px }
+    @keyframes steep {
+      0% { opacity:0; transform:translate(8px,42px) scale(.7,.76) }
+      35% { opacity:.54 }
+      78% { opacity:.18 }
+      100% { opacity:0; transform:translate(-26px,-52px) scale(1.16,1.18) }
+    }
+    @keyframes breathe { to { transform:rotate(-2.2deg) translateY(9px) } }
+    @media (prefers-reduced-motion:no-preference) {
+      #live:target ~ .room .wisp, #night-live:target ~ .room .wisp { animation:steep 7s ease-in-out -2s infinite }
+      #live:target ~ .room .second, #night-live:target ~ .room .second { animation-delay:-5.5s }
+      #live:target ~ .room .canopy, #night-live:target ~ .room .canopy { animation:breathe 11s ease-in-out infinite alternate }
+    }
+    @media (min-aspect-ratio:2/1) { .still-life { transform:translate(1160px,488px) scale(.74) } }
+    @media (min-aspect-ratio:7/2) { .still-life { transform:translate(1150px,475px) scale(.61) } }
+    @media (max-width:480px) and (min-aspect-ratio:6/5) { .still-life { transform:translate(915px,551px) scale(1.19) } }
+    @media (max-aspect-ratio:6/5) {
+      .still-life { transform:translate(1020px,615px) scale(.81) }
+      .branch { transform:translateX(-270px) }
+    }
+    /* Narrow covers leave the lower part of the image free for buttons. */
+    @media (min-aspect-ratio:4/5) and (max-aspect-ratio:3/2) and (min-height:260px) and (max-height:400px) {
+      .still-life { transform:translate(1090px,225px) scale(.48) }
+    }
+    @media (min-aspect-ratio:4/5) and (max-aspect-ratio:24/25) and (min-height:260px) and (max-height:400px) {
+      .still-life { transform:translate(1095px,213px) scale(.34) }
+    }
+    @media (min-height:450px) and (min-aspect-ratio:6/5) and (max-aspect-ratio:2/1) {
+      .still-life { transform:translate(987px,650px) scale(.62) }
+    }
+    @media (max-aspect-ratio:4/5) {
+      .still-life { transform:translate(906px,733px) scale(.408); opacity:.8 }
+    }
+    @media (max-aspect-ratio:3/5) { .branch { transform:translateX(-430px) } }
+    @media (max-aspect-ratio:1/2) { .still-life { transform:translate(860px,728px) scale(.38) } }
+  </style>
+  <g id="day"/><g id="live"/><g id="night"/><g id="night-live"/>
+  <!-- The outer viewport follows the image box even when the host uses object-fit:cover. -->
+  <svg class="room" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <filter id="soft" x="-40%" y="-70%" width="180%" height="240%"><feGaussianBlur stdDeviation="17"/></filter>
+      <filter id="haze" x="-100%" y="-60%" width="300%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+      <radialGradient id="base">
+        <stop stop-color="var(--shadow)" stop-opacity=".36"/><stop offset=".72" stop-color="var(--shadow)" stop-opacity=".23"/>
+        <stop offset="1" stop-color="var(--shadow)" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="glaze" x1="0" y1=".25" x2=".94" y2=".75">
+        <stop stop-color="var(--lit)"/><stop offset=".26" stop-color="var(--satin)"/>
+        <stop offset=".51" stop-color="var(--china)"/><stop offset=".82" stop-color="var(--edge)"/>
+        <stop offset="1" stop-color="var(--satin)"/>
+      </linearGradient>
+      <radialGradient id="plate" fx=".29" fy=".34" r=".54">
+        <stop stop-color="var(--satin)"/><stop offset=".59" stop-color="var(--edge)"/>
+        <stop offset=".74" stop-color="var(--china)"/><stop offset=".92" stop-color="var(--satin)"/>
+        <stop offset="1" stop-color="var(--edge)"/>
+      </radialGradient>
+      <linearGradient id="body" x1="0" x2=".95" y1=".23" y2=".5">
+        <stop stop-color="var(--edge)"/><stop offset=".1" stop-color="var(--satin)"/>
+        <stop offset=".25" stop-color="var(--lit)"/><stop offset=".49" stop-color="var(--china)"/>
+        <stop offset=".78" stop-color="var(--shade)"/><stop offset=".96" stop-color="var(--edge)"/>
+        <stop offset="1" stop-color="var(--satin)"/>
+      </linearGradient>
+      <linearGradient id="well" x2=".77" y2=".35">
+        <stop stop-color="var(--shade)"/><stop offset=".56" stop-color="var(--china)"/>
+        <stop offset="1" stop-color="var(--lit)"/>
+      </linearGradient>
+      <radialGradient id="liquor" cx=".68" cy=".73" r=".76">
+        <stop stop-color="var(--water)"/><stop offset=".68" stop-color="var(--tea)"/>
+        <stop offset="1" stop-color="var(--shadow)"/>
+      </radialGradient>
+      <path id="leaf" d="M0 0 Q42 -60 141 -39 Q75 6 0 0"/>
+      <g id="olive" fill="var(--leaf)">
+        <path d="M0 0 Q130 104 470 130 Q166 117 0 6"/>
+        <use xlink:href="#leaf" transform="translate(79 47) rotate(53) scale(1.3 1)"/>
+        <use xlink:href="#leaf" transform="translate(102 55) rotate(6) scale(1.4 1)"/>
+        <use xlink:href="#leaf" transform="translate(172 80) rotate(47) scale(1.2 1)"/>
+        <use xlink:href="#leaf" transform="translate(221 95) rotate(-5)"/>
+        <use xlink:href="#leaf" transform="translate(277 105) rotate(42)"/>
+        <use xlink:href="#leaf" transform="translate(331 114) rotate(-6) scale(.95)"/>
+        <use xlink:href="#leaf" transform="translate(390 123) rotate(25) scale(.93)"/>
+      </g>
+      <path id="ear" d="M179 -88 C316 -145 268 11 172 21 Q144 25 140 42"/>
+      <clipPath id="rim"><ellipse cy="-111" rx="185" ry="96"/></clipPath>
+      <g id="bud">
+        <ellipse fill="url(#base)" cx="17" cy="6" rx="34" ry="14"/>
+        <path fill="url(#glaze)" stroke="var(--edge)" d="M-16 4 Q-40 -23 -3 -10 Q14 -17 36 -4 Q12 16 -16 4"/>
+        <path fill="var(--lit)" d="M-12 3 Q6 -9 35 -4 Q4 -6 -12 3"/>
+      </g>
+    </defs>
+    <rect width="1600" height="1000" fill="var(--paper)"/>
+    <g opacity=".068" filter="url(#soft)" fill="var(--leaf)" transform="rotate(-35 1000 400)">
+      <rect x="0" y="798" width="2100" height="140"/><rect x="450" y="1056" width="1620" height="32"/>
+      <rect x="1320" y="-150" width="72" height="1280"/>
+    </g>
+    <g class="branch">
+      <g class="canopy" opacity=".17" filter="url(#soft)">
+        <use xlink:href="#olive" transform="translate(1680 12) rotate(135) scale(1.6)"/>
+        <use xlink:href="#olive" transform="translate(1540 -26) rotate(93) scale(1.1)"/>
+        <use xlink:href="#olive" transform="translate(1384 -12) rotate(168) scale(1.25)"/>
+      </g>
+      <use xlink:href="#olive" opacity=".10" filter="url(#haze)" transform="translate(1720 251) rotate(133) scale(1.02)"/>
+    </g>
+    <g transform="translate(-70 924) rotate(-43)" opacity=".09" filter="url(#soft)"><use xlink:href="#olive"/></g>
+    <g class="still-life">
+      <ellipse cx="110" cy="148" rx="435" ry="200" fill="url(#base)"/>
+      <ellipse cx="32" cy="117" rx="305" ry="153" fill="var(--shadow)" opacity=".28" filter="url(#soft)"/>
+      <ellipse cy="83" rx="321" ry="166" fill="url(#body)"/>
+      <ellipse cy="72" rx="322" ry="165" fill="url(#glaze)" stroke="var(--edge)" stroke-width="2"/>
+      <ellipse cy="73" rx="310" ry="158" fill="url(#plate)" stroke="var(--lit)" stroke-width="5"/>
+      <ellipse cy="72" rx="293" ry="148" fill="none" stroke="var(--gold)" stroke-width="1.8" opacity=".75"/>
+      <ellipse cy="80" rx="165" ry="77" fill="none" stroke="var(--lit)" stroke-width="6"/>
+      <ellipse cx="66" cy="99" rx="208" ry="89" fill="url(#base)" transform="rotate(7 66 99)"/>
+      <ellipse cx="14" cy="83" rx="122" ry="54" fill="var(--shadow)" opacity=".50" filter="url(#haze)"/>
+      <g fill="none" stroke-linecap="round">
+        <use xlink:href="#ear" stroke="var(--shade)" stroke-width="36"/>
+        <use xlink:href="#ear" stroke="url(#glaze)" stroke-width="31" y="-3"/>
+        <use xlink:href="#ear" stroke="var(--lit)" stroke-width="8" y="-11"/>
+        <use xlink:href="#ear" stroke="var(--gold)" stroke-width="2.5" y="-7"/>
+      </g>
+      <ellipse cy="71" rx="100" ry="46" fill="url(#body)" stroke="var(--shade)" stroke-width="1.8"/>
+      <path d="M-195 -111 C-193 21 -135 109 0 109 S193 21 195 -111Z" fill="url(#body)" stroke="var(--edge)" stroke-width="1.5"/>
+      <path d="M-187 -60 C-140 60 110 82 185 -56 C113 70 -126 50 -187 -60" fill="var(--lit)" opacity=".6"/>
+      <path d="M-194 -89 C-169 31 172 31 194 -89" stroke="var(--gold)" stroke-width="2" fill="none"/>
+      <path d="M-136 -21 Q-117 49 -72 84 Q-109 41 -113 -12" fill="var(--lit)" opacity=".65"/>
+      <ellipse cy="-111" rx="195" ry="104" fill="var(--satin)" stroke="var(--gold)" stroke-width="2.5"/>
+      <ellipse cy="-111" rx="185" ry="96" fill="url(#well)"/>
+      <g clip-path="url(#rim)">
+        <ellipse cy="-72" rx="179" ry="89" fill="url(#liquor)" stroke="var(--water)" stroke-width="3"/>
+        <path d="M-155 -113 Q-118 -148 -33 -155 M70 -144 Q139 -132 164 -91" fill="none" stroke="var(--lit)" stroke-width="3" opacity=".84"/>
+        <path fill="var(--lit)" opacity=".56" d="M-142 -90 L-76 -117 L-43 -90 L-114 -65 Z M-67 -120 L-39 -131 L-7 -104 L-36 -93 Z M-110 -60 L-39 -84 L-26 -72 L-96 -50Z"/>
+        <g stroke="var(--water)" stroke-width="2" fill="none"><circle cx="128" cy="-105" r="5"/><circle cx="140" cy="-100" r="3"/><circle cx="132" cy="-94" r="2"/></g>
+      </g>
+      <g fill="none" stroke="var(--steam)" stroke-linecap="round" filter="url(#haze)">
+        <path class="wisp" d="M-22 -114 C-99 -226 66 -226 -22 -333 Q-57 -375 -29 -427" stroke-width="10"/>
+        <path class="wisp second" d="M32 -103 C-22 -173 116 -222 50 -306 Q33 -342 54 -368" stroke-width="7"/>
+      </g>
+      <use xlink:href="#bud" transform="translate(-381 168) rotate(-18)"/>
+      <use xlink:href="#bud" transform="translate(-326 224) rotate(23) scale(.75)"/>
+      <use xlink:href="#bud" transform="translate(226 -203) rotate(-32) scale(.84)"/>
+    </g>
+  </svg>
+</svg>

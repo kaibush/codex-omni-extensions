@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.silver-silk",
+  "name": "银绢流光",
+  "enName": "Silver Silk",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "珍珠在薄绢上浮动，微光沿银丝滑过。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "themes": [
+      {
+        "id": "silver-silk",
+        "name": "银绢流光",
+        "enName": "Silver Silk",
+        "category": "minimal",
+        "badge": "银绢",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "minimal",
+        "scene": "none",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/silver-silk.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "balanced",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "glass",
+          "headerSurface": "minimal",
+          "workbenchSurface": "docked",
+          "chatWidth": "standard",
+          "execRailStyle": "minimal",
+          "composerStyle": "floating"
+        },
+        "description": "珍珠在薄绢上浮动，微光沿银丝滑过。",
+        "layoutHint": "通透左栏 · 留白排版",
+        "liveFxLabel": "丝光与浮珠",
+        "themeColorLight": "#ffffff",
+        "themeColorDark": "#171920",
+        "preview": {
+          "canvas": "#ffffff",
+          "surface": "rgba(255,255,255,0.52)",
+          "sidebar": "rgba(255,255,255,0.42)",
+          "accent": "#4b536b",
+          "accentSoft": "rgba(75,83,107,0.09)",
+          "text": "#232633",
+          "border": "rgba(35,38,51,0.15)",
+          "isDarkBias": false
+        },
+        "tokens": {
+          "light": {
+            "--background": "#ffffff",
+            "--foreground": "#232633",
+            "--card": "rgba(255,255,255,0.7)",
+            "--card-foreground": "#232633",
+            "--popover": "#ffffff",
+            "--popover-foreground": "#232633",
+            "--primary": "#4b536b",
+            "--primary-foreground": "#ffffff",
+            "--secondary": "rgba(75,83,107,0.08)",
+            "--secondary-foreground": "#232633",
+            "--muted": "rgba(75,83,107,0.07)",
+            "--muted-foreground": "rgba(35,38,51,0.77)",
+            "--accent": "rgba(75,83,107,0.12)",
+            "--accent-foreground": "#232633",
+            "--border": "rgba(35,38,51,0.15)",
+            "--input": "rgba(35,38,51,0.23)",
+            "--ring": "#4b536b",
+            "--sidebar": "rgba(255,255,255,0.42)",
+            "--sidebar-foreground": "#232633",
+            "--sidebar-accent": "rgba(75,83,107,0.12)",
+            "--sidebar-accent-foreground": "#232633",
+            "--sidebar-border": "rgba(35,38,51,0.12)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(255,255,255,0.52)",
+            "--studio-user-bg": "rgba(255,255,255,0.58)",
+            "--studio-user-border": "rgba(35,38,51,0.14)",
+            "--live-accent": "#4b536b",
+            "--live-accent-fg": "#ffffff",
+            "--live-accent-soft": "rgba(75,83,107,0.09)",
+            "--live-accent-border": "rgba(75,83,107,0.25)"
+          },
+          "dark": {
+            "--background": "#171920",
+            "--foreground": "#eef0fa",
+            "--card": "rgba(36,38,46,0.7)",
+            "--card-foreground": "#eef0fa",
+            "--popover": "#24262e",
+            "--popover-foreground": "#eef0fa",
+            "--primary": "#c2cce5",
+            "--primary-foreground": "#171920",
+            "--secondary": "rgba(194,204,229,0.08)",
+            "--secondary-foreground": "#eef0fa",
+            "--muted": "rgba(194,204,229,0.07)",
+            "--muted-foreground": "rgba(238,240,250,0.77)",
+            "--accent": "rgba(194,204,229,0.12)",
+            "--accent-foreground": "#eef0fa",
+            "--border": "rgba(238,240,250,0.15)",
+            "--input": "rgba(238,240,250,0.23)",
+            "--ring": "#c2cce5",
+            "--sidebar": "rgba(36,38,46,0.42)",
+            "--sidebar-foreground": "#eef0fa",
+            "--sidebar-accent": "rgba(194,204,229,0.12)",
+            "--sidebar-accent-foreground": "#eef0fa",
+            "--sidebar-border": "rgba(238,240,250,0.12)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(36,38,46,0.52)",
+            "--studio-user-bg": "rgba(36,38,46,0.58)",
+            "--studio-user-border": "rgba(238,240,250,0.14)",
+            "--live-accent": "#c2cce5",
+            "--live-accent-fg": "#171920",
+            "--live-accent-soft": "rgba(194,204,229,0.09)",
+            "--live-accent-border": "rgba(194,204,229,0.25)"
+          }
+        }
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "纯白",
+      "通透",
+      "微动画",
+      "银绢",
+      "丝光与浮珠",
+      "minimal",
+      "silver-silk"
+    ],
+    "previewPreset": "workspace-chat"
+  }
+}

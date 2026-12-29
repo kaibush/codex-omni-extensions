@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="100%" height="100%">
+  <title>银绢流光</title>
+  <desc>一束束银白细丝交错成柔软的薄绢，珍珠浮在绢面上方。</desc>
+  <style>
+    .loom {
+      --paper:#fff; --thread:#7e8ba2; --gloss:#fff; --fold:#a2b2c9; --shadow:#5c657b;
+      --rose:#f9eeea; --shell:#e4e7ef; --glow:#f4f9fc; --deep:#8893a6;
+    }
+    #night:target ~ .loom, #night-live:target ~ .loom {
+      --paper:#171920; --thread:#8f9bb7; --gloss:#babed3; --fold:#4f5d73; --shadow:#080912;
+      --rose:#928998; --shell:#404861; --glow:#67778e; --deep:#171d2c;
+    }
+    .fabric { transform-origin:1080px 550px }
+    @keyframes shimmer {
+      0% { transform:translate(-250px,55px); opacity:0 }
+      20%,68% { opacity:.76 }
+      100% { transform:translate(575px,-110px); opacity:0 }
+    }
+    @keyframes lift { to { transform:translate(10px,-17px) } }
+    @keyframes pulse { to { opacity:.35; transform:scaleX(.83) } }
+    @media (prefers-reduced-motion:no-preference) {
+      #live:target ~ .loom .pearl, #night-live:target ~ .loom .pearl { animation:lift 6.5s ease-in-out infinite alternate }
+      #live:target ~ .loom .small, #night-live:target ~ .loom .small { animation-delay:-4.2s; animation-duration:5.2s }
+      #live:target ~ .loom .light, #night-live:target ~ .loom .light { animation:shimmer 12s ease-in-out -4.5s infinite }
+      #live:target ~ .loom .shade, #night-live:target ~ .loom .shade { animation:pulse 6.5s ease-in-out infinite alternate }
+    }
+    @media (min-aspect-ratio:2/1) { .fabric { transform:translateY(36px) } }
+    @media (max-width:480px) and (min-aspect-ratio:6/5) { .fabric { transform:translate(-178px,-4px) scale(1.12) } }
+    @media (max-aspect-ratio:6/5) { .fabric { transform:translate(-123px,38px) } }
+    /* Narrow covers leave the lower part of the image free for buttons. */
+    @media (min-aspect-ratio:4/5) and (max-aspect-ratio:3/2) and (min-height:260px) and (max-height:400px) {
+      .fabric { transform:translate(-36px,153px) }
+      .pearls { transform:translate(-15px,-328px) scale(.88); transform-origin:1122px 406px }
+      .satellite, .shade { display:none }
+    }
+    @media (min-aspect-ratio:4/5) and (max-aspect-ratio:24/25) and (min-height:260px) and (max-height:400px) {
+      .pearls { transform:translate(0,-338px) scale(.68) }
+    }
+    @media (min-height:450px) and (min-aspect-ratio:6/5) and (max-aspect-ratio:2/1) {
+      .fabric { transform:translate(-113px,190px); opacity:.77 }
+    }
+    @media (max-aspect-ratio:4/5) {
+      .fabric { transform:translate(-226px,260px) scale(.79); opacity:.83 }
+    }
+  </style>
+  <g id="day"/><g id="live"/><g id="night"/><g id="night-live"/>
+  <svg class="loom" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="strand">
+        <stop stop-color="var(--thread)" stop-opacity="0"/><stop offset=".3" stop-color="var(--thread)" stop-opacity=".17"/>
+        <stop offset=".49" stop-color="var(--thread)" stop-opacity=".48"/><stop offset=".62" stop-color="var(--thread)" stop-opacity=".11"/>
+        <stop offset=".74" stop-color="var(--thread)" stop-opacity=".6"/><stop offset="1" stop-color="var(--thread)" stop-opacity=".04"/>
+      </linearGradient>
+      <linearGradient id="glint">
+        <stop stop-color="var(--gloss)" stop-opacity=".1"/><stop offset=".55" stop-color="var(--gloss)"/>
+        <stop offset="1" stop-color="var(--gloss)" stop-opacity=".2"/>
+      </linearGradient>
+      <linearGradient id="gauze">
+        <stop stop-color="var(--paper)" stop-opacity="0"/><stop offset=".33" stop-color="var(--fold)" stop-opacity=".27"/>
+        <stop offset=".46" stop-color="var(--gloss)" stop-opacity=".26"/><stop offset=".58" stop-color="var(--fold)" stop-opacity=".5"/>
+        <stop offset=".68" stop-color="var(--gloss)" stop-opacity=".9"/><stop offset=".84" stop-color="var(--thread)" stop-opacity=".48"/>
+        <stop offset="1" stop-color="var(--paper)" stop-opacity=".12"/>
+      </linearGradient>
+      <linearGradient id="fold" x1=".22" y1=".85" x2=".94" y2=".52">
+        <stop stop-color="var(--paper)" stop-opacity="0"/><stop offset=".42" stop-color="var(--gloss)"/>
+        <stop offset=".59" stop-color="var(--thread)" stop-opacity=".6"/><stop offset=".78" stop-color="var(--paper)" stop-opacity=".78"/>
+        <stop offset="1" stop-color="var(--fold)" stop-opacity=".42"/>
+      </linearGradient>
+      <radialGradient id="nacre" cx=".4" cy=".36" r=".65" fx=".29" fy=".18">
+        <stop stop-color="var(--gloss)"/><stop offset=".24" stop-color="var(--glow)"/>
+        <stop offset=".49" stop-color="var(--shell)"/><stop offset=".68" stop-color="var(--fold)"/>
+        <stop offset=".79" stop-color="var(--deep)"/><stop offset=".94" stop-color="var(--shell)"/>
+        <stop offset="1" stop-color="var(--deep)"/>
+      </radialGradient>
+      <radialGradient id="contact">
+        <stop stop-color="var(--shadow)" stop-opacity=".48"/><stop offset=".55" stop-color="var(--shadow)" stop-opacity=".19"/>
+        <stop offset="1" stop-color="var(--shadow)" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="haze">
+        <stop stop-color="var(--fold)" stop-opacity=".32"/><stop offset="1" stop-color="var(--fold)" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="burnish">
+        <stop stop-color="var(--rose)" stop-opacity=".93"/><stop offset="1" stop-color="var(--rose)" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="sheen">
+        <stop stop-color="var(--gloss)"/><stop offset="1" stop-color="var(--gloss)" stop-opacity="0"/>
+      </radialGradient>
+      <g id="bead">
+        <circle r="100" fill="url(#nacre)" stroke="var(--fold)" stroke-width=".8"/>
+        <ellipse transform="rotate(-18)" cx="-10" cy="-36" rx="92" ry="62" fill="url(#sheen)"/>
+        <ellipse transform="rotate(49)" cx="54" cy="42" rx="72" ry="28" fill="url(#burnish)"/>
+        <ellipse transform="rotate(-39)" cx="2" cy="-66" rx="24" ry="8" fill="var(--gloss)" opacity=".92"/>
+        <path d="M87 -32 Q113 31 48 79 Q102 36 87 -32" fill="var(--gloss)" opacity=".7"/>
+      </g>
+      <clipPath id="channel">
+        <path d="M-100 800 Q476 670 1068 583 C1448 742 1610 884 1820 543 L1820 351 Q1400 287 1076 515 Q671 710 -100 800Z"/>
+      </clipPath>
+    </defs>
+    <rect width="1600" height="1000" fill="var(--paper)"/>
+    <g class="fabric">
+      <ellipse cx="1270" cy="479" rx="591" ry="338" fill="url(#haze)"/>
+      <g opacity=".56">
+        <path fill="url(#gauze)" d="M-200 1030 C346 491 512 952 919 651 S1276 105 1820 101 L1820 290 C1357 511 1521 670 1078 539 S315 1060 -200 1180Z"/>
+        <g fill="none" stroke-width="1.15">
+          <path stroke="url(#glint)" d="M-200 1030 C346 491 512 952 919 651 S1276 105 1820 101"/>
+          <path stroke="url(#strand)" d="M-200 1033 C345 502 514 942 922 649 S1278 113 1820 105"/>
+          <path stroke="url(#strand)" d="M-200 1036 C345 513 517 931 925 647 S1279 121 1820 108"/>
+          <path stroke="url(#glint)" d="M-200 1039 C344 524 519 921 928 645 S1281 128 1820 112"/>
+          <path stroke="url(#strand)" d="M-200 1042 C344 535 521 910 931 642 S1282 136 1820 116"/>
+          <path stroke="url(#strand)" d="M-200 1044 C343 546 524 900 934 640 S1284 144 1820 119"/>
+          <path stroke="url(#glint)" d="M-200 1047 C342 557 526 889 937 638 S1285 152 1820 123"/>
+          <path stroke="url(#strand)" d="M-200 1050 C342 568 529 879 940 636 S1287 160 1820 126"/>
+          <path stroke="url(#strand)" d="M-200 1053 C341 579 531 868 943 634 S1288 167 1820 130"/>
+          <path stroke="url(#glint)" d="M-200 1056 C341 589 533 858 947 632 S1290 175 1820 134"/>
+          <path stroke="url(#strand)" d="M-200 1059 C340 600 536 847 950 629 S1292 183 1820 137"/>
+          <path stroke="url(#strand)" d="M-200 1062 C339 611 538 837 953 627 S1293 191 1820 141"/>
+          <path stroke="url(#glint)" d="M-200 1065 C339 622 540 826 956 625 S1295 199 1820 145"/>
+          <path stroke="url(#strand)" d="M-200 1068 C338 633 543 816 959 623 S1296 206 1820 148"/>
+          <path stroke="url(#strand)" d="M-200 1070 C338 644 545 806 962 621 S1298 214 1820 152"/>
+          <path stroke="url(#glint)" d="M-200 1073 C337 655 547 795 965 619 S1299 222 1820 156"/>
+          <path stroke="url(#strand)" d="M-200 1076 C336 666 550 785 968 617 S1301 230 1820 159"/>
+          <path stroke="url(#strand)" d="M-200 1079 C336 677 552 774 971 614 S1302 238 1820 163"/>
+          <path stroke="url(#glint)" d="M-200 1082 C335 688 555 764 974 612 S1304 246 1820 166"/>
+          <path stroke="url(#strand)" d="M-200 1085 C335 699 557 753 977 610 S1306 253 1820 170"/>
+          <path stroke="url(#strand)" d="M-200 1088 C334 710 559 743 980 608 S1307 261 1820 174"/>
+          <path stroke="url(#glint)" d="M-200 1091 C333 721 562 732 983 606 S1309 269 1820 177"/>
+          <path stroke="url(#strand)" d="M-200 1093 C333 732 564 722 986 604 S1310 277 1820 181"/>
+          <path stroke="url(#strand)" d="M-200 1096 C332 743 566 711 989 601 S1312 285 1820 185"/>
+          <path stroke="url(#glint)" d="M-200 1099 C332 754 569 701 992 599 S1313 292 1820 188"/>
+          <path stroke="url(#strand)" d="M-200 1102 C331 765 571 690 995 597 S1315 300 1820 192"/>
+          <path stroke="url(#strand)" d="M-200 1105 C330 776 574 680 998 595 S1316 308 1820 196"/>
+          <path stroke="url(#glint)" d="M-200 1108 C330 786 576 670 1002 593 S1318 316 1820 199"/>
+          <path stroke="url(#strand)" d="M-200 1111 C329 797 578 659 1005 591 S1320 324 1820 203"/>
+          <path stroke="url(#strand)" d="M-200 1114 C329 808 581 649 1008 589 S1321 331 1820 206"/>
+          <path stroke="url(#glint)" d="M-200 1117 C328 819 583 638 1011 586 S1323 339 1820 210"/>
+          <path stroke="url(#strand)" d="M-200 1119 C328 830 585 628 1014 584 S1324 347 1820 214"/>
+          <path stroke="url(#strand)" d="M-200 1122 C327 841 588 617 1017 582 S1326 355 1820 217"/>
+          <path stroke="url(#glint)" d="M-200 1125 C326 852 590 607 1020 580 S1327 363 1820 221"/>
+          <path stroke="url(#strand)" d="M-200 1128 C326 863 592 596 1023 578 S1329 370 1820 225"/>
+          <path stroke="url(#strand)" d="M-200 1131 C325 874 595 586 1026 576 S1331 378 1820 228"/>
+          <path stroke="url(#glint)" d="M-200 1134 C325 885 597 575 1029 573 S1332 386 1820 232"/>
+          <path stroke="url(#strand)" d="M-200 1137 C324 896 600 565 1032 571 S1334 394 1820 235"/>
+          <path stroke="url(#strand)" d="M-200 1140 C323 907 602 554 1035 569 S1335 402 1820 239"/>
+          <path stroke="url(#glint)" d="M-200 1142 C323 918 604 544 1038 567 S1337 410 1820 243"/>
+          <path stroke="url(#strand)" d="M-200 1145 C322 929 607 534 1041 565 S1338 417 1820 246"/>
+          <path stroke="url(#strand)" d="M-200 1148 C322 940 609 523 1044 563 S1340 425 1820 250"/>
+          <path stroke="url(#glint)" d="M-200 1151 C321 951 611 513 1047 561 S1341 433 1820 254"/>
+          <path stroke="url(#strand)" d="M-200 1154 C320 962 614 502 1050 558 S1343 441 1820 257"/>
+          <path stroke="url(#strand)" d="M-200 1157 C320 972 616 492 1054 556 S1345 449 1820 261"/>
+          <path stroke="url(#glint)" d="M-200 1160 C319 983 618 481 1057 554 S1346 456 1820 265"/>
+          <path stroke="url(#strand)" d="M-200 1163 C319 994 621 471 1060 552 S1348 464 1820 268"/>
+          <path stroke="url(#strand)" d="M-200 1166 C318 1005 623 460 1063 550 S1349 472 1820 272"/>
+          <path stroke="url(#glint)" d="M-200 1168 C317 1016 626 450 1066 548 S1351 480 1820 275"/>
+          <path stroke="url(#strand)" d="M-200 1171 C317 1027 628 439 1069 545 S1352 488 1820 279"/>
+          <path stroke="url(#strand)" d="M-200 1174 C316 1038 630 429 1072 543 S1354 495 1820 283"/>
+          <path stroke="url(#glint)" d="M-200 1177 C316 1049 633 418 1075 541 S1355 503 1820 286"/>
+          <path stroke="url(#strand)" d="M-200 1180 C315 1060 635 408 1078 539 S1357 511 1820 290"/>
+        </g>
+      </g>
+      <g opacity=".76">
+        <path fill="url(#fold)" d="M-220 849 C552 756 688 424 1068 583 S1610 884 1820 543 L1820 351 C1600 265 1398 294 1076 515 S384 1091 -220 960Z"/>
+        <g fill="none" stroke-width="1.15">
+          <path stroke="url(#glint)" d="M-220 849 C552 756 688 424 1068 583 S1610 884 1820 543"/>
+          <path stroke="url(#strand)" d="M-220 851 C549 761 689 429 1068 582 S1610 874 1820 540"/>
+          <path stroke="url(#strand)" d="M-220 852 C547 766 690 434 1068 581 S1610 865 1820 537"/>
+          <path stroke="url(#glint)" d="M-220 854 C544 772 691 439 1068 580 S1610 855 1820 534"/>
+          <path stroke="url(#strand)" d="M-220 856 C542 777 692 444 1068 579 S1609 845 1820 531"/>
+          <path stroke="url(#strand)" d="M-220 858 C539 782 693 448 1069 578 S1609 836 1820 528"/>
+          <path stroke="url(#glint)" d="M-220 859 C536 787 694 453 1069 577 S1609 826 1820 525"/>
+          <path stroke="url(#strand)" d="M-220 861 C534 793 695 458 1069 576 S1609 816 1820 522"/>
+          <path stroke="url(#strand)" d="M-220 863 C531 798 696 463 1069 574 S1609 807 1820 519"/>
+          <path stroke="url(#glint)" d="M-220 865 C528 803 697 468 1069 573 S1609 797 1820 516"/>
+          <path stroke="url(#strand)" d="M-220 866 C526 808 698 473 1069 572 S1608 787 1820 513"/>
+          <path stroke="url(#strand)" d="M-220 868 C523 814 699 478 1069 571 S1608 778 1820 510"/>
+          <path stroke="url(#glint)" d="M-220 870 C520 819 700 482 1070 570 S1608 768 1820 507"/>
+          <path stroke="url(#strand)" d="M-220 872 C518 824 701 487 1070 569 S1608 758 1820 504"/>
+          <path stroke="url(#strand)" d="M-220 873 C515 829 702 492 1070 568 S1608 749 1820 501"/>
+          <path stroke="url(#glint)" d="M-220 875 C513 835 703 497 1070 567 S1608 739 1820 498"/>
+          <path stroke="url(#strand)" d="M-220 877 C510 840 704 502 1070 566 S1608 729 1820 495"/>
+          <path stroke="url(#strand)" d="M-220 878 C507 845 706 507 1070 565 S1607 720 1820 492"/>
+          <path stroke="url(#glint)" d="M-220 880 C505 850 707 512 1070 564 S1607 710 1820 489"/>
+          <path stroke="url(#strand)" d="M-220 882 C502 855 708 517 1070 563 S1607 700 1820 486"/>
+          <path stroke="url(#strand)" d="M-220 884 C500 861 709 522 1070 562 S1607 691 1820 483"/>
+          <path stroke="url(#glint)" d="M-220 885 C497 866 710 526 1071 561 S1607 681 1820 480"/>
+          <path stroke="url(#strand)" d="M-220 887 C494 871 711 531 1071 560 S1607 671 1820 477"/>
+          <path stroke="url(#strand)" d="M-220 889 C492 876 712 536 1071 559 S1606 662 1820 474"/>
+          <path stroke="url(#glint)" d="M-220 891 C489 882 713 541 1071 558 S1606 652 1820 471"/>
+          <path stroke="url(#strand)" d="M-220 892 C486 887 714 546 1071 556 S1606 642 1820 468"/>
+          <path stroke="url(#strand)" d="M-220 894 C484 892 715 551 1071 555 S1606 633 1820 465"/>
+          <path stroke="url(#glint)" d="M-220 896 C481 897 716 556 1071 554 S1606 623 1820 462"/>
+          <path stroke="url(#strand)" d="M-220 898 C478 903 717 560 1072 553 S1606 613 1820 459"/>
+          <path stroke="url(#strand)" d="M-220 899 C476 908 718 565 1072 552 S1605 604 1820 456"/>
+          <path stroke="url(#glint)" d="M-220 901 C473 913 719 570 1072 551 S1605 594 1820 453"/>
+          <path stroke="url(#strand)" d="M-220 903 C471 918 720 575 1072 550 S1605 584 1820 450"/>
+          <path stroke="url(#strand)" d="M-220 904 C468 924 721 580 1072 549 S1605 574 1820 447"/>
+          <path stroke="url(#glint)" d="M-220 906 C465 929 722 585 1072 548 S1605 565 1820 444"/>
+          <path stroke="url(#strand)" d="M-220 908 C463 934 723 590 1072 547 S1605 555 1820 441"/>
+          <path stroke="url(#strand)" d="M-220 910 C460 939 724 595 1072 546 S1605 545 1820 438"/>
+          <path stroke="url(#glint)" d="M-220 911 C458 944 725 600 1072 545 S1604 536 1820 435"/>
+          <path stroke="url(#strand)" d="M-220 913 C455 950 726 604 1073 544 S1604 526 1820 432"/>
+          <path stroke="url(#strand)" d="M-220 915 C452 955 727 609 1073 543 S1604 516 1820 429"/>
+          <path stroke="url(#glint)" d="M-220 917 C450 960 728 614 1073 542 S1604 507 1820 426"/>
+          <path stroke="url(#strand)" d="M-220 918 C447 965 729 619 1073 540 S1604 497 1820 423"/>
+          <path stroke="url(#strand)" d="M-220 920 C444 971 730 624 1073 539 S1604 487 1820 420"/>
+          <path stroke="url(#glint)" d="M-220 922 C442 976 731 629 1073 538 S1603 478 1820 417"/>
+          <path stroke="url(#strand)" d="M-220 924 C439 981 732 634 1073 537 S1603 468 1820 414"/>
+          <path stroke="url(#strand)" d="M-220 925 C436 986 733 638 1074 536 S1603 458 1820 411"/>
+          <path stroke="url(#glint)" d="M-220 927 C434 992 734 643 1074 535 S1603 449 1820 408"/>
+          <path stroke="url(#strand)" d="M-220 929 C431 997 735 648 1074 534 S1603 439 1820 405"/>
+          <path stroke="url(#strand)" d="M-220 931 C429 1002 736 653 1074 533 S1603 429 1820 402"/>
+          <path stroke="url(#glint)" d="M-220 932 C426 1007 738 658 1074 532 S1602 420 1820 399"/>
+          <path stroke="url(#strand)" d="M-220 934 C423 1012 739 663 1074 531 S1602 410 1820 396"/>
+          <path stroke="url(#strand)" d="M-220 936 C421 1018 740 668 1074 530 S1602 400 1820 393"/>
+          <path stroke="url(#glint)" d="M-220 937 C418 1023 741 673 1074 529 S1602 391 1820 390"/>
+          <path stroke="url(#strand)" d="M-220 939 C416 1028 742 678 1074 528 S1602 381 1820 387"/>
+          <path stroke="url(#strand)" d="M-220 941 C413 1033 743 682 1075 527 S1602 371 1820 384"/>
+          <path stroke="url(#glint)" d="M-220 943 C410 1039 744 687 1075 526 S1602 362 1820 381"/>
+          <path stroke="url(#strand)" d="M-220 944 C408 1044 745 692 1075 525 S1601 352 1820 378"/>
+          <path stroke="url(#strand)" d="M-220 946 C405 1049 746 697 1075 524 S1601 342 1820 375"/>
+          <path stroke="url(#glint)" d="M-220 948 C402 1054 747 702 1075 522 S1601 333 1820 372"/>
+          <path stroke="url(#strand)" d="M-220 950 C400 1060 748 707 1075 521 S1601 323 1820 369"/>
+          <path stroke="url(#strand)" d="M-220 951 C397 1065 749 712 1075 520 S1601 313 1820 366"/>
+          <path stroke="url(#glint)" d="M-220 953 C394 1070 750 716 1076 519 S1601 304 1820 363"/>
+          <path stroke="url(#strand)" d="M-220 955 C392 1075 751 721 1076 518 S1600 294 1820 360"/>
+          <path stroke="url(#strand)" d="M-220 957 C389 1081 752 726 1076 517 S1600 284 1820 357"/>
+          <path stroke="url(#glint)" d="M-220 958 C387 1086 753 731 1076 516 S1600 275 1820 354"/>
+          <path stroke="url(#strand)" d="M-220 960 C384 1091 754 736 1076 515 S1600 265 1820 351"/>
+        </g>
+      </g>
+      <g opacity=".8">
+        <path fill="url(#gauze)" d="M-230 711 C274 802 596 500 1068 693 S1538 856 1830 734 L1830 264 C1682 234 1491 260 1131 630 S437 822 -230 982Z"/>
+        <g fill="none" stroke-width="1.15">
+          <path stroke="url(#glint)" d="M-230 711 C274 802 596 500 1068 693 S1538 856 1830 734"/>
+          <path stroke="url(#strand)" d="M-230 715 C276 802 598 507 1069 692 S1540 847 1830 727"/>
+          <path stroke="url(#strand)" d="M-230 719 C279 803 601 514 1070 691 S1542 839 1830 721"/>
+          <path stroke="url(#glint)" d="M-230 722 C281 803 603 521 1071 690 S1544 830 1830 714"/>
+          <path stroke="url(#strand)" d="M-230 726 C283 803 606 528 1072 690 S1546 821 1830 708"/>
+          <path stroke="url(#strand)" d="M-230 730 C285 803 608 535 1072 689 S1548 813 1830 701"/>
+          <path stroke="url(#glint)" d="M-230 734 C288 804 611 542 1073 688 S1550 804 1830 695"/>
+          <path stroke="url(#strand)" d="M-230 737 C290 804 613 549 1074 687 S1552 796 1830 688"/>
+          <path stroke="url(#strand)" d="M-230 741 C292 804 615 556 1075 686 S1554 787 1830 682"/>
+          <path stroke="url(#glint)" d="M-230 745 C294 804 618 562 1076 685 S1556 778 1830 675"/>
+          <path stroke="url(#strand)" d="M-230 749 C297 805 620 569 1077 684 S1558 770 1830 669"/>
+          <path stroke="url(#strand)" d="M-230 752 C299 805 623 576 1078 683 S1560 761 1830 662"/>
+          <path stroke="url(#glint)" d="M-230 756 C301 805 625 583 1078 682 S1562 752 1830 656"/>
+          <path stroke="url(#strand)" d="M-230 760 C303 806 628 590 1079 682 S1564 744 1830 649"/>
+          <path stroke="url(#strand)" d="M-230 764 C306 806 630 597 1080 681 S1566 735 1830 643"/>
+          <path stroke="url(#glint)" d="M-230 767 C308 806 632 604 1081 680 S1568 726 1830 636"/>
+          <path stroke="url(#strand)" d="M-230 771 C310 806 635 611 1082 679 S1570 718 1830 630"/>
+          <path stroke="url(#strand)" d="M-230 775 C312 807 637 618 1083 678 S1572 709 1830 623"/>
+          <path stroke="url(#glint)" d="M-230 779 C315 807 640 625 1084 677 S1574 700 1830 616"/>
+          <path stroke="url(#strand)" d="M-230 783 C317 807 642 632 1085 676 S1576 692 1830 610"/>
+          <path stroke="url(#strand)" d="M-230 786 C319 808 645 639 1086 676 S1578 683 1830 603"/>
+          <path stroke="url(#glint)" d="M-230 790 C322 808 647 646 1086 675 S1580 675 1830 597"/>
+          <path stroke="url(#strand)" d="M-230 794 C324 808 649 653 1087 674 S1582 666 1830 590"/>
+          <path stroke="url(#strand)" d="M-230 798 C326 808 652 660 1088 673 S1584 657 1830 584"/>
+          <path stroke="url(#glint)" d="M-230 801 C328 809 654 667 1089 672 S1586 649 1830 577"/>
+          <path stroke="url(#strand)" d="M-230 805 C331 809 657 674 1090 671 S1588 640 1830 571"/>
+          <path stroke="url(#strand)" d="M-230 809 C333 809 659 681 1091 670 S1590 631 1830 564"/>
+          <path stroke="url(#glint)" d="M-230 813 C335 810 662 688 1092 669 S1592 623 1830 558"/>
+          <path stroke="url(#strand)" d="M-230 816 C337 810 664 694 1092 668 S1594 614 1830 551"/>
+          <path stroke="url(#strand)" d="M-230 820 C340 810 666 701 1093 668 S1596 605 1830 545"/>
+          <path stroke="url(#glint)" d="M-230 824 C342 810 669 708 1094 667 S1598 597 1830 538"/>
+          <path stroke="url(#strand)" d="M-230 828 C344 811 671 715 1095 666 S1600 588 1830 532"/>
+          <path stroke="url(#strand)" d="M-230 831 C346 811 674 722 1096 665 S1602 580 1830 525"/>
+          <path stroke="url(#glint)" d="M-230 835 C349 811 676 729 1097 664 S1604 571 1830 519"/>
+          <path stroke="url(#strand)" d="M-230 839 C351 811 679 736 1098 663 S1606 562 1830 512"/>
+          <path stroke="url(#strand)" d="M-230 843 C353 812 681 743 1099 662 S1608 554 1830 506"/>
+          <path stroke="url(#glint)" d="M-230 846 C356 812 684 750 1100 662 S1610 545 1830 499"/>
+          <path stroke="url(#strand)" d="M-230 850 C358 812 686 757 1100 661 S1612 536 1830 492"/>
+          <path stroke="url(#strand)" d="M-230 854 C360 813 688 764 1101 660 S1614 528 1830 486"/>
+          <path stroke="url(#glint)" d="M-230 858 C362 813 691 771 1102 659 S1616 519 1830 479"/>
+          <path stroke="url(#strand)" d="M-230 862 C365 813 693 778 1103 658 S1618 510 1830 473"/>
+          <path stroke="url(#strand)" d="M-230 865 C367 813 696 785 1104 657 S1620 502 1830 466"/>
+          <path stroke="url(#glint)" d="M-230 869 C369 814 698 792 1105 656 S1622 493 1830 460"/>
+          <path stroke="url(#strand)" d="M-230 873 C371 814 701 799 1106 655 S1624 485 1830 453"/>
+          <path stroke="url(#strand)" d="M-230 877 C374 814 703 806 1106 654 S1626 476 1830 447"/>
+          <path stroke="url(#glint)" d="M-230 880 C376 814 705 812 1107 654 S1628 467 1830 440"/>
+          <path stroke="url(#strand)" d="M-230 884 C378 815 708 819 1108 653 S1630 459 1830 434"/>
+          <path stroke="url(#strand)" d="M-230 888 C380 815 710 826 1109 652 S1632 450 1830 427"/>
+          <path stroke="url(#glint)" d="M-230 892 C383 815 713 833 1110 651 S1634 441 1830 421"/>
+          <path stroke="url(#strand)" d="M-230 895 C385 816 715 840 1111 650 S1636 433 1830 414"/>
+          <path stroke="url(#strand)" d="M-230 899 C387 816 718 847 1112 649 S1638 424 1830 408"/>
+          <path stroke="url(#glint)" d="M-230 903 C389 816 720 854 1113 648 S1640 415 1830 401"/>
+          <path stroke="url(#strand)" d="M-230 907 C392 816 722 861 1114 648 S1642 407 1830 395"/>
+          <path stroke="url(#strand)" d="M-230 910 C394 817 725 868 1114 647 S1644 398 1830 388"/>
+          <path stroke="url(#glint)" d="M-230 914 C396 817 727 875 1115 646 S1646 390 1830 382"/>
+          <path stroke="url(#strand)" d="M-230 918 C399 817 730 882 1116 645 S1648 381 1830 375"/>
+          <path stroke="url(#strand)" d="M-230 922 C401 818 732 889 1117 644 S1650 372 1830 368"/>
+          <path stroke="url(#glint)" d="M-230 926 C403 818 735 896 1118 643 S1652 364 1830 362"/>
+          <path stroke="url(#strand)" d="M-230 929 C405 818 737 903 1119 642 S1654 355 1830 355"/>
+          <path stroke="url(#strand)" d="M-230 933 C408 818 739 910 1120 641 S1656 346 1830 349"/>
+          <path stroke="url(#glint)" d="M-230 937 C410 819 742 917 1120 640 S1658 338 1830 342"/>
+          <path stroke="url(#strand)" d="M-230 941 C412 819 744 924 1121 640 S1660 329 1830 336"/>
+          <path stroke="url(#strand)" d="M-230 944 C414 819 747 931 1122 639 S1662 320 1830 329"/>
+          <path stroke="url(#glint)" d="M-230 948 C417 820 749 938 1123 638 S1664 312 1830 323"/>
+          <path stroke="url(#strand)" d="M-230 952 C419 820 752 944 1124 637 S1666 303 1830 316"/>
+          <path stroke="url(#strand)" d="M-230 956 C421 820 754 951 1125 636 S1668 294 1830 310"/>
+          <path stroke="url(#glint)" d="M-230 959 C423 820 756 958 1126 635 S1670 286 1830 303"/>
+          <path stroke="url(#strand)" d="M-230 963 C426 821 759 965 1127 634 S1672 277 1830 297"/>
+          <path stroke="url(#strand)" d="M-230 967 C428 821 761 972 1128 634 S1674 269 1830 290"/>
+          <path stroke="url(#glint)" d="M-230 971 C430 821 764 979 1128 633 S1676 260 1830 284"/>
+          <path stroke="url(#strand)" d="M-230 974 C432 821 766 986 1129 632 S1678 251 1830 277"/>
+          <path stroke="url(#strand)" d="M-230 978 C435 822 769 993 1130 631 S1680 243 1830 271"/>
+          <path stroke="url(#glint)" d="M-230 982 C437 822 771 1000 1131 630 S1682 234 1830 264"/>
+        </g>
+      </g>
+      <g clip-path="url(#channel)">
+        <ellipse class="light" cx="971" cy="590" rx="214" ry="259" fill="url(#sheen)" opacity=".65"/>
+      </g>
+      <g class="pearls">
+        <g transform="translate(1142 531) rotate(-24)">
+          <ellipse class="shade" rx="124" ry="24" fill="url(#contact)"/>
+        </g>
+        <g transform="translate(1122 406)"><g class="pearl"><use xlink:href="#bead"/></g></g>
+        <g class="satellite" transform="translate(880 570)"><g class="pearl small"><use xlink:href="#bead" transform="scale(.36)"/></g></g>
+        <use xlink:href="#bead" transform="translate(1318 288) scale(.27)" opacity=".89"/>
+        <use xlink:href="#bead" transform="translate(953 348) scale(.115)" opacity=".78"/>
+        <use xlink:href="#bead" transform="translate(1256 543) scale(.165)"/>
+      </g>
+    </g>
+  </svg>
+</svg>

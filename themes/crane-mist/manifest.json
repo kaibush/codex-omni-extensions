@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.crane-mist",
+  "name": "云岫归鹤",
+  "enName": "Cranes in the Mist",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "云雾漫过山口，两只白鹤掠过松梢。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "themes": [
+      {
+        "id": "crane-mist",
+        "name": "云岫归鹤",
+        "enName": "Cranes in the Mist",
+        "category": "minimal",
+        "badge": "水墨",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "minimal",
+        "scene": "none",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/crane-mist.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "balanced",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "glass",
+          "headerSurface": "minimal",
+          "workbenchSurface": "docked",
+          "chatWidth": "standard",
+          "execRailStyle": "minimal",
+          "composerStyle": "floating"
+        },
+        "description": "云雾漫过山口，两只白鹤掠过松梢。",
+        "layoutHint": "通透左栏 · 留白排版",
+        "liveFxLabel": "归鹤与流云",
+        "themeColorLight": "#ffffff",
+        "themeColorDark": "#161b1c",
+        "preview": {
+          "canvas": "#ffffff",
+          "surface": "rgba(255,255,255,0.52)",
+          "sidebar": "rgba(255,255,255,0.42)",
+          "accent": "#40595b",
+          "accentSoft": "rgba(64,89,91,0.09)",
+          "text": "#202a2b",
+          "border": "rgba(32,42,43,0.15)",
+          "isDarkBias": false
+        },
+        "tokens": {
+          "light": {
+            "--background": "#ffffff",
+            "--foreground": "#202a2b",
+            "--card": "rgba(255,255,255,0.7)",
+            "--card-foreground": "#202a2b",
+            "--popover": "#ffffff",
+            "--popover-foreground": "#202a2b",
+            "--primary": "#40595b",
+            "--primary-foreground": "#ffffff",
+            "--secondary": "rgba(64,89,91,0.08)",
+            "--secondary-foreground": "#202a2b",
+            "--muted": "rgba(64,89,91,0.07)",
+            "--muted-foreground": "rgba(32,42,43,0.77)",
+            "--accent": "rgba(64,89,91,0.12)",
+            "--accent-foreground": "#202a2b",
+            "--border": "rgba(32,42,43,0.15)",
+            "--input": "rgba(32,42,43,0.23)",
+            "--ring": "#40595b",
+            "--sidebar": "rgba(255,255,255,0.42)",
+            "--sidebar-foreground": "#202a2b",
+            "--sidebar-accent": "rgba(64,89,91,0.12)",
+            "--sidebar-accent-foreground": "#202a2b",
+            "--sidebar-border": "rgba(32,42,43,0.12)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(255,255,255,0.52)",
+            "--studio-user-bg": "rgba(255,255,255,0.58)",
+            "--studio-user-border": "rgba(32,42,43,0.14)",
+            "--live-accent": "#40595b",
+            "--live-accent-fg": "#ffffff",
+            "--live-accent-soft": "rgba(64,89,91,0.09)",
+            "--live-accent-border": "rgba(64,89,91,0.25)"
+          },
+          "dark": {
+            "--background": "#161b1c",
+            "--foreground": "#ebf2f1",
+            "--card": "rgba(36,42,44,0.7)",
+            "--card-foreground": "#ebf2f1",
+            "--popover": "#242a2c",
+            "--popover-foreground": "#ebf2f1",
+            "--primary": "#bfd8d8",
+            "--primary-foreground": "#161b1c",
+            "--secondary": "rgba(191,216,216,0.08)",
+            "--secondary-foreground": "#ebf2f1",
+            "--muted": "rgba(191,216,216,0.07)",
+            "--muted-foreground": "rgba(235,242,241,0.77)",
+            "--accent": "rgba(191,216,216,0.12)",
+            "--accent-foreground": "#ebf2f1",
+            "--border": "rgba(235,242,241,0.15)",
+            "--input": "rgba(235,242,241,0.23)",
+            "--ring": "#bfd8d8",
+            "--sidebar": "rgba(36,42,44,0.42)",
+            "--sidebar-foreground": "#ebf2f1",
+            "--sidebar-accent": "rgba(191,216,216,0.12)",
+            "--sidebar-accent-foreground": "#ebf2f1",
+            "--sidebar-border": "rgba(235,242,241,0.12)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(36,42,44,0.52)",
+            "--studio-user-bg": "rgba(36,42,44,0.58)",
+            "--studio-user-border": "rgba(235,242,241,0.14)",
+            "--live-accent": "#bfd8d8",
+            "--live-accent-fg": "#161b1c",
+            "--live-accent-soft": "rgba(191,216,216,0.09)",
+            "--live-accent-border": "rgba(191,216,216,0.25)"
+          }
+        }
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "纯白",
+      "通透",
+      "微动画",
+      "水墨",
+      "归鹤与流云",
+      "minimal",
+      "crane-mist"
+    ],
+    "previewPreset": "workspace-chat"
+  }
+}
