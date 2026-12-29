@@ -3,7 +3,7 @@
   "id": "official.code-pet",
   "name": "桌面灵宠",
   "enName": "Omni Desk Companion",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "workbench",
   "author": "Omni Core Team",
   "description": "极光狐陪你写代码，任务完成时会撒花。摸摸它、喂点零食，或玩一局接星星。（可切换像素猫、磁浮球和玉青龙，也可在状态栏查看伙伴心情。）",
@@ -18,7 +18,8 @@
     "omni.sessions"
   ],
   "optionalInject": [
-    "omni.runtime"
+    "omni.runtime",
+    "omni.window"
   ],
   "provides": [],
   "overrides": [],
@@ -53,9 +54,19 @@
         "title": "摸摸桌面灵宠",
         "slash": "/pet",
         "keybinding": "Mod+Shift+E"
+      },
+      {
+        "command": "code-pet.open",
+        "title": "打开桌面灵宠"
       }
     ],
-    "menus": {},
+    "menus": {
+      "header/more": [
+        {
+          "command": "code-pet.open"
+        }
+      ]
+    },
     "aiTools": [],
     "themes": [],
     "shaders": [],

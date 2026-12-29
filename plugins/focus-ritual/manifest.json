@@ -3,7 +3,7 @@
   "id": "official.focus-ritual",
   "name": "心流仪式台",
   "enName": "Focus Ritual",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "kind": "workbench",
   "author": "Omni Core Team",
   "description": "用番茄钟安排专注和休息，混合雨声、松风与炉火，或跟随光环练习呼吸。（可在状态栏或用 /focus 启停计时，查看今日专注时长和并行任务。）",
@@ -15,7 +15,8 @@
   ],
   "inject": [],
   "optionalInject": [
-    "omni.sessions"
+    "omni.sessions",
+    "omni.window"
   ],
   "provides": [],
   "overrides": [],
@@ -50,9 +51,19 @@
         "title": "心流仪式台：开始 / 暂停计时",
         "keybinding": "Mod+Shift+F",
         "slash": "/focus"
+      },
+      {
+        "command": "focus-ritual.open",
+        "title": "打开心流仪式台"
       }
     ],
-    "menus": {},
+    "menus": {
+      "header/more": [
+        {
+          "command": "focus-ritual.open"
+        }
+      ]
+    },
     "aiTools": [],
     "themes": [],
     "shaders": [],

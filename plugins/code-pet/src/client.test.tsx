@@ -268,6 +268,8 @@ describe("code-pet OmniKernel integration", () => {
         subscribe: subscribeRuntime
       });
 
+      const openView = vi.fn();
+      kernel.provideCoreService("omni.window", { openView });
       kernel.registerPlugin({ manifest: realManifest, loader: () => plugin });
       await kernel.start();
 
@@ -278,6 +280,9 @@ describe("code-pet OmniKernel integration", () => {
       expect(kernel.regions.getSlotItems("views:workbench.right")).toHaveLength(1);
       expect(kernel.regions.getSlotItems("statusbar:right")).toHaveLength(1);
       expect(kernel.listCommands().map((c) => c.id)).toContain("code-pet.pet");
+      expect(kernel.regions.getSlotItems<{ command: string }>("menu:header/more")[0]!.item.command).toBe("code-pet.open");
+      await kernel.executeCommand("code-pet.open");
+      expect(openView).toHaveBeenCalledWith("code-pet");
 
       const Status = kernel.regions.getSlotItems<OmniStatusbarItemSpec>("statusbar:right")[0]!.item.component;
       const Habitat = kernel.regions.getSlotItems<OmniWorkbenchViewSpec>("views:workbench.right")[0]!.item.component;
@@ -338,6 +343,7 @@ describe("code-pet OmniKernel integration", () => {
       expect(runtimeListeners).toHaveLength(0);
       expect(kernel.regions.getSlotItems("statusbar:right")).toHaveLength(0);
       expect(kernel.regions.getSlotItems("views:workbench.right")).toHaveLength(0);
+      expect(kernel.regions.getSlotItems("menu:header/more")).toHaveLength(0);
       expect(kernel.listCommands()).toHaveLength(0);
       expect(vi.getTimerCount()).toBe(0);
     } finally {

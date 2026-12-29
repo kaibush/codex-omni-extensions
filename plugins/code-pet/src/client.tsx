@@ -1693,6 +1693,15 @@ export default defineClientPlugin({
       keybinding: "Mod+Shift+E",
       run: () => petCompanion()
     });
+    ctx.commands.register({
+      id: "code-pet.open",
+      title: "打开桌面灵宠",
+      run: () => ctx.optional(OmniServices.Window)?.openView("code-pet")
+    });
+    ctx.ui.registerMenu({
+      id: "code-pet-menu", menuId: "header/more", label: "桌面灵宠",
+      icon: "paw-print", command: "code-pet.open"
+    });
 
     // Compact Statusbar Widget (`statusbar:right`)
     function StatusbarBadge({ isDark }: { isDark: boolean }) {
@@ -1711,6 +1720,7 @@ export default defineClientPlugin({
           data-species={data.species}
           data-dark={isDark ? "true" : "false"}
           title={`${data.settings.petName}（${speciesMeta.name}）· ${moodLabel} · 点击摸摸`}
+          aria-label={`${data.settings.petName}（${speciesMeta.name}）· ${moodLabel} · 点击摸摸`}
           onClick={() => petCompanion()}
           style={{
             display: "inline-flex",
@@ -2562,5 +2572,10 @@ const styles = `
 @container (max-width: 225px) {
   .omni-pet-snacks { grid-template-columns: 1fr; }
   .omni-pet-meters { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .omni-pet-panel button { min-height: 44px; touch-action: manipulation; }
+  .omni-pet-header, .omni-pet-identity { flex-wrap: wrap; }
+  .omni-pet-icon-btn { min-width: 44px; }
 }
 `;

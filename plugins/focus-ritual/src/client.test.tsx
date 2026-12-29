@@ -311,6 +311,8 @@ describe("Focus Ritual — OmniKernel lifecycle, SSR rendering, commands, settin
     });
 
     const kernel = new OmniKernel({ enforcePermissions: true });
+    const openView = vi.fn();
+    kernel.provideCoreService("omni.window", { openView });
     const sessionListeners: (() => void)[] = [];
     let runningCount = 2;
     kernel.provideCoreService("omni.sessions", {
@@ -354,6 +356,9 @@ describe("Focus Ritual — OmniKernel lifecycle, SSR rendering, commands, settin
       expect(statusItems.map((s) => s.id)).toEqual(["focus-ritual-pill"]);
       expect(viewItems.map((v) => v.id)).toEqual(["focus-ritual"]);
       expect(kernel.listCommands().map((c) => c.id)).toContain("focus-ritual.toggle");
+      expect(kernel.regions.getSlotItems<{ command: string }>("menu:header/more")[0]!.item.command).toBe("focus-ritual.open");
+      await kernel.executeCommand("focus-ritual.open");
+      expect(openView).toHaveBeenCalledWith("focus-ritual");
       expect(sessionListeners).toHaveLength(1);
 
       const StatusPill = statusItems[0]!.item.component;

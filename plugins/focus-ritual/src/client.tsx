@@ -1317,6 +1317,16 @@ export default defineClientPlugin({
       listeners.clear();
     });
 
+    ctx.commands.register({
+      id: "focus-ritual.open",
+      title: "打开心流仪式台",
+      run: () => ctx.optional(OmniServices.Window)?.openView("focus-ritual")
+    });
+    ctx.ui.registerMenu({
+      id: "focus-ritual-menu", menuId: "header/more", label: "心流仪式台",
+      icon: "timer", command: "focus-ritual.open"
+    });
+
     // --- UI: Statusbar Pill ---
     function StatusbarPill(_props: { isDark: boolean }) {
       const snap = React.useSyncExternalStore(subscribe, getSnapshot, getSnapshot);
@@ -2232,5 +2242,11 @@ const PANEL_STYLES = `
   .omni-fr .fr-modes { grid-template-columns: 1fr; }
   .omni-fr .fr-slider-row { grid-template-columns: 66px minmax(0, 1fr) 32px; }
   .omni-fr .fr-presets { grid-template-columns: 1fr; }
+}
+@media (max-width: 639px) {
+  .omni-fr button { min-height: 44px; touch-action: manipulation; }
+  .omni-fr .fr-icon-btn { min-width: 44px; }
+  .omni-fr .fr-intention input { font-size: 16px; min-height: 44px; }
+  .omni-fr .fr-slider-row input[type="range"] { min-height: 44px; }
 }
 `;
