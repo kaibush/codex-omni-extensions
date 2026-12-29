@@ -1063,6 +1063,7 @@ interface StoreSnapshot {
 export default defineClientPlugin({
   activate(ctx) {
     let settings = normalizeFocusSettings(ctx.settings.getAll());
+    let statusbarDispose: ReturnType<typeof ctx.ui.registerStatusbarItem> | null = null;
     const persisted = readPersistedState(formatDateKey());
 
     let timer = createTimerState("deep", settings);
@@ -1274,6 +1275,7 @@ export default defineClientPlugin({
 
     ctx.settings.onChange((rawNext) => {
       settings = normalizeFocusSettings(rawNext);
+      syncStatusbarVisibility(rawNext.showStatusbar !== false);
       timer = syncTimerToSettings(timer, settings);
       syncAudio();
       publish();
@@ -1779,13 +1781,21 @@ export default defineClientPlugin({
       component: FocusRitualView
     });
 
-    ctx.ui.registerStatusbarItem({
-      id: "focus-ritual-pill",
-      alignment: "right",
-      priority: 10,
-      tooltip: "心流仪式台 · 点击开始/暂停 (Mod+Shift+F)",
-      component: StatusbarPill
-    });
+    function syncStatusbarVisibility(show: boolean): void {
+      if (show && !statusbarDispose) {
+        statusbarDispose = ctx.ui.registerStatusbarItem({
+          id: "focus-ritual-pill",
+          alignment: "right",
+          priority: 10,
+          tooltip: "心流仪式台 · 点击开始/暂停 (Mod+Shift+F)",
+          component: StatusbarPill
+        });
+      } else if (!show && statusbarDispose) {
+        void statusbarDispose();
+        statusbarDispose = null;
+      }
+    }
+    syncStatusbarVisibility(ctx.settings.getAll().showStatusbar !== false);
   }
 });
 

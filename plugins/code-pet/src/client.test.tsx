@@ -336,6 +336,19 @@ describe("code-pet OmniKernel integration", () => {
         expect(hbHtml).toContain(`data-species="${sp.id}"`);
       }
 
+      // Statusbar visibility changes independently of the active plugin and its state.
+      for (let cycle = 0; cycle < 3; cycle += 1) {
+        kernel.updatePluginSettings(realManifest.id, { showStatusbar: false });
+        expect(kernel.regions.getSlotItems("statusbar:right")).toHaveLength(0);
+        expect(kernel.regions.getSlotItems("views:workbench.right")).toHaveLength(1);
+        await kernel.executeCommand("code-pet.open");
+        const result = await kernel.executeSlashCommand<{ pets: number }>("/pet");
+        expect(result.pets).toBe(cycle + 2);
+        kernel.updatePluginSettings(realManifest.id, { showStatusbar: true });
+        kernel.updatePluginSettings(realManifest.id, { wellnessTips: false });
+        expect(kernel.regions.getSlotItems("statusbar:right")).toHaveLength(1);
+      }
+
       // 6. Disable plugin -> full cleanup of subscriptions, slots, views, commands, and timers
       await kernel.setPluginEnabled(realManifest.id, false);
       expect(projectListeners).toHaveLength(0);

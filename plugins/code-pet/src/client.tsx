@@ -1390,6 +1390,7 @@ export default defineClientPlugin({
 
     const persisted = readPersistedPet();
     let settings = normalizePetSettings(ctx.settings.getAll());
+    let statusbarDispose: ReturnType<typeof ctx.ui.registerStatusbarItem> | null = null;
     let speciesOverride: PetSpeciesId | null = persisted?.speciesOverride ?? null;
     let skyMode: SkyMode = persisted?.skyMode ?? "auto";
 
@@ -1670,6 +1671,7 @@ export default defineClientPlugin({
         if (speciesChanged) {
           speciesOverride = null;
         }
+        syncStatusbarVisibility(nextRaw.showStatusbar !== false);
         emit();
       })
     );
@@ -2053,13 +2055,21 @@ export default defineClientPlugin({
       title: "桌面灵宠",
       component: HabitatPanel
     });
-    ctx.ui.registerStatusbarItem({
-      id: "code-pet-badge",
-      alignment: "right",
-      priority: 10,
-      tooltip: "桌面灵宠 · 点击摸摸",
-      component: StatusbarBadge
-    });
+    function syncStatusbarVisibility(show: boolean): void {
+      if (show && !statusbarDispose) {
+        statusbarDispose = ctx.ui.registerStatusbarItem({
+          id: "code-pet-badge",
+          alignment: "right",
+          priority: 10,
+          tooltip: "桌面灵宠 · 点击摸摸",
+          component: StatusbarBadge
+        });
+      } else if (!show && statusbarDispose) {
+        void statusbarDispose();
+        statusbarDispose = null;
+      }
+    }
+    syncStatusbarVisibility(ctx.settings.getAll().showStatusbar !== false);
   }
 });
 

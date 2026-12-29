@@ -403,6 +403,17 @@ describe("Focus Ritual — OmniKernel lifecycle, SSR rendering, commands, settin
       await vi.advanceTimersByTimeAsync(5000);
       expect(renderToStaticMarkup(<StatusPill isDark={true} />)).toContain("▶ 09:55");
 
+      // Hiding the status entry preserves the running timer, view, and commands.
+      kernel.updatePluginSettings(manifest.id, { showStatusbar: false });
+      expect(kernel.regions.getSlotItems("statusbar:right")).toHaveLength(0);
+      expect(kernel.regions.getSlotItems("views:workbench.right")).toHaveLength(1);
+      expect(renderToStaticMarkup(<WorkbenchView projectId="p-1" sessionId="s-1" />)).toContain("09:55");
+      await kernel.executeCommand("focus-ritual.open");
+      expect(openView).toHaveBeenCalledWith("focus-ritual");
+      kernel.updatePluginSettings(manifest.id, { showStatusbar: true });
+      kernel.updatePluginSettings(manifest.id, { masterVolume: 60 });
+      expect(kernel.regions.getSlotItems("statusbar:right")).toHaveLength(1);
+
       // Execute `focus-ritual.toggle` to pause
       const paused = await kernel.executeCommand<{ status: string; running: boolean }>(
         "focus-ritual.toggle"

@@ -3,7 +3,7 @@
   "id": "official.code-pet",
   "name": "桌面灵宠",
   "enName": "Omni Desk Companion",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "kind": "workbench",
   "author": "Omni Core Team",
   "description": "极光狐陪你写代码，任务完成时会撒花。摸摸它、喂点零食，或玩一局接星星。（可切换像素猫、磁浮球和玉青龙，也可在状态栏查看伙伴心情。）",
@@ -71,6 +71,13 @@
     "themes": [],
     "shaders": [],
     "configuration": [
+      {
+        "key": "showStatusbar",
+        "label": "显示状态栏入口",
+        "description": "在底部状态栏显示灵宠。关闭后仍可通过插件面板和菜单与灵宠互动。",
+        "type": "boolean",
+        "default": true
+      },
       {
         "key": "species",
         "label": "灵宠品种",
