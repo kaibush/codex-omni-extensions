@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 3,
+  "id": "official.file-assistant",
+  "name": "文件助手",
+  "enName": "File Assistant",
+  "version": "1.0.0",
+  "kind": "workbench",
+  "author": "Omni Core Team",
+  "description": "点击悬浮文件夹或按 Mod+Shift+Y，直接查看当前项目。可独立切换项目，树形展开或逐层下钻，按名称筛选、只读预览文本、复制路径和内容。支持拖动和收起，保留当前对话与顶栏。市场预览使用示例文件。",
+  "engines": { "codexOmni": ">=0.1.22" },
+  "activationEvents": ["onStartup"],
+  "inject": ["omni.projects"],
+  "optionalInject": ["omni.files", "omni.router", "omni.theme"],
+  "permissions": ["workspace:read", "ui:regions:wrap", "ui:workbench"],
+  "entrypoints": { "client": "dist/client.mjs" },
+  "contributes": {
+    "regions": [{ "region": "shell.overlays", "mode": "wrap", "description": "悬浮文件浏览和文本预览" }],
+    "commands": [
+      { "command": "file-assistant.toggle", "title": "文件助手", "keybinding": "Mod+Shift+Y", "slash": "/file-assistant" }
+    ]
+  },
+  "marketplace": {
+    "category": "workbench-tool",
+    "tags": ["文件树", "目录下钻", "跨项目", "悬浮窗", "只读预览"],
+    "screenshots": [],
+    "coverAsset": "asset://illustrations/cover.svg",
+    "previewPreset": "workspace-chat"
+  }
+}
