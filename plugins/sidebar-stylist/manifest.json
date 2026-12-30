@@ -3,15 +3,15 @@
   "id": "official.sidebar-stylist",
   "name": "侧栏美化大师",
   "enName": "Sidebar Stylist",
-  "version": "1.1.0",
+  "version": "1.2.1",
   "kind": "ui-region",
   "author": "Omni Core Team",
-  "description": "整栏布局随主题配色。默认双栏目录，悬停常用项目预览会话。切到项目岛专注当前工程，或用时间流跨项目搜索、筛选运行中、未读与星标。点击左栏布局名或按 Mod+Shift+L 调整。仅读取项目和会话摘要，收藏仅保存标识。",
+  "description": "整栏布局随主题配色。默认双栏目录，悬停常用项目预览会话。项目岛和时间流支持对话搜索、星标、重命名、归档、恢复归档和删除，可勾选多条对话批量管理。删除前确认，失败项可单独重试。点击左栏布局名或按 Mod+Shift+L 调整。",
   "engines": { "codexOmni": ">=0.1.22" },
   "activationEvents": ["onStartup"],
   "inject": ["omni.theme"],
   "optionalInject": ["omni.storage", "omni.projects", "omni.sessions", "omni.router"],
-  "permissions": ["ui:theme", "ui:regions:wrap", "ui:workbench", "storage:kv", "workspace:read"],
+  "permissions": ["ui:theme", "ui:regions:wrap", "ui:workbench", "storage:kv", "workspace:read", "workspace:write"],
   "entrypoints": { "client": "dist/client.mjs" },
   "contributes": {
     "regions": [

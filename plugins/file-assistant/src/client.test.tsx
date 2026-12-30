@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { expect, it, vi } from "vitest";
-import plugin, { ancestors, childrenOf, companionPath, exampleSource, localFolder, orderProjects, parentPath, previewText, resolvePath, tableRows } from "./client";
+import plugin, { ancestors, childrenOf, companionPath, exampleSource, orderProjects, parentPath, previewText, resolvePath, serverFilesystem, serverFilesystemBase, serverParent, tableRows } from "./client";
 
 const manifest = OmniPluginManifestSchema.parse(JSON.parse(
   readFileSync(new URL("../manifest.json", import.meta.url), "utf8")
@@ -80,6 +80,9 @@ it("tracks the current project, never navigates or writes and cleans up on disab
     expect(await kernel.executeSlashCommand("/file-assistant")).toEqual({ open: true });
     expect(html()).toContain("示例文件");
     expect(html()).toContain("Beta · 当前项目");
+    expect(html()).toContain("选择服务器路径");
+    expect(html()).not.toContain('type="file"');
+    expect(html()).not.toContain("本机");
     kernel.provideCoreService("omni.files", { openInWorkbench, listDirectory, readFile });
     await vi.advanceTimersByTimeAsync(1250);
     expect(html()).not.toContain("示例文件");
@@ -117,14 +120,72 @@ it("resolves local HTML assets from the referring file", () => {
   }
 });
 
-it("keeps a user-selected directory separate from project services", async () => {
-  const file = new File(["# Guide"], "guide.md");
-  Object.defineProperty(file, "webkitRelativePath", { value: "My Folder/docs/guide.md" });
-  const { project, source } = localFolder([file]);
-  expect(project.name).toBe("My Folder");
-  expect(await source.listDirectory(project.id)).toEqual([{ name: "docs", path: "docs", isDir: true }]);
-  expect((await source.readFile(project.id, "docs/guide.md")).content).toBe("# Guide");
-  await expect(source.readFile(project.id, "guide.md")).rejects.toThrow();
+it("keeps server reads on the SDK asset's node and deployment prefix", async () => {
+  const asset = "/omni/api/nodes/agent-a/api/plugins/official.file-assistant/assets/illustrations/cover.svg";
+  const base = "/omni/api/nodes/agent-a/api/filesystem";
+  expect(serverFilesystemBase(asset)).toBe(base);
+  expect(serverFilesystemBase("/api/plugins/official.file-assistant/assets/cover.svg")).toBe("/api/filesystem");
+  expect(serverFilesystem("/api/packages/example/assets/cover.svg", [])).toBeUndefined();
+  const fetch = vi.fn(async (url: string) => {
+    const route = new URL(url, "https://omni.example");
+    if (route.pathname.endsWith("/browse")) return Response.json({ path: "/srv/我的 文档", parent: "/srv", roots: [{ name: "srv", path: "/srv" }],
+      entries: [{ name: "guides", path: "/srv/我的 文档/guides", readable: true }] });
+    if (route.pathname.endsWith("/meta")) return Response.json({ path: "/srv/我的 文档/guide.md", name: "guide.md", type: "file" });
+    if (route.pathname.endsWith("/download")) return new Response("server image");
+    return Response.json({ content: "# From agent A" });
+  });
+  vi.stubGlobal("fetch", fetch);
+  try {
+    const controller = new AbortController();
+    const filesystem = serverFilesystem(asset, [], undefined, controller.signal)!;
+    expect((await filesystem.browse("/srv/我的 文档")).filesListed).toBe(false);
+    const source = filesystem.source("/srv/我的 文档");
+    expect(await source.listDirectory("unused")).toEqual([{ name: "guides", path: "guides", isDir: true, readable: true }]);
+    expect(await filesystem.inspectFile("/srv/我的 文档/guide.md")).toMatchObject({ name: "guide.md" });
+    expect((await source.readFile("unused", "guide.md")).content).toBe("# From agent A");
+    expect(await (await source.readBlob!("image.png")).text()).toBe("server image");
+    expect(fetch).toHaveBeenCalledWith(base + "/file?path=" + encodeURIComponent("/srv/我的 文档/guide.md"), { method: "GET", credentials: "include", signal: controller.signal });
+    for (const [url] of fetch.mock.calls) expect(url.startsWith(base + "/")).toBe(true);
+    for (const path of ["../secret", "/srv/other/file", "guide.md\n"]) await expect(source.readFile("unused", path)).rejects.toThrow();
+    const other = serverFilesystem(asset.replace("agent-a", "agent-b"), [])!;
+    await other.source("/srv/我的 文档").readFile("unused", "guide.md");
+    expect(fetch.mock.calls.at(-1)![0]).toContain("/nodes/agent-b/api/filesystem/");
+  } finally { vi.unstubAllGlobals(); }
+});
+
+it("lists project files through the SDK and rebases them under a selected server folder", async () => {
+  const projects = [{ id: "project", name: "Server project", path: "/srv/app" }];
+  const files = {
+    listDirectory: vi.fn(async () => [{ name: "guide.md", path: "docs/guide.md", isDir: false }, { name: "images", path: "docs/images", isDir: true }]),
+    readFile: vi.fn()
+  };
+  const fetch = vi.fn(async () => Response.json({ path: "/srv/app/docs", parent: "/srv/app", roots: [], entries: [] }));
+  vi.stubGlobal("fetch", fetch);
+  try {
+    const filesystem = serverFilesystem("/api/plugins/official.file-assistant/assets/cover.svg", projects, files)!;
+    const directory = await filesystem.browse("/srv/app/docs");
+    expect(directory.filesListed).toBe(true);
+    expect(directory.entries).toContainEqual({ name: "guide.md", path: "/srv/app/docs/guide.md", isDir: false });
+    expect(files.listDirectory).toHaveBeenCalledWith("project", "docs");
+    expect(await filesystem.source("/srv/app/docs").listDirectory("unused")).toEqual([
+      { name: "images", path: "images", isDir: true }, { name: "guide.md", path: "guide.md", isDir: false }
+    ]);
+    expect(fetch).toHaveBeenCalledTimes(1);
+  } finally { vi.unstubAllGlobals(); }
+});
+
+it("reports server access errors without substituting example files", async () => {
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ message: "路径不在允许的根目录内" }, { status: 403 })));
+  try {
+    const filesystem = serverFilesystem("/api/plugins/official.file-assistant/assets/cover.svg", [])!;
+    await expect(filesystem.browse("/private")).rejects.toThrow("路径不在允许的根目录内");
+    await expect(filesystem.inspectFile("/private/file.md")).rejects.toThrow("路径不在允许的根目录内");
+    await expect(filesystem.source("/private").readFile("unused", "file.md")).rejects.toThrow("路径不在允许的根目录内");
+  } finally { vi.unstubAllGlobals(); }
+  expect(serverParent("/guide.md")).toBe("/");
+  expect(serverParent("/srv/我的 文档/guide.md")).toBe("/srv/我的 文档");
+  expect(serverParent("C:\\work\\guide.md")).toBe("C:/work");
+  expect(serverParent("C:/guide.md")).toBe("C:/");
 });
 
 it("keeps quoted separators and multi-line text in table previews", () => {

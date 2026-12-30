@@ -1,10 +1,10 @@
 import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import type { OmniPluginContext, OmniProjectSummary, OmniSessionSummary, OmniRouterService } from "@codex-omni/plugin-sdk";
+import type { OmniPluginContext, OmniProjectSummary, OmniSessionSummary, OmniSessionsService, OmniRouterService } from "@codex-omni/plugin-sdk";
 import {
   Activity, ArrowUpRight, Blocks, BookOpen, Boxes, ChevronDown, ChevronsUpDown, CodeXml, Columns2, Database,
   Flame, FolderSearch, GalleryHorizontalEnd, History, LayoutGrid, Mail, PanelsTopLeft, Pin, Search, Shapes, Star,
-  Check, Eye, EyeOff, FolderOpen, MessageSquare, Palette, RotateCcw, X } from "lucide-react";
+  Archive, ArchiveRestore, Check, Eye, EyeOff, FolderOpen, ListChecks, MessageSquare, MoreHorizontal, Palette, Pencil, RotateCcw, Trash2, X } from "lucide-react";
 import { defineClientPlugin, OmniServices } from "@codex-omni/plugin-sdk";
 
 const palettes = [
@@ -166,6 +166,8 @@ type Workspace = {
   projectId: string | null;
   sessionId: string | null;
   router: OmniRouterService;
+  sessionService: OmniSessionsService;
+  canWrite: boolean;
 };
 type Favorites = { pins: string[]; stars: string[] };
 type FavoriteKey = keyof Favorites;
@@ -192,9 +194,9 @@ const filters = [
   { key: "unread", label: "未读", Icon: Mail },
   { key: "starred", label: "星标", Icon: Star }
 ] as const;
-type Filter = "all" | (typeof filters)[number]["key"];
+type Filter = "all" | "archived" | (typeof filters)[number]["key"];
 function matches(s: Session, filter: Filter, stars: Set<string>) {
-  return filter === "all" || (filter === "running" ? s.isRunning : filter === "unread" ? s.unread : stars.has(s.id));
+  return filter === "all" || (filter === "archived" ? s.archived : filter === "running" ? s.isRunning : filter === "unread" ? s.unread : stars.has(s.id));
 }
 const timestamp = (value: string) => Date.parse(value) || 0;
 function dateLabel(value: string, group = false, now = new Date()) {
@@ -213,7 +215,7 @@ export function sessionGroups(sessions: Session[], names: Map<string, string>, s
   const term = query.trim().toLowerCase();
   const now = new Date();
   for (const s of sessions) {
-    if (s.archived || !matches(s, filter, stars)) continue;
+    if (s.archived !== (filter === "archived") || !matches(s, filter, stars)) continue;
     if (term && ![s.title, names.get(s.projectId), s.model, s.client].some(v => v?.toLowerCase().includes(term))) continue;
     const key = term ? "匹配的会话" : island ? (stars.has(s.id) ? "星标" : "最近会话") :
       s.isRunning ? "正在运行" : dateLabel(s.updatedAt, true, now);
@@ -222,6 +224,87 @@ export function sessionGroups(sessions: Session[], names: Map<string, string>, s
   }
   const order = ["匹配的会话", "星标", "最近会话", "正在运行", "今天", "昨天", "最近", "更早"];
   return [...groups].sort(([a], [b]) => order.indexOf(a) - order.indexOf(b));
+}
+
+type SessionAction = "rename" | "archive" | "restore" | "delete";
+const actionLabels: Record<SessionAction, string> = { rename: "重命名", archive: "归档", restore: "恢复归档", delete: "删除" };
+type ActionResult = { succeeded: Session[]; failed: { session: Session; message: string }[] };
+export async function applySessionAction(service: Pick<OmniSessionsService, "rename" | "setArchived" | "removeMany">, action: SessionAction, targets: Session[], title = ""): Promise<ActionResult> {
+  const unique = [...new Map(targets.map(session => [session.id, session])).values()];
+  if (!unique.length) throw new Error("请选择对话");
+  if (action === "rename" && (unique.length !== 1 || !title.trim() || title.trim().length > 200)) throw new Error("请输入 1 到 200 字的对话名称");
+  const result: ActionResult = { succeeded: [], failed: [] };
+  // Each successful mutation lets the SDK refresh its snapshot. If one request
+  // fails, retain only that target for retry, including during batch deletion.
+  for (const session of unique) {
+    try {
+      if (action === "rename") await service.rename(session.id, title.trim());
+      else if (action === "delete") await service.removeMany([session.id]);
+      else await service.setArchived(session.id, action === "archive");
+      result.succeeded.push(session);
+    } catch (error) { result.failed.push({ session, message: error instanceof Error ? error.message : "操作失败" }); }
+  }
+  return result;
+}
+export function navigateAfterDeletion(data: Pick<Workspace, "sessionId" | "sessions" | "router" | "projectId">, removed: Session[]) {
+  if (!removed.some(session => session.id === data.sessionId)) return;
+  const ids = new Set(removed.map(session => session.id));
+  const projectId = removed.find(session => session.id === data.sessionId)!.projectId;
+  const next = data.sessions.find(session => session.projectId === projectId && !session.archived && !ids.has(session.id));
+  if (next) data.router.openSession(next.projectId, next.id);
+  else data.router.openProject(projectId);
+}
+
+function SessionActionDialog({ action, targets, data, complete, close }: {
+  action: SessionAction; targets: Session[]; data: Workspace; complete: (sessions: Session[]) => void; close: () => void;
+}) {
+  const [remaining, setRemaining] = useState(targets);
+  const [title, setTitle] = useState(targets[0]?.title || "新对话");
+  const [busy, setBusy] = useState(false);
+  const [message, setMessage] = useState("");
+  const alive = useRef(true);
+  const locked = useRef(false);
+  const dialog = useRef<HTMLFormElement>(null);
+  useEffect(() => {
+    alive.current = true;
+    dialog.current?.querySelector<HTMLElement>(action === "rename" ? "input" : "[data-cancel]")?.focus();
+    return () => { alive.current = false; };
+  }, []);
+  async function submit() {
+    if (locked.current || !data.canWrite) return;
+    locked.current = true; setBusy(true); setMessage("");
+    try {
+      const result = await applySessionAction(data.sessionService, action, remaining, title);
+      if (!alive.current) return;
+      complete(result.succeeded);
+      if (!result.failed.length) { close(); return; }
+      setRemaining(result.failed.map(item => item.session));
+      setMessage(result.failed.map(item => (item.session.title || "新对话") + "：" + item.message).join("；"));
+    } catch (error) { if (alive.current) setMessage(error instanceof Error ? error.message : "操作失败"); }
+    finally { locked.current = false; if (alive.current) setBusy(false); }
+  }
+  return <form ref={dialog} className="st-pop st-manage" role="dialog" aria-label={actionLabels[action] + "对话"} aria-busy={busy}
+    onSubmit={e => { e.preventDefault(); void submit(); }} onKeyDown={e => {
+      e.stopPropagation();
+      if (e.key === "Escape") { e.preventDefault(); if (!busy) close(); }
+      if (e.key === "Tab") {
+        const items = [...e.currentTarget.querySelectorAll<HTMLElement>("button:not(:disabled),input:not(:disabled)")];
+        if (e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items.at(-1)?.focus(); }
+        else if (!e.shiftKey && document.activeElement === items.at(-1)) { e.preventDefault(); items[0]?.focus(); }
+      }
+    }}>
+    <div className="st-title">{actionLabels[action]}对话 <small>{remaining.length} 条</small></div>
+    <ul className="st-action-targets">{remaining.slice(0, 8).map(session => <li key={session.id} title={session.title}>{session.title || "新对话"}</li>)}
+      {remaining.length > 8 && <li>以及另外 {remaining.length - 8} 条对话</li>}</ul>
+    {action === "rename" && <label className="st-rename">对话名称<input autoComplete="off" aria-label="对话名称" required maxLength={200} disabled={busy}
+      value={title} onChange={e => setTitle(e.target.value)}/></label>}
+    {action === "delete" && <p className="st-delete-note">删除后无法恢复。{remaining.some(session => session.isRunning) && "所选对话中包含运行中的会话。"}</p>}
+    {message && <p className="st-action-error" role="alert">{message}</p>}
+    <div className="st-action-footer"><button type="button" data-cancel="" disabled={busy} onClick={close}>取消</button>
+      <button type="submit" className={action === "delete" ? "st-danger" : undefined} disabled={busy || !data.canWrite || (action === "rename" && !title.trim())}>
+        {busy ? "正在" + actionLabels[action] + "…" : message ? "重试失败项" : action === "rename" ? "保存名称" : "确认" + actionLabels[action]}
+      </button></div>
+  </form>;
 }
 
 // Use the semantic sidebar in our SDK wrapper. Its own scroll area keeps native
@@ -286,9 +369,9 @@ function useWorkspace(ctx: OmniPluginContext, enabled: boolean) {
         const list = projects.list();
         // During workspace startup the SDK can still be serving an empty snapshot.
         if (!list.length) { setValue(null); retry = window.setTimeout(connect, 1500); return; }
-        const all = list.flatMap(p => sessions.listByProject(p.id)).filter(s => !s.archived);
+        const all = list.flatMap(p => sessions.listByProject(p.id, { includeArchived: true }));
         all.sort((a, b) => timestamp(b.updatedAt) - timestamp(a.updatedAt));
-        setValue({ projects: list, sessions: all, router, projectId: router.activeProjectId ?? projects.getActive()?.id ?? null,
+        setValue({ projects: list, sessions: all, router, sessionService: sessions, canWrite: ctx.hasPermission("workspace:write"), projectId: router.activeProjectId ?? projects.getActive()?.id ?? null,
           sessionId: router.activeSessionId });
       };
       const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(refresh); };
@@ -360,15 +443,22 @@ function ProjectPicker({ projects, current, pins, select, pin, close }: {
   </div>;
 }
 
-function SessionList({ island, project, data, stars, toggleStar, scope, chooseScope }: {
+function SessionList({ island, project, data, stars, toggleStar, scope, chooseScope, host }: {
   island: boolean; project: Project; data: Workspace; stars: Set<string>; toggleStar: (id: string) => void;
-  scope: string; chooseScope: (id: string) => void;
+  scope: string; chooseScope: (id: string) => void; host: HTMLElement;
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [cursor, go] = useState(0);
   const [focused, setFocused] = useState(false);
   const [limit, setLimit] = useState(60);
+  const [menu, setMenu] = useState("");
+  const [managing, setManaging] = useState(false);
+  const [selected, setSelected] = useState(new Set<string>());
+  const [operation, setOperation] = useState<{ action: SessionAction; targets: Session[] }>();
+  const [notice, setNotice] = useState("");
+  const actionTrigger = useRef<HTMLElement | null>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const projects = new Map(data.projects.map(p => [p.id, p]));
@@ -376,10 +466,30 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
   const list = data.sessions.filter(s => island ? s.projectId === project.id : !scope || s.projectId === scope);
   const groups = sessionGroups(list, names, stars, island, filter, query);
   const results = groups.flatMap(([, items]) => items);
+  const selectedSessions = results.filter(session => selected.has(session.id));
+  const allSelected = !!results.length && selectedSessions.length === results.length;
   const index = Math.min(cursor, results.length - 1);
   const key = focused && results[index]?.id;
   const reset = () => { go(0); setLimit(60); scroll.current?.scrollTo(0, 0); };
   const open = (s: Session) => data.router.openSession(s.projectId, s.id);
+  function toggleSelected(id: string) {
+    setSelected(previous => { const next = new Set(previous); if (next.has(id)) next.delete(id); else next.add(id); return next; });
+  }
+  function start(action: SessionAction, targets: Session[], trigger: HTMLElement) {
+    if (!data.canWrite || !targets.length) return;
+    actionTrigger.current = trigger; setMenu(""); setNotice(""); setOperation({ action, targets });
+  }
+  const closeOperation = () => { setOperation(undefined); if (actionTrigger.current?.isConnected) actionTrigger.current.focus(); else input.current?.focus(); };
+  useEffect(() => { setSelected(new Set()); setMenu(""); }, [query, filter, scope, project.id]);
+  useEffect(() => {
+    if (!menu) return;
+    menuRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
+    const outside = (event: PointerEvent) => {
+      if (event.target instanceof Element && !event.target.closest(".st-session-menu,.st-more-actions")) setMenu("");
+    };
+    document.addEventListener("pointerdown", outside, true);
+    return () => document.removeEventListener("pointerdown", outside, true);
+  }, [menu]);
   useEffect(() => {
     if (key) scroll.current?.querySelector("[data-cursor=true]")?.scrollIntoView({ block: "nearest" });
   }, [key]);
@@ -398,7 +508,7 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
     {!island && <div className="st-stats">
       {filters.map(({ key, label, Icon }) => <button key={key} aria-label={label} aria-pressed={filter === key}
         onClick={() => { setFilter(filter === key ? "all" : key); reset(); }}>
-        <Icon size={15}/><strong>{list.filter(s => matches(s, key, stars)).length}</strong><span>{label}</span>
+        <Icon size={15}/><strong>{list.filter(s => !s.archived && matches(s, key, stars)).length}</strong><span>{label}</span>
       </button>)}
     </div>}
     <div className="st-query"><Search size={14}/>
@@ -417,6 +527,22 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
           {data.projects.map(p => <option value={p.id} key={p.id}>{p.name}</option>)}
         </select>}
     </div>
+    <div className="st-session-tools">
+      <button aria-label={filter === "archived" ? "隐藏归档对话" : "显示归档对话"} aria-pressed={filter === "archived"}
+        onClick={() => { setFilter(filter === "archived" ? "all" : "archived"); reset(); }}><Archive size={13}/>归档 <small>{list.filter(s => s.archived).length}</small></button>
+      <button aria-label={managing ? "退出批量管理" : "批量管理对话"} aria-pressed={managing} disabled={!data.canWrite}
+        title={data.canWrite ? "批量归档和删除对话" : "需要工作区写权限"} onClick={() => { setManaging(!managing); setSelected(new Set()); setMenu(""); }}>
+        {managing ? <X size={13}/> : <ListChecks size={13}/>}<span>{managing ? "完成" : "批量管理"}</span>
+      </button>
+    </div>
+    {managing && <div className="st-batch-actions" aria-label="批量对话操作">
+      <label><input type="checkbox" aria-label="全选当前筛选结果" checked={allSelected}
+        onChange={() => setSelected(allSelected ? new Set() : new Set(results.map(session => session.id)))}/>已选 {selectedSessions.length} / {results.length}</label>
+      <div><button disabled={!selectedSessions.length || !data.canWrite} onClick={e => start(filter === "archived" ? "restore" : "archive", selectedSessions, e.currentTarget)}>
+        {filter === "archived" ? <ArchiveRestore size={13}/> : <Archive size={13}/>}{filter === "archived" ? "恢复" : "归档"}</button>
+        <button className="st-danger" disabled={!selectedSessions.length || !data.canWrite} onClick={e => start("delete", selectedSessions, e.currentTarget)}><Trash2 size={13}/>删除</button></div>
+    </div>}
+    {notice && <div className="st-action-notice" role="status">{notice}</div>}
     <div className="st-scroll-list" ref={scroll}>
       {groups.map(([label, items]) => {
         if (remaining <= 0) return null;
@@ -428,7 +554,9 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
             const starred = stars.has(s.id);
             const name = s.title || "新对话";
             const other = projects.get(s.projectId);
-            return <div className="st-line" key={s.id} data-cursor={s.id === key} aria-current={s.id === data.sessionId ? "page" : undefined}>
+            return <div className="st-line" key={s.id} data-cursor={s.id === key} data-selected={selected.has(s.id)} aria-current={s.id === data.sessionId ? "page" : undefined}
+              onContextMenu={e => { if (!managing) { e.preventDefault(); actionTrigger.current = e.currentTarget.querySelector(".st-more-actions"); setMenu(s.id); } }}>
+              {managing && <input className="st-select-session" type="checkbox" aria-label={"选择对话 " + name} checked={selected.has(s.id)} onChange={() => toggleSelected(s.id)}/>}
               <button className="st-open" title={name} onClick={() => open(s)}>
                 {!island && other ? <ProjectMark project={other}/> : <MessageSquare size={14}/>}
                 <span><strong>{highlighted(name, query)}</strong><small>{island ? s.client : highlighted(other?.name ?? "", query)} · {dateLabel(s.updatedAt)}</small></span>
@@ -436,6 +564,25 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
               </button>
               <button className="st-star" aria-pressed={starred} title={(starred ? "取消星标 " : "星标 ") + name}
                 onClick={() => toggleStar(s.id)}><Star size={13}/></button>
+              {!managing && <button className="st-more-actions" aria-label={"更多操作 " + name} title="更多对话操作" aria-haspopup="menu" aria-expanded={menu === s.id}
+                onClick={e => { e.stopPropagation(); actionTrigger.current = e.currentTarget; setMenu(menu === s.id ? "" : s.id); }}><MoreHorizontal size={16}/></button>}
+              {menu === s.id && <div className="st-session-menu" role="menu" aria-label={"对话操作 " + name} ref={menuRef}
+                onKeyDown={e => {
+                  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setMenu(""); actionTrigger.current?.focus(); }
+                  else if (["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
+                    e.preventDefault(); e.stopPropagation();
+                    const buttons = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
+                    const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+                    const target = e.key === "Home" ? 0 : e.key === "End" ? buttons.length - 1 : (index + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
+                    buttons[target]?.focus();
+                  }
+                }}>
+                <button role="menuitem" disabled={!data.canWrite} onClick={() => start("rename", [s], actionTrigger.current!)}><Pencil size={13}/>重命名</button>
+                <button role="menuitem" disabled={!data.canWrite} onClick={() => start(s.archived ? "restore" : "archive", [s], actionTrigger.current!)}>
+                  {s.archived ? <ArchiveRestore size={13}/> : <Archive size={13}/>}{s.archived ? "恢复归档" : "归档"}</button>
+                <button role="menuitem" className="st-danger" disabled={!data.canWrite} onClick={() => start("delete", [s], actionTrigger.current!)}><Trash2 size={13}/>删除对话</button>
+                {!data.canWrite && <small>需要工作区写权限</small>}
+              </div>}
             </div>;
           })}
         </section>;
@@ -443,6 +590,17 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
       {!results.length && <div className="st-empty">{query ? "没有匹配的会话" : filter !== "all" ? "没有符合条件的会话" : "暂无已加载的会话"}</div>}
       {results.length > limit && <button className="st-more" onClick={() => setLimit(limit + 60)}>显示更多 · 余 {results.length - limit} 条</button>}
     </div>
+    {operation && createPortal(<SessionActionDialog key={operation.action + ":" + operation.targets.map(session => session.id).join(",")} {...operation} data={data} close={closeOperation}
+      complete={succeeded => {
+        if (!succeeded.length) return;
+        const ids = new Set(succeeded.map(session => session.id));
+        setSelected(previous => new Set([...previous].filter(id => !ids.has(id))));
+        setNotice("已" + actionLabels[operation.action] + " " + succeeded.length + " 条对话");
+        if (operation.action === "delete") {
+          succeeded.filter(session => stars.has(session.id)).forEach(session => toggleStar(session.id));
+          navigateAfterDeletion(data, succeeded);
+        }
+      }}/>, host)}
   </div>;
 }
 
@@ -461,7 +619,7 @@ function Navigation({ surface, data, layout, setLayout, favorites, favorite }: {
   const projects = orderedProjects(data.projects, favorites.pins);
   const current = projects.find(p => p.id === data.projectId) ?? projects[0];
   const peek = projects.find(p => p.id === peekId);
-  const recent = peek && data.sessions.filter(s => s.projectId === peek.id).slice(0, 4);
+  const recent = peek && data.sessions.filter(s => s.projectId === peek.id && !s.archived).slice(0, 4);
   const split = layout === "split";
   const island = layout === "island";
   const active = layouts[layout];
@@ -541,10 +699,11 @@ function Navigation({ surface, data, layout, setLayout, favorites, favorite }: {
           </g>
         </svg>
         <button className="st-picker-trigger" title={current.name} onClick={() => show("projects")}><strong>{current.name}</strong><ChevronDown size={15}/></button>
-        <small>{data.sessions.filter(s => s.projectId === current.id).length} 个会话 · {data.sessions.filter(s => s.projectId === current.id && s.isRunning).length} 个运行中</small>
+        <small>{data.sessions.filter(s => s.projectId === current.id && !s.archived).length} 个会话 · {data.sessions.filter(s => s.projectId === current.id && !s.archived && s.isRunning).length} 个运行中</small>
         <div className="st-strip">{shortcuts(4)}</div>
       </div>}
       {!split && <SessionList key={island ? current.id : "stream"} island={island} project={current} data={data}
+        host={aside}
         scope={projects.some(p => p.id === scope) ? scope : ""} chooseScope={chooseScope}
         stars={new Set(favorites.stars)} toggleStar={id => favorite("stars", id)}/>}
     </nav>, scroll)}
@@ -744,7 +903,14 @@ const panelCss = `
   border:1px solid var(--st-edge); background:var(--st-bg); box-shadow:0 4px 14px #13254918,0 2px 5px #1325490a;
 }
 .omni-st button.st-launch { width:38px; height:38px; border-radius:14px; color:var(--st-ink) }
-.omni-st button.st-launch:hover { background:var(--st-surface); border-color:var(--st-ink) }
+.omni-st button.st-launch:hover { background-color:var(--st-surface); border-color:var(--st-ink) }
+@media (max-width:767px) {
+  .omni-st button.st-launch, .omni-st button.st-launch:hover {
+    width:44px; height:44px; right:8px; border:6px solid transparent; border-radius:14px;
+    background-clip:padding-box; box-shadow:inset 0 0 0 1px var(--st-edge);
+  }
+  .omni-st .st-launch svg { width:16px; height:16px }
+}
 .omni-st .st-panel {
   display:flex; flex-direction:column; top:50%; width:min(356px,calc(100% - 28px)); max-height:calc(100% - 22px);
   border-radius:20px; overflow:hidden; box-shadow:0 18px 54px #0c1c3926,0 4px 12px #0c1c390d;
@@ -930,7 +1096,30 @@ const navigationCss = `
 .omni-styled .st-query input { width:0; flex:1 }
 .omni-styled .st-query select { max-width:46%; font-size:11px }
 .omni-styled .st-query option { background:var(--st-solid) }
-.omni-styled .st-line { gap:0; border-radius:var(--st-radius); margin-bottom:var(--st-space); padding:var(--st-padding) 3px var(--st-padding) 7px; border-bottom:1px solid var(--st-rule) }
+.omni-styled .st-line { gap:0; flex-wrap:wrap; border-radius:var(--st-radius); margin-bottom:var(--st-space); padding:var(--st-padding) 3px var(--st-padding) 7px; border-bottom:1px solid var(--st-rule) }
+.omni-styled .st-line[data-selected=true] { background:var(--st-soft) }
+.omni-styled .st-session-tools,.omni-styled .st-batch-actions { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:5px; flex:none; padding:5px 0; font-size:11px; color:var(--st-muted) }
+.omni-styled .st-session-tools button,.omni-styled .st-batch-actions button { padding:0 5px; font-size:11px }
+.omni-styled .st-session-tools [aria-pressed=true] { background:var(--st-soft); color:var(--st-ink) }
+.omni-styled .st-batch-actions { margin-bottom:4px; padding:6px; border-radius:10px; background:var(--st-soft) }
+.omni-styled .st-batch-actions label,.omni-styled .st-batch-actions > div { display:flex; align-items:center; gap:5px }
+.omni-styled .st-select-session,.omni-styled .st-batch-actions input { accent-color:var(--st-ink); flex:none; width:14px; height:14px; margin:0 6px 0 0; cursor:pointer }
+.omni-styled .st-more-actions { width:26px; flex:none; color:var(--st-muted) }
+.omni-styled .st-session-menu { display:flex; flex-wrap:wrap; gap:3px; width:100%; padding:5px 0 3px; border-top:1px solid var(--st-edge); font-size:11px }
+.omni-styled .st-session-menu button { padding:0 6px; font-size:11px; min-height:30px }
+.omni-styled :is(.st-nav,.st-pop) button:disabled { opacity:.4; cursor:default }
+.omni-styled .st-action-notice { color:var(--st-ink); padding:3px 4px; font-size:11px; flex:none }
+.omni-styled :is(.st-nav,.st-pop) .st-danger { color:var(--destructive,#c44343) }
+.omni-styled .st-pop.st-manage { gap:8px; padding:14px; border-radius:14px; z-index:25 }
+.omni-styled .st-manage .st-title { margin:0; justify-content:space-between }
+.omni-styled .st-action-targets { margin:0; padding:8px 10px; list-style:none; background:var(--st-soft); border-radius:9px; font-size:12px; max-height:180px; overflow:auto }
+.omni-styled .st-action-targets li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:3px 0 }
+.omni-styled .st-rename { display:flex; flex-direction:column; gap:5px; font-size:12px }
+.omni-styled .st-rename input { width:100%; box-sizing:border-box; font:inherit; color:var(--st-fg); background:var(--st-paper); border:1px solid var(--st-edge); border-radius:8px; padding:8px; outline-color:var(--st-ink) }
+.omni-styled .st-delete-note,.omni-styled .st-action-error { margin:0; font-size:12px; overflow-wrap:anywhere; line-height:1.6 }
+.omni-styled .st-action-error { color:var(--destructive,#c44343) }
+.omni-styled .st-action-footer { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:5px; padding-top:3px }
+.omni-styled .st-action-footer button { padding:0 10px; font-size:12px; background:var(--st-soft); min-height:32px }
 .omni-styled .st-line:hover,.omni-styled .st-line[data-cursor=true],.omni-styled .st-choice[data-cursor=true] { background:var(--st-soft) }
 .omni-styled .st-line[data-cursor=true],.omni-styled .st-choice[data-cursor=true] { outline:1px solid var(--st-ink); outline-offset:-1px }
 .omni-styled .st-line .st-open { justify-content:start; min-height:var(--st-height); flex:1; text-align:left; gap:7px; padding:1px 0 }

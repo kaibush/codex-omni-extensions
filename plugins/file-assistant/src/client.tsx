@@ -8,7 +8,7 @@ import {
   defineClientPlugin, OmniServices, type OmniFilesService, type OmniProjectSummary
 } from "@codex-omni/plugin-sdk";
 
-type FileSource = Pick<OmniFilesService, "listDirectory" | "readFile"> & { localFile?: (path: string) => File | undefined };
+type FileSource = Pick<OmniFilesService, "listDirectory" | "readFile"> & { readBlob?: (path: string) => Promise<Blob> };
 type Entry = Awaited<ReturnType<FileSource["listDirectory"]>>[number];
 type Project = Pick<OmniProjectSummary, "id" | "name" | "path">;
 type Mode = "tree" | "folders";
@@ -42,7 +42,7 @@ export function resolvePath(value: string, root: string, relativeTo = "") {
   if (!path || /[\0\r\n]/.test(path)) throw new Error("请输入文件或文件夹路径");
   if (/^(?:\/|[a-z]:)/i.test(path)) {
     if (!root || (path !== base && !path.startsWith(base + "/"))) {
-      throw new Error("路径超出项目范围，请切换项目或选择本机文件夹");
+      throw new Error("路径超出当前根目录，请切换项目或选择服务器路径");
     }
     path = path.slice(base.length);
     relativeTo = "";
@@ -58,39 +58,148 @@ export function resolvePath(value: string, root: string, relativeTo = "") {
   return parts.join("/");
 }
 
-export function localFolder(files: File[]) {
-  const root = files[0]?.webkitRelativePath.split("/")[0] || "本机文件";
-  const byPath = new Map<string, File>();
-  const dirs = new Map<string, Map<string, Entry>>([["", new Map()]]);
-  for (const file of files) {
-    const parts = file.webkitRelativePath ? file.webkitRelativePath.split("/").slice(1) : [file.name];
-    if (parts.some(part => !part || part === ".." || part === "." || part.includes("\\"))) continue;
-    let parent = "";
-    for (const [i, name] of parts.entries()) {
-      const path = parent ? parent + "/" + name : name;
-      const isDir = i < parts.length - 1;
-      dirs.get(parent)!.set(name, { name, path, isDir });
-      if (isDir && !dirs.has(path)) dirs.set(path, new Map());
-      if (!isDir) byPath.set(path, file);
-      parent = path;
+type ServerDirectory = {
+  path: string; parent: string | null; roots: { name: string; path: string }[];
+  entries: (Entry & { readable?: boolean })[]; filesListed: boolean;
+};
+type ServerFilesystem = {
+  browse: (path?: string) => Promise<ServerDirectory>;
+  inspectFile: (path: string) => Promise<{ path: string; name: string }>;
+  source: (root: string) => FileSource;
+};
+
+// The SDK asset URL already carries the deployment prefix and the node owning
+// this plugin. Use that same server for the public, authenticated read APIs.
+export function serverFilesystemBase(assetUrl: string) {
+  const match = assetUrl.match(/^(.*?)\/api\/plugins\/[^/]+\/assets\//);
+  return match ? match[1] + "/api/filesystem" : undefined;
+}
+function fullPath(root: string, relative: string) {
+  return root.replace(/\\/g, "/").replace(/\/+$/, "") + "/" + resolvePath(relative || ".", root);
+}
+export function serverParent(path: string) {
+  const normalized = path.replace(/\\/g, "/").replace(/\/+$/, "");
+  const parent = normalized.slice(0, normalized.lastIndexOf("/"));
+  return /^[a-z]:$/i.test(parent) ? parent + "/" : parent || "/";
+}
+function projectAt(path: string, projects: Project[]) {
+  return projects.filter(project => {
+    try { resolvePath(path, project.path); return !!project.path; } catch { return false; }
+  }).sort((a, b) => b.path.length - a.path.length)[0];
+}
+export function serverFilesystem(assetUrl: string, projects: Project[], files?: FileSource, signal?: AbortSignal): ServerFilesystem | undefined {
+  const base = serverFilesystemBase(assetUrl);
+  if (!base) return;
+  async function request(route: string, path?: string) {
+    const response = await fetch(base + route + (path ? "?path=" + encodeURIComponent(path) : ""), {
+      method: "GET", credentials: "include", ...(signal ? { signal } : {})
+    });
+    if (!response.ok) {
+      const data = await response.json().catch(() => ({}));
+      throw new Error(data.message ?? data.error ?? "服务器读取失败 · HTTP " + response.status);
     }
+    return response;
   }
-  const source: FileSource = {
-    localFile: path => byPath.get(path),
-    async listDirectory(_, path = "") {
-      const folder = dirs.get(path);
-      if (!folder) throw new Error("文件夹不存在");
-      return [...folder.values()];
+  const browse: ServerFilesystem["browse"] = async path => {
+    const data = await (await request("/browse", path)).json() as Omit<ServerDirectory, "filesListed" | "entries"> & { entries: { name: string; path: string; readable: boolean }[] };
+    const project = files && projectAt(data.path, projects);
+    // The public filesystem browser lists directories. Within a registered
+    // project, the SDK also supplies files without creating or changing projects.
+    const entries = project ? childrenOf(resolvePath(data.path, project.path), await files!.listDirectory(project.id, resolvePath(data.path, project.path)))
+      .map(entry => ({ ...entry, path: fullPath(project.path, entry.path) }))
+      : data.entries.map(entry => ({ ...entry, isDir: true }));
+    return { ...data, entries, filesListed: !!project };
+  };
+  return {
+    browse,
+    async inspectFile(path) {
+      return (await request("/file/meta", path)).json();
     },
-    async readFile(_, path) {
-      const file = byPath.get(path);
-      if (!file) throw new Error("文件不存在");
-      if (file.size > 2 * 1024 * 1024) throw new Error("文本超过 2 MB");
-      const content = await file.text();
-      return { content, encoding: "utf8" };
+    source(root) {
+      return {
+        async listDirectory(_, relative = "") {
+          const path = fullPath(root, relative);
+          const project = files && projectAt(path, projects);
+          if (project) return childrenOf(resolvePath(path, project.path), await files!.listDirectory(project.id, resolvePath(path, project.path)))
+            .map(entry => ({ ...entry, path: resolvePath(fullPath(project.path, entry.path), root) }));
+          return (await browse(path)).entries.map(entry => ({ ...entry, path: resolvePath(entry.path, root) }));
+        },
+        async readFile(_, path) {
+          const data = await (await request("/file", fullPath(root, path))).json() as { content: string };
+          return { content: data.content, encoding: "utf8" };
+        },
+        async readBlob(path) {
+          return (await request("/file/download", fullPath(root, path))).blob();
+        }
+      };
     }
   };
-  return { version: Date.now(), project: { name: root, id: "local:" + root, path: "" }, source };
+}
+
+function ServerPicker({ filesystem, initialPath, kind, select, dismiss }: {
+  filesystem: ServerFilesystem; initialPath: string; kind: "directory" | "file";
+  select: (path: string, isDirectory: boolean) => void; dismiss: () => void;
+}) {
+  const [input, setInput] = useState(initialPath);
+  const [directory, setDirectory] = useState<ServerDirectory>();
+  const [message, setMessage] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [limit, setLimit] = useState(160);
+  const request = useRef(0);
+  async function load(path?: string) {
+    const id = ++request.current;
+    setBusy(true); setMessage("");
+    try {
+      const next = await filesystem.browse(path);
+      if (id !== request.current) return;
+      setDirectory(next); setInput(next.path); setLimit(160);
+    } catch (error) {
+      if (id === request.current) setMessage(error instanceof Error ? error.message : "目录不可用");
+    } finally { if (id === request.current) setBusy(false); }
+  }
+  useEffect(() => { void load(initialPath || undefined); return () => { request.current++; }; }, [filesystem, initialPath]);
+  async function open(path: string) {
+    const id = ++request.current;
+    setBusy(true); setMessage("");
+    try {
+      if (!/^(?:\/|[a-z]:[\/\\])/i.test(path) || /[\0\r\n]/.test(path)) throw new Error("请输入服务器上的完整文件路径");
+      const file = await filesystem.inspectFile(path);
+      if (id === request.current) select(file.path, false);
+    } catch (error) {
+      if (id === request.current) setMessage(error instanceof Error ? error.message : "文件不可用");
+    } finally { if (id === request.current) setBusy(false); }
+  }
+  const rows = (directory?.entries ?? []).filter(entry => kind === "file" || entry.isDir)
+    .sort((a, b) => Number(b.isDir) - Number(a.isDir) || collate.compare(a.name, b.name));
+  return <div className="fa-server" aria-label={kind === "directory" ? "选择服务器文件夹" : "选择服务器文件"}>
+    <div className="fa-filerow"><strong>{kind === "directory" ? "选择服务器文件夹" : "选择服务器文件"}</strong>
+      <button aria-label="取消服务器路径选择" onClick={dismiss}><X size={16}/></button>
+    </div>
+    <form className="fa-jump" onSubmit={e => { e.preventDefault(); if (!busy) void (kind === "file" ? open(input.trim()) : load(input.trim() || undefined)); }}>
+      <div><input autoFocus disabled={busy} aria-label="服务器完整路径" placeholder={kind === "file" ? "/root/project/README.md" : "/root/project"} value={input}
+        onKeyDown={e => { if (e.key === "Escape") { e.stopPropagation(); dismiss(); } }} onChange={e => setInput(e.target.value)}/>
+        <button type="submit" disabled={busy}>{kind === "file" ? "打开文件" : "前往"}</button></div>
+    </form>
+    <div className="fa-roots">{directory?.roots.map(root => <button key={root.path} title={root.path} disabled={busy} onClick={() => void load(root.path)}><House size={14}/>{root.name}</button>)}</div>
+    <div className="fa-path"><button aria-label="服务器上级目录" disabled={busy || !directory?.parent} onClick={() => void load(directory?.parent ?? undefined)}><ArrowUp size={15}/></button>
+      <span title={directory?.path}>{directory?.path || "正在读取服务器目录…"}</span>
+      <button aria-label="刷新服务器目录" disabled={busy} onClick={() => void load(directory?.path || initialPath || undefined)}><RefreshCw size={15}/></button>
+    </div>
+    <span className="fa-server-note">浏览当前 Codex Omni 或子 agent 所在服务器。{kind === "file" && !directory?.filesListed ? "项目外文件请输入完整路径。" : ""}</span>
+    {message && <Feedback message={message}/>}
+    <div className="fa-scroll" aria-busy={busy}>
+      {!directory ? <Feedback message={busy ? "正在加载…" : "可输入服务器路径后重试"}/> : <ul className="fa-branch">
+        {rows.slice(0, limit).map(entry => <li key={entry.path}><button className="fa-item" title={entry.path} disabled={busy || entry.readable === false}
+          onClick={() => void (entry.isDir ? load(entry.path) : open(entry.path))}>
+          {entry.isDir ? <Folder size={17}/> : <FileText size={17}/>}<span>{entry.name}</span>{entry.isDir && <ChevronRight size={14}/>}
+        </button></li>)}
+        {rows.length > limit && <li><button className="fa-more" onClick={() => setLimit(n => n + 160)}>显示更多 · 剩余 {rows.length - limit} 项</button></li>}
+        {!rows.length && <li><Feedback message="当前目录没有可浏览的条目"/></li>}
+      </ul>}
+    </div>
+    {kind === "directory" && <button className="fa-select-directory" disabled={busy || !!message || !directory || input.trim() !== directory.path}
+      onClick={() => directory && select(directory.path, true)}>选择此文件夹</button>}
+  </div>;
 }
 
 function PathPicker({ project, source, directory, move, dismiss }: {
@@ -282,7 +391,7 @@ export async function htmlDocument({ source, projectId, path }: Location, text: 
       let url = cache.get(target);
       if (!url) {
         if (++requests > 48) throw new Error();
-        let blob = source.localFile?.(target);
+        let blob = kind === "media" ? await source.readBlob?.(target) : undefined;
         if (!blob || kind !== "media") {
           if (kind === "media" && extension(target) !== "svg") throw new Error();
           const data = previewText(await source.readFile(projectId, target));
@@ -444,8 +553,8 @@ function Reader({ projectId, source, path, back }: Location & { back: () => void
   const [preview, setPreview] = useState(false);
   const { result, retry } = useReader(async () => {
     if (binary) {
-      const blob = source.localFile?.(path);
-      if (!blob) throw new Error("项目接口仅提供文本，可通过本机文件选择器打开该媒体文件。");
+      const blob = await source.readBlob?.(path);
+      if (!blob) throw new Error("当前服务器接口无法读取该媒体文件，请选择服务器文件路径后重试。");
       return { blob } as const;
     }
     return previewText(await source.readFile(projectId, path));
@@ -531,13 +640,13 @@ function Branch(props: BranchProps) {
   </ul>;
 }
 
-function Browser({ project, source, mode, setMode }: {
-  project: Project; source: FileSource; mode: Mode; setMode: (mode: Mode) => void;
+function Browser({ project, source, mode, setMode, initialFile = "" }: {
+  project: Project; source: FileSource; mode: Mode; setMode: (mode: Mode) => void; initialFile?: string;
 }) {
   const [jump, setJump] = useState(false);
-  const [directory, setDirectory] = useState("");
-  const [expanded, setExpanded] = useState(new Set<string>());
-  const [file, setFile] = useState("");
+  const [directory, setDirectory] = useState(parentPath(initialFile));
+  const [expanded, setExpanded] = useState(new Set(ancestors(parentPath(initialFile))));
+  const [file, setFile] = useState(initialFile);
   const [query, setQuery] = useState("");
   const [revision, setRevision] = useState(0);
   const crumbs = useRef<HTMLElement>(null);
@@ -661,7 +770,8 @@ export default defineClientPlugin({
       const active = projects.getActive() ?? list.find(p => p.id === activeId) ?? null;
       return {
         projects: orderProjects(list, active), active: active?.id ?? "",
-        source: ctx.optional(OmniServices.Files), dark: theme?.resolvedPolarity === "dark"
+        source: ctx.optional(OmniServices.Files), dark: theme?.resolvedPolarity === "dark",
+        serverAsset: ctx.assetUrl("illustrations/cover.svg")
       };
     }
     let state = { ...workspace(), visible: false, minimized: false, chosen: "" };
@@ -676,9 +786,9 @@ export default defineClientPlugin({
         const prev = state.projects[i];
         return p.id === prev.id && p.name === prev.name && p.path === prev.path;
       });
-      if (unchanged && next.dark === state.dark && next.active === state.active && !!next.source === !!state.source) return;
+      if (unchanged && next.dark === state.dark && next.active === state.active && !!next.source === !!state.source && next.serverAsset === state.serverAsset) return;
       const keep = state.chosen !== next.active && next.projects.some(p => p.id === state.chosen);
-      update({ ...next, chosen: keep ? state.chosen : "", visible: state.visible && !!next.projects.length });
+      update({ ...next, chosen: keep ? state.chosen : "" });
     }
     ctx.get(OmniServices.Projects).subscribe(refresh);
     ctx.optional(OmniServices.Router)?.subscribe(refresh);
@@ -695,23 +805,24 @@ export default defineClientPlugin({
     ctx.ui.registerMenu({ id: "file-assistant-menu", menuId: "header/more", label: "文件助手", icon: "folder-open", command: "file-assistant.toggle" });
 
     function Assistant() {
-      const { projects, chosen, active, dark, visible, minimized, source } = useSyncExternalStore(subscribe, snapshot, snapshot);
-      const [local, setLocal] = useState<ReturnType<typeof localFolder>>();
+      const { projects, chosen, active, dark, visible, minimized, source, serverAsset } = useSyncExternalStore(subscribe, snapshot, snapshot);
+      const filesystem = React.useMemo(() => serverFilesystem(serverAsset, projects, source, ctx.scope.signal), [serverAsset, projects, source]);
+      const [selected, setSelected] = useState<{ project: Project; source: FileSource; file: string; revision: number }>();
       const [wide, setWide] = useState(false);
       const [pick, setPick] = useState(false);
-      const inputDir = useRef<HTMLInputElement>(null);
-      const inputFiles = useRef<HTMLInputElement>(null);
+      const [picker, setPicker] = useState<"directory" | "file">();
       useEffect(() => {
-        if (!visible) { setLocal(undefined); setWide(false); setPick(false); }
+        if (!visible) { setSelected(undefined); setWide(false); setPick(false); setPicker(undefined); }
       }, [visible]);
-      function selectLocal(e: React.ChangeEvent<HTMLInputElement>) {
-        const files = Array.from(e.target.files ?? []);
-        e.target.value = "";
-        if (!files.length) return;
-        setLocal(localFolder(files));
-        setPick(false);
+      useEffect(() => { setSelected(undefined); setPick(false); setPicker(undefined); }, [serverAsset]);
+      function selectServer(path: string, isDirectory: boolean) {
+        if (!filesystem) return;
+        const root = isDirectory ? path : serverParent(path);
+        setSelected({ project: { id: "server:" + root, name: root.replace(/\\/g, "/").split("/").filter(Boolean).at(-1) || root, path: root },
+          source: filesystem.source(root), file: isDirectory ? "" : resolvePath(path, root), revision: Date.now() });
+        setPick(false); setPicker(undefined);
       }
-      const project = local?.project ?? projects.find(p => p.id === chosen) ?? projects[0];
+      const project = selected?.project ?? projects.find(p => p.id === chosen) ?? projects[0];
       const [mode, setMode] = useState<Mode>("tree");
       const launch = useDrag();
       const panel = useDrag();
@@ -719,7 +830,7 @@ export default defineClientPlugin({
       const dialog = useRef<HTMLElement>(null);
       const shown = visible && !minimized;
       useEffect(() => {
-        if (!shown) return;
+        if (!shown || picker) return;
         dialog.current?.focus({ preventScroll: true });
         function escape(e: KeyboardEvent) {
           if (e.key !== "Escape" || e.defaultPrevented || e.isComposing) return;
@@ -730,9 +841,12 @@ export default defineClientPlugin({
         }
         window.addEventListener("keydown", escape, true);
         return () => window.removeEventListener("keydown", escape, true);
-      }, [shown]);
-      const example = React.useMemo(() => project && !local && !source ? exampleSource(project) : undefined, [project, source, local]);
-      if (!visible && !project) return null;
+      }, [shown, picker]);
+      const example = React.useMemo(() => project && !selected && !source ? exampleSource(project) : undefined, [project, source, selected]);
+      const projectSource = React.useMemo(() => project && source ? {
+        listDirectory: source.listDirectory.bind(source), readFile: source.readFile.bind(source),
+        ...(filesystem ? { readBlob: filesystem.source(project.path).readBlob } : {})
+      } : undefined, [project, source, filesystem]);
       return <div className="omni-fa" data-dark={dark} data-open={shown}>
         <style>{styles}</style>
         <button data-float="" className="fa-launch" aria-label={minimized ? "继续浏览文件" : "打开文件助手"} hidden={shown} ref={trigger}
@@ -745,7 +859,7 @@ export default defineClientPlugin({
           <header>
             <div className="fa-handle" {...panel.handlers} title="拖动文件助手">
               <Folders size={18}/><strong>文件助手</strong>
-              {local ? <small>本机</small> : !source && project && <small>示例文件</small>}
+              {selected ? <small>服务器</small> : !source && project && <small>示例文件</small>}
               <GripHorizontal className="fa-grip" size={16}/>
             </div>
             <button title={wide ? "还原大小" : "放大预览"} aria-label={wide ? "还原大小" : "放大预览"} onClick={() => setWide(!wide)}>
@@ -754,30 +868,33 @@ export default defineClientPlugin({
             <button aria-label="收起文件助手" title="收起并保留位置" onClick={() => update({ minimized: true })}><Minus size={17}/></button>
             <button aria-label="关闭文件助手" title="关闭" onClick={close}><X size={17}/></button>
           </header>
-          {!project ? <Feedback message="请先打开一个项目"/> : <>
+          <>
             <div className="fa-project">
-              <label title={project.path}><FolderOpen size={17}/>
-                <select value={project.id} aria-label="选择项目" onChange={e => {
-                  setLocal(undefined); setPick(false);
+              <label title={project?.path}><FolderOpen size={17}/>
+                <select value={project?.id ?? ""} aria-label="选择项目" disabled={!project} onChange={e => {
+                  setSelected(undefined); setPick(false); setPicker(undefined);
                   update({ chosen: e.target.value === active ? "" : e.target.value });
                 }}>
-                  {local && <option value={local.project.id}>{local.project.name} · 本机</option>}
+                  {!project && <option value="">选择服务器路径</option>}
+                  {selected && <option value={selected.project.id}>{selected.project.name} · 服务器</option>}
                   {projects.map(p => <option key={p.id} value={p.id}>{p.name}{active === p.id ? " · 当前项目" : ""}</option>)}
                 </select>
                 <ChevronsUpDown size={15}/>
               </label>
-              {active && (chosen || local) && <button onClick={() => { setLocal(undefined); setPick(false); update({ chosen: "" }); }}>回到当前</button>}
-              <button title="选择本机文件或文件夹" aria-label="选择本机路径" aria-expanded={pick} onClick={() => setPick(!pick)}><FolderInput size={18}/></button>
+              {active && (chosen || selected) && <button onClick={() => { setSelected(undefined); setPick(false); setPicker(undefined); update({ chosen: "" }); }}>回到当前</button>}
+              <button title="选择服务器文件或文件夹" aria-label="选择服务器路径" aria-expanded={pick} onClick={() => setPick(!pick)}><FolderInput size={18}/></button>
             </div>
-            <input hidden multiple type="file" ref={inputDir} {...{ webkitdirectory: "" }} onChange={selectLocal}/>
-            <input hidden multiple type="file" ref={inputFiles} onChange={selectLocal}/>
-            {pick && <div className="fa-local">
-              <button onClick={() => inputDir.current?.click()}>选择本机文件夹</button>
-              <button onClick={() => inputFiles.current?.click()}>选择本机文件</button>
-              <span>仅在此窗口读取，关闭后清除。</span>
+            {pick && <div className="fa-picker-options">
+              <button onClick={() => { setPicker("directory"); setPick(false); }}>选择服务器文件夹</button>
+              <button onClick={() => { setPicker("file"); setPick(false); }}>选择服务器文件</button>
+              <span>读取当前 Codex Omni 或子 agent 所在服务器的路径。</span>
             </div>}
-            <Browser key={JSON.stringify([project.id, project.path, !!source, local?.version])} project={project} source={local?.source ?? source ?? example!} mode={mode} setMode={setMode}/>
-          </>}
+            {picker ? filesystem ? <ServerPicker key={picker} filesystem={filesystem} initialPath={project?.path ?? ""} kind={picker} select={selectServer} dismiss={() => setPicker(undefined)}/>
+              : <Feedback message="当前环境未提供服务器文件接口"/>
+              : project ? <Browser key={JSON.stringify([serverAsset, project.id, project.path, !!source, selected?.revision])} project={project}
+                source={selected?.source ?? projectSource ?? example!} mode={mode} setMode={setMode} initialFile={selected?.file ?? ""}/>
+                : <Feedback message="请选择服务器文件夹或文件"/>}
+          </>
         </section>}
       </div>;
     }
@@ -818,7 +935,7 @@ const styles = `
 .omni-fa button,.omni-fa select,.omni-fa input { font:inherit; color:inherit; border:0; background:transparent; margin:0; padding:0 }
 .omni-fa button,.omni-fa select { cursor:pointer }
 .omni-fa button { display:inline-flex; align-items:center; justify-content:center; gap:5px; border-radius:8px; min-height:30px; min-width:30px; position:relative }
-.omni-fa button:hover:not(:disabled) { background:var(--fa-soft); color:var(--fa-ink) }
+.omni-fa button:hover:not(:disabled) { background-color:var(--fa-soft); color:var(--fa-ink) }
 .omni-fa button:disabled { opacity:.36; cursor:default }
 .omni-fa button:focus-visible,.omni-fa select:focus-visible,.omni-fa pre:focus-visible { outline:2px solid var(--fa-ink); outline-offset:-2px }
 .omni-fa svg { flex:none }
@@ -834,6 +951,13 @@ const styles = `
   color:var(--fa-ink); touch-action:none; user-select:none;
 }
 .omni-fa .fa-launch svg { fill:var(--fa-wash) }
+@media (max-width:767px) {
+  .omni-fa .fa-launch {
+    --fa-w:44px; --fa-h:44px; --fa-x:calc(100% - var(--fa-w) - 8px); --fa-top:calc(43% + 24px);
+    border:6px solid transparent; background-clip:padding-box; box-shadow:inset 0 0 0 1px var(--fa-edge);
+  }
+  .omni-fa .fa-launch svg { width:16px; height:16px }
+}
 .omni-fa .fa-launch i { width:9px; height:9px; border:2px solid var(--fa-bg); background:var(--fa-ink); border-radius:50%; position:absolute; right:1px; top:1px }
 .omni-fa .fa-panel {
   --fa-w:min(404px,calc(100% - 16px)); --fa-h:min(592px,calc(100% - 20px)); --fa-top:calc((100% - var(--fa-h)) / 2);
@@ -892,11 +1016,21 @@ const styles = `
 .omni-fa .fa-feedback button { margin-left:7px; color:var(--fa-ink) }
 .omni-fa .fa-notice { position:absolute; right:0; top:100%; z-index:1; font-size:12px; padding:4px 10px; white-space:nowrap; border-radius:8px; color:var(--fa-bg); background:var(--fa-fg) }
  .omni-fa .fa-panel[data-wide=true] { --fa-w:calc(100% - 16px); --fa-h:calc(100% - 16px); border-radius:14px }
-.omni-fa .fa-local,.omni-fa .fa-jump div { display:flex; flex-wrap:wrap; align-items:center; gap:5px }
-.omni-fa .fa-local,.omni-fa .fa-jump { margin:6px 14px; font-size:12px; color:var(--fa-sub) }
-.omni-fa .fa-local span,.omni-fa .fa-jump span { display:block; width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
-.omni-fa .fa-local button,.omni-fa .fa-jump button[type=submit],.omni-fa .fa-path .fa-edit { padding:0 8px; background:var(--fa-soft); color:var(--fa-ink) }
+.omni-fa .fa-picker-options,.omni-fa .fa-jump div { display:flex; flex-wrap:wrap; align-items:center; gap:5px }
+.omni-fa .fa-picker-options,.omni-fa .fa-jump { margin:6px 14px; font-size:12px; color:var(--fa-sub) }
+.omni-fa .fa-picker-options span,.omni-fa .fa-jump span { display:block; width:100%; overflow-wrap:anywhere }
+.omni-fa .fa-picker-options button,.omni-fa .fa-jump button[type=submit],.omni-fa .fa-path .fa-edit { padding:0 8px; background:var(--fa-soft); color:var(--fa-ink) }
 .omni-fa .fa-jump input { flex:1; min-width:0; border:1px solid var(--fa-edge); border-radius:8px; height:32px; padding:0 6px }
+.omni-fa .fa-server { min-height:0; flex:1; display:flex; flex-direction:column; padding:6px 14px 12px; overflow:auto }
+.omni-fa .fa-server .fa-jump,.omni-fa .fa-server .fa-path { margin:6px 0; flex:none }
+.omni-fa .fa-server .fa-path { display:flex; align-items:center; gap:4px }
+.omni-fa .fa-server .fa-path span { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.omni-fa .fa-server .fa-scroll { flex:1; min-height:60px }
+.omni-fa .fa-server .fa-scroll[aria-busy=true] { opacity:.6 }
+.omni-fa .fa-server .fa-item { display:flex; width:100%; border-radius:9px }
+.omni-fa .fa-server-note { font-size:11px; color:var(--fa-sub); margin-bottom:6px; flex:none }
+.omni-fa .fa-roots { display:flex; flex-wrap:wrap; gap:4px; flex:none; font-size:12px; color:var(--fa-ink) }
+.omni-fa .fa-select-directory { background:var(--fa-wash); color:var(--fa-ink); margin-top:8px; font-size:12px; flex:none }
 .omni-fa .fa-path .fa-edit { font-size:12px; flex:none }
 .omni-fa .fa-listing,.omni-fa .fa-reader { overflow:auto }
 .omni-fa .fa-switch,.omni-fa .fa-run { display:flex; align-items:center; gap:4px; font-size:12px; padding-top:5px; flex:none; color:var(--fa-sub) }
