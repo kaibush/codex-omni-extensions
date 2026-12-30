@@ -1598,6 +1598,13 @@ export default defineClientPlugin({
                 aria-pressed={snap.timer.status === "running"}
                 onClick={() => actions.toggle()}
               >
+                <svg key={snap.timer.status} className="fr-action-icon" viewBox="0 0 20 20" aria-hidden="true">
+                  {snap.timer.status === "completed" ? (
+                    <path className="fr-check" d="M3 10l5 5 9-10" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" pathLength="1" />
+                  ) : (
+                    <path fill="currentColor" d={snap.timer.status === "running" ? "M4 3h4v14H4zM12 3h4v14h-4z" : "M5 2l12 8-12 8z"} />
+                  )}
+                </svg>
                 {primaryBtnLabel}
               </button>
               <button
@@ -1611,6 +1618,9 @@ export default defineClientPlugin({
               </button>
             </div>
 
+            <div role="status" className="fr-completion">
+              {snap.timer.status === "completed" ? spec.label + "已完成" : ""}
+            </div>
             {snap.timer.status === "completed" && (
               <button
                 type="button"
@@ -2004,7 +2014,19 @@ const PANEL_STYLES = `
 .omni-fr .fr-icon-btn:hover {
   background: rgba(255, 255, 255, 0.15);
 }
+.omni-fr .fr-completion {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.omni-fr .fr-action-icon { width: 16px; height: 16px; flex-shrink: 0; }
 .omni-fr .fr-primary-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   min-width: 104px;
   height: 36px;
   padding: 0 18px;
@@ -2245,6 +2267,26 @@ const PANEL_STYLES = `
   opacity: 0.72;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .omni-fr .fr-action-icon, .omni-fr .fr-next-banner {
+    animation: omni-fr-reveal 220ms cubic-bezier(.22,1,.36,1);
+  }
+  .omni-fr .fr-check {
+    stroke-dasharray: 1;
+    animation: omni-fr-complete 380ms ease-out;
+  }
+}
+@keyframes omni-fr-reveal {
+  from { opacity: 0; transform: translateY(3px); }
+}
+@keyframes omni-fr-complete {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .omni-fr .fr-arc, .omni-fr .fr-orb, .omni-fr button { transition: none; }
+  .omni-fr .fr-orb, .omni-fr button:active { transform: none !important; }
+}
 @container (max-width: 240px) {
   .omni-fr { padding: 8px; gap: 8px; }
   .omni-fr .fr-dial-wrap { width: min(146px, 90%); }

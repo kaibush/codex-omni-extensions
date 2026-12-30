@@ -9,6 +9,7 @@
 ```text
 codex-omni-extensions/
 ├── themes/                         # 主题包（每个子目录独立对应一个 .omni-pkg）
+│   ├── tidal-glass/                # 潮汐琉璃（日夜渐变、低动效静帧）
 │   ├── ios27-celosia/              # iOS 27 · 叠浪 Celosia（暖米白叠浪与雾感淡紫液态玻璃）
 │   ├── ios27-glow/                 # iOS 27 · 霓光 Glow（柔和棱镜流彩与悬浮胶囊泛光）
 │   ├── ios27-halo/                 # iOS 27 · 光晕 Halo（低饱和银紫同心光环液态玻璃）
@@ -40,6 +41,7 @@ codex-omni-extensions/
 ├── scripts/
 │   ├── link-sdk.mjs                # 自动同步并链接 @codex-omni/plugin-sdk 与 @omni-studio/packager
 │   ├── omni-ext.mjs                # 校验 / 打包 / 热发布 / 真机热推 / 脚手架 CLI
+│   ├── bake-tidal-glass.mjs        # 用 Paper Shaders 离线生成潮汐琉璃 SVG
 │   ├── render-paper-cove.py        # 重新渲染晴湾纸舟的日夜水面（NumPy、Pillow）
 │   └── render-wallpapers.py        # 自然光影壁纸渲染脚本
 └── .github/workflows/
@@ -59,6 +61,21 @@ pnpm ext:pack       # 打包全部 .omni-pkg 到 dist-packages/ 并生成 SHA256
 ```
 
 > SDK 自动解析顺序：`OMNI_STUDIO_SDK_ROOT` 环境变量 -> 同级目录 `../codex-omni-studio` -> 自动浅克隆 `codex-omni-studio` 到 `.studio-sdk/`。本地开发与 GitHub Actions 均开箱即用。
+
+## 导出配色与验证新作品
+
+把主题的亮色和暗色变量写入 `dist-packages/<主题 ID>.css`。在 Studio 的「主题工坊 → 主题 → 包信息与明暗配色」展开「导入或导出 tweakcn / shadcn 配色」，载入文件并应用。配色文件只携带颜色变量。壁纸、布局和插件入口由完整的 `.omni-pkg` 提供。
+
+```bash
+pnpm ext:palette themes/ios27-halo themes/tidal-glass
+pnpm ext:palette --out dist-packages/palettes    # 导出全部主题配色
+pnpm ext:pack themes/tidal-glass plugins/focus-ritual
+```
+
+- **潮汐琉璃 1.0.0** 使用 `@paper-design/shaders` 的 MeshGradient 离线渲染日夜两张 WebP，再与潮线合成包内 SVG。预览时切换 `#day`、`#night`、`#live`、`#night-live`。开启系统减少动态效果后，日夜各自使用静帧。宿主的低负载和静态模式也选用静帧。减少透明度时侧栏和卡片使用实色。
+- **心流仪式台 1.0.4** 在工作台内打开「心流仪式台」，依次检查开始、暂停、继续、完成和下一阶段。完成时有读屏提示。开启系统减少动态效果后，呼吸节律由文字和倒计时提示。
+
+壁纸已入库。需要重新制图时执行 `pnpm exec playwright install chromium` 与 `pnpm bake:tidal-glass`，生成机需要 WebGL 2。发布更新前递增对应版本并执行 `pnpm typecheck`、`pnpm test`、`pnpm ext:check`。生成器与浏览器依赖只在开发端使用。[Paper Shaders 源码与许可](https://github.com/paper-design/shaders)
 
 ## 市场封面
 

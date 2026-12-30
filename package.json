@@ -9,6 +9,8 @@
     "sdk:sync": "node scripts/link-sdk.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
+    "ext:palette": "node scripts/omni-ext.mjs palette",
+    "bake:tidal-glass": "node scripts/bake-tidal-glass.mjs",
     "ext:list": "node scripts/omni-ext.mjs list",
     "ext:check": "node scripts/omni-ext.mjs check",
     "ext:pack": "node scripts/omni-ext.mjs pack",
@@ -17,11 +19,13 @@
     "ext:new": "node scripts/omni-ext.mjs new"
   },
   "devDependencies": {
+    "@paper-design/shaders": "0.0.84",
     "@types/node": "^24.2.1",
     "@types/react": "^19.1.1",
     "@types/react-dom": "^19.1.1",
     "esbuild": "^0.25.0",
     "lucide-react": "^1.96.0",
+    "playwright": "1.62.1",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "typescript": "^5.9.2",

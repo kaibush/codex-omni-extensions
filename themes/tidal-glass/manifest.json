@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.tidal-glass",
+  "name": "潮汐琉璃",
+  "enName": "Tidal Glass",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "浅海、珊瑚与云母白在日光下交汇，入夜转为靛青与深海绿。玻璃面板下的三层潮线缓慢起伏。",
+  "engines": {
+    "codexOmni": ">=0.2.0"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "themes": [
+      {
+        "id": "tidal-glass",
+        "name": "潮汐琉璃",
+        "enName": "Tidal Glass",
+        "category": "glass",
+        "badge": "Tidal Glass",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "adaptive",
+        "scene": "none",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/tidal-glass.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "glass",
+          "headerSurface": "floating-glass",
+          "workbenchSurface": "glass",
+          "workbenchTabStyle": "pill",
+          "chatWidth": "standard",
+          "execRailStyle": "soft-chip",
+          "composerStyle": "floating",
+          "settingsSurface": "glass"
+        },
+        "description": "浅海、珊瑚与云母白在日光下交汇，入夜转为靛青与深海绿。玻璃面板下的三层潮线缓慢起伏。",
+        "layoutHint": "左侧导航 · 海玻璃面板",
+        "liveFxLabel": "潮线起伏",
+        "themeColorLight": "#edf7f7",
+        "themeColorDark": "#0b1c29",
+        "preview": {
+          "canvas": "#edf7f7",
+          "surface": "rgba(255,255,255,0.82)",
+          "sidebar": "rgba(238,249,248,0.78)",
+          "accent": "#066661",
+          "accentSoft": "rgba(6,102,97,0.09)",
+          "text": "#112f39",
+          "border": "rgba(17,47,57,0.15)",
+          "isDarkBias": false
+        },
+        "tokens": {
+          "light": {
+            "--background": "#edf7f7",
+            "--foreground": "#112f39",
+            "--card": "rgba(255,255,255,0.82)",
+            "--card-foreground": "#112f39",
+            "--popover": "rgba(255,255,255,0.97)",
+            "--popover-foreground": "#112f39",
+            "--primary": "#066661",
+            "--primary-foreground": "#ffffff",
+            "--secondary": "rgba(238,249,248,0.87)",
+            "--secondary-foreground": "#112f39",
+            "--muted": "rgba(238,249,248,0.82)",
+            "--muted-foreground": "#46646c",
+            "--accent": "rgba(6,102,97,0.09)",
+            "--accent-foreground": "#112f39",
+            "--border": "rgba(17,47,57,0.15)",
+            "--input": "rgba(6,102,97,0.32)",
+            "--ring": "#066661",
+            "--sidebar": "rgba(238,249,248,0.78)",
+            "--sidebar-foreground": "#112f39",
+            "--sidebar-accent": "rgba(6,102,97,0.09)",
+            "--sidebar-accent-foreground": "#066661",
+            "--sidebar-border": "rgba(17,47,57,0.15)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(255,255,255,0.82)",
+            "--studio-user-bg": "rgba(238,249,248,0.9)",
+            "--studio-user-border": "rgba(17,47,57,0.15)",
+            "--live-accent": "#066661",
+            "--live-accent-fg": "#ffffff",
+            "--live-accent-soft": "rgba(6,102,97,0.09)",
+            "--live-accent-border": "rgba(6,102,97,0.32)"
+          },
+          "dark": {
+            "--background": "#0b1c29",
+            "--foreground": "#eaf8fa",
+            "--card": "rgba(15,35,48,0.82)",
+            "--card-foreground": "#eaf8fa",
+            "--popover": "rgba(15,35,48,0.97)",
+            "--popover-foreground": "#eaf8fa",
+            "--primary": "#78dfcf",
+            "--primary-foreground": "#062d30",
+            "--secondary": "rgba(10,29,42,0.87)",
+            "--secondary-foreground": "#eaf8fa",
+            "--muted": "rgba(10,29,42,0.82)",
+            "--muted-foreground": "#b1cbd1",
+            "--accent": "rgba(120,223,207,0.14)",
+            "--accent-foreground": "#eaf8fa",
+            "--border": "rgba(234,248,250,0.15)",
+            "--input": "rgba(120,223,207,0.32)",
+            "--ring": "#78dfcf",
+            "--sidebar": "rgba(10,29,42,0.78)",
+            "--sidebar-foreground": "#eaf8fa",
+            "--sidebar-accent": "rgba(120,223,207,0.14)",
+            "--sidebar-accent-foreground": "#78dfcf",
+            "--sidebar-border": "rgba(234,248,250,0.15)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(15,35,48,0.82)",
+            "--studio-user-bg": "rgba(10,29,42,0.9)",
+            "--studio-user-border": "rgba(234,248,250,0.15)",
+            "--live-accent": "#78dfcf",
+            "--live-accent-fg": "#062d30",
+            "--live-accent-soft": "rgba(120,223,207,0.14)",
+            "--live-accent-border": "rgba(120,223,207,0.32)"
+          }
+        },
+        "customCss": "@media (prefers-reduced-transparency: reduce) { html[data-ui-theme=\"tidal-glass\"] { --card: #ffffff; --sidebar: #eef9f8; --studio-surface: #ffffff; } html.dark[data-ui-theme=\"tidal-glass\"] { --card: #0f2330; --sidebar: #0a1d2a; --studio-surface: #0f2330; } }"
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "玻璃",
+      "日夜",
+      "潮汐",
+      "MeshGradient"
+    ],
+    "previewPreset": "workspace-chat"
+  }
+}

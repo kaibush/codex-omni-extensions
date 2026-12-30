@@ -6,6 +6,7 @@
  * Commands:
  *   node scripts/omni-ext.mjs list
  *   node scripts/omni-ext.mjs check [dir...]
+ *   node scripts/omni-ext.mjs palette [theme-dir...] [--out dist-packages]
  *   node scripts/omni-ext.mjs pack [dir...] [--out dist-packages]
  *   node scripts/omni-ext.mjs publish [dir...] [--changed [baseRef]] [--registry <url>] [--token <tok>]
  *   node scripts/omni-ext.mjs push <dir> [--host <url>] [--token <devToken>]
@@ -154,6 +155,16 @@ async function compileAndPack(relDir) {
     fileCount: Object.keys(verified.files).length,
     archiveBuffer: built.archiveBuffer
   };
+}
+
+function paletteBlock(selector, values) {
+  const declarations = Object.entries(values).map(([key, value]) => {
+    if (!/^--[a-z0-9-]+$/i.test(key) || /[;{}<>]/.test(value)) {
+      throw new Error(`Invalid token ${key}`);
+    }
+    return `  ${key}: ${value};`;
+  });
+  return [`${selector} {`, ...declarations, "}"].join("\n");
 }
 
 function parseFlags(argv) {
@@ -329,6 +340,28 @@ async function main() {
       console.log(
         `✓ ${res.relDir.padEnd(34)} ${res.manifest.id}@${res.manifest.version} (${res.fileCount} files, ${res.archiveBuffer.length}B, sha256=${res.sha256.slice(0, 12)})`
       );
+    }
+    return;
+  }
+
+  if (cmd === "palette") {
+    const dirs = positional.length ? positional : targets.filter(dir => dir.startsWith("themes/"));
+    const outDir = path.resolve(repoRoot, typeof flags.out === "string" ? flags.out : "dist-packages");
+    const palettes = new Map();
+    for (const dir of dirs) {
+      const { manifest } = await compileAndPack(dir);
+      if (!manifest.contributes.themes.length) throw new Error(`${dir}: no theme found`);
+      for (const { id, tokens } of manifest.contributes.themes) {
+        const file = path.join(outDir, id.replace(/[^a-z0-9-]/gi, "-") + ".css");
+        if (palettes.has(file)) throw new Error(`Duplicate theme palette: ${id}`);
+        const css = paletteBlock(":root", tokens.light) + "\n\n" + paletteBlock(".dark", tokens.dark);
+        palettes.set(file, css + "\n");
+      }
+    }
+    mkdirSync(outDir, { recursive: true });
+    for (const [file, css] of palettes) {
+      writeFileSync(file, css);
+      console.log(`✓ ${file}`);
     }
     return;
   }
