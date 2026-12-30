@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.ios27-golden-gate",
+  "name": "macOS 27 · 暮湾 Golden Gate",
+  "enName": "macOS 27 Golden Gate",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "灵感源自 WWDC26 macOS 27 Golden Gate 晨雾暮湾，极柔层叠雾光与温暖暮色地平线，专为长时间沉浸写代码打磨。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "themes": [
+      {
+        "id": "ios27-golden-gate",
+        "name": "macOS 27 · 暮湾 Golden Gate",
+        "enName": "macOS 27 Golden Gate",
+        "category": "glass",
+        "badge": "✦ Golden Gate",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "adaptive",
+        "scene": "none",
+        "customCss": "html[data-ui-theme=\"ios27-golden-gate\"] .live-workbench-panel, html[data-ui-theme=\"ios27-golden-gate\"] [data-slot=\"composer\"] { border-color: transparent !important; border-radius: 26px; transition: box-shadow 320ms cubic-bezier(0.22,1,0.36,1), background 320ms ease; box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), 0 18px 44px -24px rgba(88,104,132,0.16); } html.dark[data-ui-theme=\"ios27-golden-gate\"] .live-workbench-panel, html.dark[data-ui-theme=\"ios27-golden-gate\"] [data-slot=\"composer\"] { border-color: transparent !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 22px 52px -24px rgba(9,13,24,0.76); } @media not (prefers-reduced-transparency: reduce) { html[data-ui-theme=\"ios27-golden-gate\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]):not([data-omni-perf-tier=\"eco\"]) .live-workbench-panel { -webkit-backdrop-filter: blur(24px) saturate(145%) !important; backdrop-filter: blur(24px) saturate(145%) !important; } }",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/ios27-golden-gate.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "glass",
+          "headerSurface": "floating-glass",
+          "workbenchSurface": "glass",
+          "workbenchTabStyle": "pill",
+          "chatWidth": "standard",
+          "execRailStyle": "soft-chip",
+          "composerStyle": "floating",
+          "settingsSurface": "glass"
+        },
+        "description": "灵感源自 WWDC26 macOS 27 Golden Gate 晨雾暮湾，极柔层叠雾光与温暖暮色地平线，专为长时间沉浸写代码打磨。",
+        "layoutHint": "晨雾暮湾 · 沉浸桌面玻璃",
+        "liveFxLabel": "暮湾雾光流转",
+        "themeColorLight": "#f3f5f8",
+        "themeColorDark": "#0e1320",
+        "preview": {
+          "canvas": "#f3f5f8",
+          "surface": "rgba(255,255,255,0.80)",
+          "sidebar": "rgba(247,249,252,0.74)",
+          "accent": "#47608a",
+          "accentSoft": "rgba(71,96,138,0.10)",
+          "text": "#19202c",
+          "border": "rgba(25,36,54,0.06)",
+          "isDarkBias": true
+        },
+        "tokens": {
+          "light": {
+            "--background": "#f3f5f8",
+            "--foreground": "#19202c",
+            "--card": "rgba(255,255,255,0.80)",
+            "--card-foreground": "#19202c",
+            "--popover": "rgba(255,255,255,0.95)",
+            "--popover-foreground": "#19202c",
+            "--primary": "#47608a",
+            "--primary-foreground": "#ffffff",
+            "--secondary": "rgba(235,239,246,0.86)",
+            "--secondary-foreground": "#242e3f",
+            "--muted": "rgba(239,242,248,0.82)",
+            "--muted-foreground": "#5d687b",
+            "--accent": "rgba(71,96,138,0.10)",
+            "--accent-foreground": "#31476b",
+            "--border": "rgba(25,36,54,0.06)",
+            "--input": "rgba(71,96,138,0.16)",
+            "--ring": "#5772a1",
+            "--sidebar": "rgba(247,249,252,0.74)",
+            "--sidebar-foreground": "#19202c",
+            "--sidebar-accent": "rgba(71,96,138,0.10)",
+            "--sidebar-accent-foreground": "#31476b",
+            "--sidebar-border": "rgba(25,36,54,0.05)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(255,255,255,0.82)",
+            "--studio-user-bg": "rgba(238,242,249,0.90)",
+            "--studio-user-border": "rgba(71,96,138,0.10)",
+            "--live-accent": "#47608a",
+            "--live-accent-fg": "#ffffff",
+            "--live-accent-soft": "rgba(71,96,138,0.10)",
+            "--live-accent-border": "rgba(71,96,138,0.28)"
+          },
+          "dark": {
+            "--background": "#0e1320",
+            "--foreground": "#edf1f8",
+            "--card": "rgba(21,28,44,0.74)",
+            "--card-foreground": "#edf1f8",
+            "--popover": "rgba(24,32,50,0.94)",
+            "--popover-foreground": "#edf1f8",
+            "--primary": "#8faae0",
+            "--primary-foreground": "#0f1728",
+            "--secondary": "rgba(32,42,64,0.78)",
+            "--secondary-foreground": "#e0e7f5",
+            "--muted": "rgba(27,36,56,0.72)",
+            "--muted-foreground": "#98a6c0",
+            "--accent": "rgba(143,170,224,0.14)",
+            "--accent-foreground": "#c2d4f7",
+            "--border": "rgba(210,224,250,0.07)",
+            "--input": "rgba(143,170,224,0.22)",
+            "--ring": "#8faae0",
+            "--sidebar": "rgba(16,22,36,0.68)",
+            "--sidebar-foreground": "#edf1f8",
+            "--sidebar-accent": "rgba(143,170,224,0.14)",
+            "--sidebar-accent-foreground": "#c2d4f7",
+            "--sidebar-border": "rgba(210,224,250,0.05)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(21,28,44,0.76)",
+            "--studio-user-bg": "rgba(37,48,74,0.74)",
+            "--studio-user-border": "rgba(143,170,224,0.16)",
+            "--live-accent": "#8faae0",
+            "--live-accent-fg": "#0f1728",
+            "--live-accent-soft": "rgba(143,170,224,0.14)",
+            "--live-accent-border": "rgba(143,170,224,0.32)"
+          }
+        }
+      }
+    ],
+    "shaders": [
+      {
+        "id": "ios27-golden-gate-aura",
+        "name": "macOS 27 · 暮湾 Golden Gate · 交互柔光",
+        "category": "studio",
+        "vibe": "晨雾暮湾的层叠柔光在地平线流动，日间清雾、夜间暖暮映衬深蓝海面",
+        "swatch": [
+          "#47608a",
+          "#8faae0"
+        ],
+        "is3D": false,
+        "includeCommon": false,
+        "fragmentShader": "precision mediump float;\nuniform float u_time;\nuniform vec2 u_resolution;\nuniform float u_dark;\nuniform float u_energy;\nuniform vec2 u_pointer;\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / max(u_resolution.xy, vec2(1.0));\n  vec2 ptr = clamp(u_pointer, vec2(0.0), vec2(1.0));\n  float dark = clamp(u_dark, 0.0, 1.0);\n  float t = u_time * 0.14;\n  float horizon = smoothstep(0.0, 0.55, uv.y);\n  float fog1 = sin(uv.x * 2.4 + uv.y * 3.6 + t) * 0.5 + 0.5;\n  float fog2 = cos(uv.x * 4.2 - uv.y * 2.2 - t * 0.7) * 0.5 + 0.5;\n  float mist = smoothstep(0.2, 0.9, fog1 * 0.6 + fog2 * 0.4);\n  vec3 dayLow = vec3(0.95, 0.89, 0.82);\n  vec3 dayHigh = vec3(0.82, 0.87, 0.95);\n  vec3 nightLow = vec3(0.08, 0.11, 0.19);\n  vec3 nightHigh = vec3(0.15, 0.18, 0.30);\n  vec3 col = mix(mix(dayHigh, dayLow, horizon), mix(nightHigh, nightLow, horizon), dark);\n  vec3 warm = mix(vec3(0.98, 0.82, 0.64), vec3(0.42, 0.35, 0.46), dark);\n  vec3 cool = mix(vec3(0.72, 0.82, 0.96), vec3(0.28, 0.38, 0.62), dark);\n  col = mix(col, warm, mist * (0.28 + horizon * 0.12));\n  col = mix(col, cool, (1.0 - horizon) * 0.22);\n  float glow = exp(-distance(uv, ptr) * (3.0 + u_energy * 1.2));\n  col += mix(vec3(1.0, 0.94, 0.86), vec3(0.62, 0.68, 0.92), dark) * glow * 0.16;\n  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 0.25);\n}"
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "iOS 27",
+      "macOS 27",
+      "液态玻璃",
+      "WWDC26",
+      "暮湾 Golden Gate",
+      "ios27",
+      "liquid-glass",
+      "soft-ui",
+      "coding"
+    ],
+    "previewPreset": "workspace-chat"
+  }
+}

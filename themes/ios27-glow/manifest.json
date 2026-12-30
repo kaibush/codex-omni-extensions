@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.ios27-glow",
+  "name": "iOS 27 · 霓光 Glow",
+  "enName": "iOS 27 Glow",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "融合 WWDC26 Glow 柔和棱镜流彩与 Gemini 轻盈无界表面，悬浮胶囊随交互柔和泛光，代码阅读区保持通透护眼。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "themes": [
+      {
+        "id": "ios27-glow",
+        "name": "iOS 27 · 霓光 Glow",
+        "enName": "iOS 27 Glow",
+        "category": "glass",
+        "badge": "✦ Glow",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "adaptive",
+        "scene": "none",
+        "customCss": "html[data-ui-theme=\"ios27-glow\"] .live-workbench-panel, html[data-ui-theme=\"ios27-glow\"] [data-slot=\"composer\"] { border-color: transparent !important; border-radius: 26px; transition: box-shadow 320ms cubic-bezier(0.22,1,0.36,1), background 320ms ease; box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), 0 18px 44px -24px rgba(82,114,196,0.16); } html.dark[data-ui-theme=\"ios27-glow\"] .live-workbench-panel, html.dark[data-ui-theme=\"ios27-glow\"] [data-slot=\"composer\"] { border-color: transparent !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 22px 52px -24px rgba(8,11,24,0.74); } @media not (prefers-reduced-transparency: reduce) { html[data-ui-theme=\"ios27-glow\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]):not([data-omni-perf-tier=\"eco\"]) .live-workbench-panel { -webkit-backdrop-filter: blur(24px) saturate(145%) !important; backdrop-filter: blur(24px) saturate(145%) !important; } }",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/ios27-glow.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "glass",
+          "headerSurface": "floating-glass",
+          "workbenchSurface": "glass",
+          "workbenchTabStyle": "pill",
+          "chatWidth": "standard",
+          "execRailStyle": "soft-chip",
+          "composerStyle": "floating",
+          "settingsSurface": "glass"
+        },
+        "description": "融合 WWDC26 Glow 柔和棱镜流彩与 Gemini 轻盈无界表面，悬浮胶囊随交互柔和泛光，代码阅读区保持通透护眼。",
+        "layoutHint": "轻柔炫彩 · 交互泛光玻璃",
+        "liveFxLabel": "霓光光谱呼吸",
+        "themeColorLight": "#f3f6fb",
+        "themeColorDark": "#0c101b",
+        "preview": {
+          "canvas": "#f3f6fb",
+          "surface": "rgba(255,255,255,0.78)",
+          "sidebar": "rgba(247,250,255,0.72)",
+          "accent": "#4263d8",
+          "accentSoft": "rgba(66,99,216,0.10)",
+          "text": "#171c28",
+          "border": "rgba(24,36,64,0.06)",
+          "isDarkBias": false
+        },
+        "tokens": {
+          "light": {
+            "--background": "#f3f6fb",
+            "--foreground": "#171c28",
+            "--card": "rgba(255,255,255,0.78)",
+            "--card-foreground": "#171c28",
+            "--popover": "rgba(255,255,255,0.95)",
+            "--popover-foreground": "#171c28",
+            "--primary": "#4263d8",
+            "--primary-foreground": "#ffffff",
+            "--secondary": "rgba(236,241,251,0.86)",
+            "--secondary-foreground": "#20293d",
+            "--muted": "rgba(240,244,252,0.82)",
+            "--muted-foreground": "#5b667e",
+            "--accent": "rgba(66,99,216,0.10)",
+            "--accent-foreground": "#2d49ad",
+            "--border": "rgba(24,36,64,0.06)",
+            "--input": "rgba(66,99,216,0.16)",
+            "--ring": "#4f72eb",
+            "--sidebar": "rgba(247,250,255,0.72)",
+            "--sidebar-foreground": "#171c28",
+            "--sidebar-accent": "rgba(66,99,216,0.10)",
+            "--sidebar-accent-foreground": "#2d49ad",
+            "--sidebar-border": "rgba(24,36,64,0.05)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(255,255,255,0.82)",
+            "--studio-user-bg": "rgba(238,243,254,0.90)",
+            "--studio-user-border": "rgba(66,99,216,0.10)",
+            "--live-accent": "#4263d8",
+            "--live-accent-fg": "#ffffff",
+            "--live-accent-soft": "rgba(66,99,216,0.10)",
+            "--live-accent-border": "rgba(66,99,216,0.28)"
+          },
+          "dark": {
+            "--background": "#0c101b",
+            "--foreground": "#edf1fa",
+            "--card": "rgba(19,24,38,0.74)",
+            "--card-foreground": "#edf1fa",
+            "--popover": "rgba(22,28,44,0.94)",
+            "--popover-foreground": "#edf1fa",
+            "--primary": "#88a4ff",
+            "--primary-foreground": "#0e152b",
+            "--secondary": "rgba(30,37,58,0.78)",
+            "--secondary-foreground": "#dfe6f7",
+            "--muted": "rgba(26,33,52,0.72)",
+            "--muted-foreground": "#96a2bd",
+            "--accent": "rgba(136,164,255,0.14)",
+            "--accent-foreground": "#bfd0ff",
+            "--border": "rgba(210,224,255,0.07)",
+            "--input": "rgba(136,164,255,0.22)",
+            "--ring": "#88a4ff",
+            "--sidebar": "rgba(15,20,32,0.68)",
+            "--sidebar-foreground": "#edf1fa",
+            "--sidebar-accent": "rgba(136,164,255,0.14)",
+            "--sidebar-accent-foreground": "#bfd0ff",
+            "--sidebar-border": "rgba(210,224,255,0.05)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(19,24,38,0.76)",
+            "--studio-user-bg": "rgba(36,46,72,0.74)",
+            "--studio-user-border": "rgba(136,164,255,0.16)",
+            "--live-accent": "#88a4ff",
+            "--live-accent-fg": "#0e152b",
+            "--live-accent-soft": "rgba(136,164,255,0.14)",
+            "--live-accent-border": "rgba(136,164,255,0.32)"
+          }
+        }
+      }
+    ],
+    "shaders": [
+      {
+        "id": "ios27-glow-aura",
+        "name": "iOS 27 · 霓光 Glow · 交互柔光",
+        "category": "studio",
+        "vibe": "柔和棱镜流彩随指针轻盈漂移，日间清透、夜间泛出蓝紫霓光，呼应悬浮液态玻璃表面",
+        "swatch": [
+          "#4263d8",
+          "#88a4ff"
+        ],
+        "is3D": false,
+        "includeCommon": false,
+        "fragmentShader": "precision mediump float;\nuniform float u_time;\nuniform vec2 u_resolution;\nuniform float u_dark;\nuniform float u_energy;\nuniform vec2 u_pointer;\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / max(u_resolution.xy, vec2(1.0));\n  vec2 ptr = clamp(u_pointer, vec2(0.0), vec2(1.0));\n  float t = u_time * 0.2;\n  float dark = clamp(u_dark, 0.0, 1.0);\n  float a = sin(uv.x * 3.1 + t + uv.y * 1.8) * 0.5 + 0.5;\n  float b = cos(uv.y * 2.8 - t * 0.7 + uv.x * 1.5) * 0.5 + 0.5;\n  float c = sin((uv.x - uv.y) * 4.2 - t * 1.2) * 0.5 + 0.5;\n  vec3 dayCol = mix(vec3(0.94, 0.96, 1.0), vec3(0.66, 0.76, 1.0), a);\n  dayCol = mix(dayCol, vec3(0.86, 0.68, 0.98), b * 0.55);\n  dayCol = mix(dayCol, vec3(0.62, 0.88, 0.98), c * 0.35);\n  vec3 nightCol = mix(vec3(0.05, 0.07, 0.14), vec3(0.26, 0.38, 0.86), a);\n  nightCol = mix(nightCol, vec3(0.52, 0.34, 0.86), b * 0.55);\n  nightCol = mix(nightCol, vec3(0.20, 0.58, 0.86), c * 0.35);\n  vec3 col = mix(dayCol, nightCol, dark);\n  float glow = exp(-distance(uv, ptr) * (2.6 + u_energy * 1.4));\n  col += mix(vec3(1.0), vec3(0.55, 0.72, 1.0), dark) * glow * 0.22;\n  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 0.24);\n}"
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "iOS 27",
+      "液态玻璃",
+      "WWDC26",
+      "柔光玻璃",
+      "霓光 Glow",
+      "ios27",
+      "liquid-glass",
+      "soft-ui",
+      "coding"
+    ],
+    "previewPreset": "workspace-chat"
+  }
+}

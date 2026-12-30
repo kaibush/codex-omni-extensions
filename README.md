@@ -9,6 +9,10 @@
 ```text
 codex-omni-extensions/
 ├── themes/                         # 主题包（每个子目录独立对应一个 .omni-pkg）
+│   ├── ios27-celosia/              # iOS 27 · 叠浪 Celosia（暖米白叠浪与雾感淡紫液态玻璃）
+│   ├── ios27-glow/                 # iOS 27 · 霓光 Glow（柔和棱镜流彩与悬浮胶囊泛光）
+│   ├── ios27-halo/                 # iOS 27 · 光晕 Halo（低饱和银紫同心光环液态玻璃）
+│   ├── ios27-golden-gate/          # macOS 27 · 暮湾 Golden Gate（晨雾暮湾层叠柔光）
 │   ├── porcelain-tea/              # 白瓷茶歇（纯白瓷碟、窗影与茶汽）
 │   ├── crane-mist/                 # 云岫归鹤（雾白山林与滑翔的丹顶鹤）
 │   ├── silver-silk/                # 银绢流光（银白细绢与浮动珠光）

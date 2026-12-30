@@ -1,0 +1,167 @@
+{
+  "schemaVersion": 3,
+  "id": "official.theme.ios27-halo",
+  "name": "iOS 27 · 光晕 Halo",
+  "enName": "iOS 27 Halo",
+  "version": "1.0.0",
+  "kind": "theme",
+  "author": "Omni Core Team",
+  "description": "灵感源自 iOS 官方 Halo 液态玻璃同心光环，低饱和银紫光晕与丝滑磨砂控制胶囊，夜间模式柔和静谧。",
+  "engines": {
+    "codexOmni": ">=0.1.22"
+  },
+  "activationEvents": [
+    "onStartup"
+  ],
+  "optionalInject": [
+    "omni.theme"
+  ],
+  "permissions": [
+    "ui:theme"
+  ],
+  "entrypoints": {},
+  "contributes": {
+    "themes": [
+      {
+        "id": "ios27-halo",
+        "name": "iOS 27 · 光晕 Halo",
+        "enName": "iOS 27 Halo",
+        "category": "glass",
+        "badge": "✦ Halo",
+        "layoutMode": "left-rail",
+        "homeStyle": "studio",
+        "chatStyle": "editorial",
+        "headerPreset": "adaptive",
+        "scene": "none",
+        "customCss": "html[data-ui-theme=\"ios27-halo\"] .live-workbench-panel, html[data-ui-theme=\"ios27-halo\"] [data-slot=\"composer\"] { border-color: transparent !important; border-radius: 26px; transition: box-shadow 320ms cubic-bezier(0.22,1,0.36,1), background 320ms ease; box-shadow: inset 0 1px 0 rgba(255,255,255,0.72), 0 18px 44px -24px rgba(96,102,150,0.18); } html.dark[data-ui-theme=\"ios27-halo\"] .live-workbench-panel, html.dark[data-ui-theme=\"ios27-halo\"] [data-slot=\"composer\"] { border-color: transparent !important; box-shadow: inset 0 1px 0 rgba(255,255,255,0.14), 0 22px 52px -24px rgba(9,10,20,0.76); } @media not (prefers-reduced-transparency: reduce) { html[data-ui-theme=\"ios27-halo\"][data-ui-workbench-surface=\"glass\"]:not([data-ui-bg-workbench]):not([data-omni-perf-tier=\"eco\"]) .live-workbench-panel { -webkit-backdrop-filter: blur(24px) saturate(145%) !important; backdrop-filter: blur(24px) saturate(145%) !important; } }",
+        "layoutConfig": {
+          "canvasBgMedia": "asset://illustrations/ios27-halo.svg",
+          "canvasBgMediaKind": "image",
+          "canvasBgMediaFit": "cover",
+          "canvasBgMediaOpacity": "vivid",
+          "canvasBgMediaBlur": "none",
+          "sidebarSurface": "glass",
+          "headerSurface": "floating-glass",
+          "workbenchSurface": "glass",
+          "workbenchTabStyle": "pill",
+          "chatWidth": "standard",
+          "execRailStyle": "soft-chip",
+          "composerStyle": "floating",
+          "settingsSurface": "glass"
+        },
+        "description": "灵感源自 iOS 官方 Halo 液态玻璃同心光环，低饱和银紫光晕与丝滑磨砂控制胶囊，夜间模式柔和静谧。",
+        "layoutHint": "同心光环 · 静谧液态玻璃",
+        "liveFxLabel": "同心光晕微动",
+        "themeColorLight": "#f2f3f8",
+        "themeColorDark": "#10121b",
+        "preview": {
+          "canvas": "#f2f3f8",
+          "surface": "rgba(255,255,255,0.78)",
+          "sidebar": "rgba(246,247,252,0.72)",
+          "accent": "#565ca8",
+          "accentSoft": "rgba(86,92,168,0.10)",
+          "text": "#1b1d2b",
+          "border": "rgba(28,31,52,0.06)",
+          "isDarkBias": true
+        },
+        "tokens": {
+          "light": {
+            "--background": "#f2f3f8",
+            "--foreground": "#1b1d2b",
+            "--card": "rgba(255,255,255,0.78)",
+            "--card-foreground": "#1b1d2b",
+            "--popover": "rgba(255,255,255,0.95)",
+            "--popover-foreground": "#1b1d2b",
+            "--primary": "#565ca8",
+            "--primary-foreground": "#ffffff",
+            "--secondary": "rgba(235,237,247,0.86)",
+            "--secondary-foreground": "#26293d",
+            "--muted": "rgba(239,240,248,0.82)",
+            "--muted-foreground": "#5e627a",
+            "--accent": "rgba(86,92,168,0.10)",
+            "--accent-foreground": "#3e4385",
+            "--border": "rgba(28,31,52,0.06)",
+            "--input": "rgba(86,92,168,0.16)",
+            "--ring": "#666cc0",
+            "--sidebar": "rgba(246,247,252,0.72)",
+            "--sidebar-foreground": "#1b1d2b",
+            "--sidebar-accent": "rgba(86,92,168,0.10)",
+            "--sidebar-accent-foreground": "#3e4385",
+            "--sidebar-border": "rgba(28,31,52,0.05)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(255,255,255,0.80)",
+            "--studio-user-bg": "rgba(239,240,250,0.90)",
+            "--studio-user-border": "rgba(86,92,168,0.10)",
+            "--live-accent": "#565ca8",
+            "--live-accent-fg": "#ffffff",
+            "--live-accent-soft": "rgba(86,92,168,0.10)",
+            "--live-accent-border": "rgba(86,92,168,0.28)"
+          },
+          "dark": {
+            "--background": "#10121b",
+            "--foreground": "#eeeff8",
+            "--card": "rgba(24,26,38,0.74)",
+            "--card-foreground": "#eeeff8",
+            "--popover": "rgba(27,30,44,0.94)",
+            "--popover-foreground": "#eeeff8",
+            "--primary": "#a3a9f5",
+            "--primary-foreground": "#131529",
+            "--secondary": "rgba(36,39,56,0.78)",
+            "--secondary-foreground": "#e2e4f4",
+            "--muted": "rgba(31,34,50,0.72)",
+            "--muted-foreground": "#9da1ba",
+            "--accent": "rgba(163,169,245,0.14)",
+            "--accent-foreground": "#cbd0ff",
+            "--border": "rgba(220,224,255,0.07)",
+            "--input": "rgba(163,169,245,0.22)",
+            "--ring": "#a3a9f5",
+            "--sidebar": "rgba(19,21,32,0.68)",
+            "--sidebar-foreground": "#eeeff8",
+            "--sidebar-accent": "rgba(163,169,245,0.14)",
+            "--sidebar-accent-foreground": "#cbd0ff",
+            "--sidebar-border": "rgba(220,224,255,0.05)",
+            "--studio-canvas": "transparent",
+            "--studio-surface": "rgba(24,26,38,0.76)",
+            "--studio-user-bg": "rgba(42,45,66,0.74)",
+            "--studio-user-border": "rgba(163,169,245,0.16)",
+            "--live-accent": "#a3a9f5",
+            "--live-accent-fg": "#131529",
+            "--live-accent-soft": "rgba(163,169,245,0.14)",
+            "--live-accent-border": "rgba(163,169,245,0.32)"
+          }
+        }
+      }
+    ],
+    "shaders": [
+      {
+        "id": "ios27-halo-aura",
+        "name": "iOS 27 · 光晕 Halo · 交互柔光",
+        "category": "studio",
+        "vibe": "低饱和银紫同心光环缓慢呼吸，指针靠近时泛起柔和光晕，夜间化为静谧深靛",
+        "swatch": [
+          "#565ca8",
+          "#a3a9f5"
+        ],
+        "is3D": false,
+        "includeCommon": false,
+        "fragmentShader": "precision mediump float;\nuniform float u_time;\nuniform vec2 u_resolution;\nuniform float u_dark;\nuniform float u_energy;\nuniform vec2 u_pointer;\nvoid main() {\n  vec2 uv = gl_FragCoord.xy / max(u_resolution.xy, vec2(1.0));\n  vec2 ptr = clamp(u_pointer, vec2(0.0), vec2(1.0));\n  float dark = clamp(u_dark, 0.0, 1.0);\n  float aspect = u_resolution.x / max(u_resolution.y, 1.0);\n  vec2 p = (uv - vec2(0.5, 0.48)) * vec2(aspect, 1.0);\n  vec2 q = (ptr - vec2(0.5, 0.48)) * vec2(aspect, 1.0);\n  float d = distance(p, q * 0.35);\n  float t = u_time * 0.22;\n  float ring1 = exp(-abs(d - 0.24 - sin(t) * 0.025) * 26.0);\n  float ring2 = exp(-abs(d - 0.40 - cos(t * 0.8) * 0.03) * 22.0);\n  float ring3 = exp(-abs(d - 0.56 + sin(t * 0.6) * 0.02) * 18.0);\n  float halo = ring1 * 0.9 + ring2 * 0.55 + ring3 * 0.3;\n  vec3 dayBase = mix(vec3(0.95, 0.95, 0.99), vec3(0.86, 0.86, 0.97), smoothstep(0.0, 0.7, d));\n  vec3 nightBase = mix(vec3(0.09, 0.10, 0.17), vec3(0.05, 0.06, 0.12), smoothstep(0.0, 0.7, d));\n  vec3 col = mix(dayBase, nightBase, dark);\n  vec3 ringCol = mix(vec3(0.52, 0.55, 0.82), vec3(0.68, 0.70, 0.98), dark);\n  col += ringCol * halo * (0.32 + u_energy * 0.12);\n  float core = exp(-distance(uv, ptr) * 3.0);\n  col += mix(vec3(0.72, 0.74, 0.96), vec3(0.58, 0.60, 0.94), dark) * core * 0.18;\n  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 0.26);\n}"
+      }
+    ]
+  },
+  "marketplace": {
+    "category": "theme-shader",
+    "tags": [
+      "官方主题包",
+      "iOS 27",
+      "液态玻璃",
+      "WWDC26",
+      "柔光玻璃",
+      "光晕 Halo",
+      "ios27",
+      "liquid-glass",
+      "soft-ui",
+      "coding"
+    ],
+    "previewPreset": "workspace-chat"
+  }
+}
