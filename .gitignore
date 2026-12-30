@@ -1,6 +1,7 @@
 node_modules/
 dist-packages/
 .studio-sdk/
+.codex-uploads/
 .DS_Store
 *.omni-pkg
 __pycache__/
