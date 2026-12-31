@@ -1,10 +1,10 @@
-import React, { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import type { OmniPluginContext, OmniProjectSummary, OmniSessionSummary, OmniSessionsService, OmniRouterService } from "@codex-omni/plugin-sdk";
+import type { OmniConversationService, OmniTimelineEvent, OmniPluginContext, OmniProjectSummary, OmniSessionSummary, OmniSessionsService, OmniRouterService } from "@codex-omni/plugin-sdk";
 import {
   Activity, ArrowUpRight, Blocks, BookOpen, Boxes, ChevronDown, ChevronsUpDown, CodeXml, Columns2, Database,
   Flame, FolderSearch, GalleryHorizontalEnd, History, LayoutGrid, Mail, PanelsTopLeft, Pin, Search, Shapes, Star,
-  Archive, ArchiveRestore, Check, Eye, EyeOff, FolderOpen, ListChecks, MessageSquare, MoreHorizontal, Palette, Pencil, RotateCcw, Trash2, X } from "lucide-react";
+  Archive, ArchiveRestore, Check, Copy, GitFork, Eye, EyeOff, FolderOpen, ListChecks, MessageSquare, MoreHorizontal, Palette, Pencil, RotateCcw, Trash2, X } from "lucide-react";
 import { defineClientPlugin, OmniServices } from "@codex-omni/plugin-sdk";
 
 const palettes = [
@@ -166,7 +166,8 @@ type Workspace = {
   projectId: string | null;
   sessionId: string | null;
   router: OmniRouterService;
-  sessionService: OmniSessionsService;
+  sessionService: OmniSessionsService & ForkService & DeletionService;
+  conversation: OmniConversationService | undefined;
   canWrite: boolean;
 };
 type Favorites = { pins: string[]; stars: string[] };
@@ -228,14 +229,44 @@ export function sessionGroups(sessions: Session[], names: Map<string, string>, s
 
 type SessionAction = "rename" | "archive" | "restore" | "delete";
 const actionLabels: Record<SessionAction, string> = { rename: "重命名", archive: "归档", restore: "恢复归档", delete: "删除" };
-type ActionResult = { succeeded: Session[]; failed: { session: Session; message: string }[] };
-export async function applySessionAction(service: Pick<OmniSessionsService, "rename" | "setArchived" | "removeMany">, action: SessionAction, targets: Session[], title = ""): Promise<ActionResult> {
+type Cleanup = { purgedFiles: number; purgedBytes: number; skippedSharedThreads: number };
+// Legacy hosts only implement removeMany(ids) and return no cleanup information.
+type DeletionService = {
+  readonly supportsPurgeSource?: boolean;
+  removeMany(ids: string[], options?: { purgeSource: boolean }): Promise<void | (Cleanup & { deleted: string[] })>;
+};
+type ActionResult = { succeeded: Session[]; failed: { session: Session; message: string }[]; cleanup?: Cleanup };
+export async function applySessionAction(service: Pick<OmniSessionsService, "rename" | "setArchived"> & DeletionService,
+  action: SessionAction, targets: Session[], title = "", purgeSource = false): Promise<ActionResult> {
   const unique = [...new Map(targets.map(session => [session.id, session])).values()];
   if (!unique.length) throw new Error("请选择对话");
   if (action === "rename" && (unique.length !== 1 || !title.trim() || title.trim().length > 200)) throw new Error("请输入 1 到 200 字的对话名称");
   const result: ActionResult = { succeeded: [], failed: [] };
-  // Each successful mutation lets the SDK refresh its snapshot. If one request
-  // fails, retain only that target for retry, including during batch deletion.
+  if (action === "delete" && service.supportsPurgeSource === true) {
+    const cleanup = { purgedFiles: 0, purgedBytes: 0, skippedSharedThreads: 0 };
+    // The host accepts at most 200 IDs and checks shared threads after each batch.
+    for (let start = 0; start < unique.length; start += 200) {
+      const batch = unique.slice(start, start + 200);
+      try {
+        const response = await service.removeMany(batch.map(session => session.id), { purgeSource });
+        if (!response) throw new Error("宿主未返回删除结果");
+        const deleted = new Set(response.deleted);
+        for (const session of batch) {
+          if (deleted.has(session.id)) result.succeeded.push(session);
+          else result.failed.push({ session, message: "宿主未确认删除" });
+        }
+        cleanup.purgedFiles += response.purgedFiles;
+        cleanup.purgedBytes += response.purgedBytes;
+        cleanup.skippedSharedThreads += response.skippedSharedThreads;
+      } catch (error) {
+        const message = error instanceof Error ? error.message : "删除失败";
+        for (const session of batch) result.failed.push({ session, message });
+      }
+    }
+    if (purgeSource) result.cleanup = cleanup;
+    return result;
+  }
+  if (action === "delete" && purgeSource) throw new Error("当前宿主不支持清理本地数据");
   for (const session of unique) {
     try {
       if (action === "rename") await service.rename(session.id, title.trim());
@@ -245,6 +276,20 @@ export async function applySessionAction(service: Pick<OmniSessionsService, "ren
     } catch (error) { result.failed.push({ session, message: error instanceof Error ? error.message : "操作失败" }); }
   }
   return result;
+}
+export function deletionNotice({ succeeded, cleanup }: ActionResult) {
+  const parts = ["已删除 " + succeeded.length + " 条对话"];
+  if (!cleanup) parts.push("本地数据已保留");
+  else {
+    const { purgedFiles, purgedBytes, skippedSharedThreads } = cleanup;
+    if (purgedFiles) {
+      const size = purgedBytes < 1024 ? purgedBytes + " B" : purgedBytes < 1048576 ? (purgedBytes / 1024).toFixed(1) + " KB" : (purgedBytes / 1048576).toFixed(1) + " MB";
+      parts.push("清理了 " + purgedFiles + " 个文件（" + size + "）");
+    }
+    if (skippedSharedThreads) parts.push("保留了 " + skippedSharedThreads + " 条共享记录");
+    if (!purgedFiles && !skippedSharedThreads) parts.push("未清理到本地文件");
+  }
+  return parts.join("，");
 }
 export function navigateAfterDeletion(data: Pick<Workspace, "sessionId" | "sessions" | "router" | "projectId">, removed: Session[]) {
   if (!removed.some(session => session.id === data.sessionId)) return;
@@ -256,9 +301,12 @@ export function navigateAfterDeletion(data: Pick<Workspace, "sessionId" | "sessi
 }
 
 function SessionActionDialog({ action, targets, data, complete, close }: {
-  action: SessionAction; targets: Session[]; data: Workspace; complete: (sessions: Session[]) => void; close: () => void;
+  action: SessionAction; targets: Session[]; data: Workspace; complete: (result: ActionResult) => void; close: () => void;
 }) {
   const [remaining, setRemaining] = useState(targets);
+  const supportsPurge = data.sessionService.supportsPurgeSource === true;
+  const canPurge = supportsPurge && remaining.some(session => session.client === "codex");
+  const [purgeSource, setPurgeSource] = useState(canPurge);
   const [title, setTitle] = useState(targets[0]?.title || "新对话");
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
@@ -274,9 +322,9 @@ function SessionActionDialog({ action, targets, data, complete, close }: {
     if (locked.current || !data.canWrite) return;
     locked.current = true; setBusy(true); setMessage("");
     try {
-      const result = await applySessionAction(data.sessionService, action, remaining, title);
+      const result = await applySessionAction(data.sessionService, action, remaining, title, canPurge && purgeSource);
       if (!alive.current) return;
-      complete(result.succeeded);
+      complete(result);
       if (!result.failed.length) { close(); return; }
       setRemaining(result.failed.map(item => item.session));
       setMessage(result.failed.map(item => (item.session.title || "新对话") + "：" + item.message).join("；"));
@@ -298,7 +346,14 @@ function SessionActionDialog({ action, targets, data, complete, close }: {
       {remaining.length > 8 && <li>以及另外 {remaining.length - 8} 条对话</li>}</ul>
     {action === "rename" && <label className="st-rename">对话名称<input autoComplete="off" aria-label="对话名称" required maxLength={200} disabled={busy}
       value={title} onChange={e => setTitle(e.target.value)}/></label>}
-    {action === "delete" && <p className="st-delete-note">删除后无法恢复。{remaining.some(session => session.isRunning) && "所选对话中包含运行中的会话。"}</p>}
+    {action === "delete" && <>
+      <p className="st-delete-note">删除后无法恢复。{remaining.some(session => session.isRunning) && "运行中的任务也会停止。"}</p>
+      {canPurge && <label className="st-purge"><input type="checkbox" checked={purgeSource} disabled={busy}
+        onChange={event => setPurgeSource(event.target.checked)}/>同时删除本地数据</label>}
+      <p className="st-delete-note">{!supportsPurge ? "当前宿主仅删除工作台记录，本地数据会保留。"
+        : canPurge && purgeSource ? "清理 Codex 本地对话文件（JSONL）等数据。其他对话仍在使用的记录会保留。"
+        : "仅删除工作台记录，本地数据会保留。"}</p>
+    </>}
     {message && <p className="st-action-error" role="alert">{message}</p>}
     <div className="st-action-footer"><button type="button" data-cancel="" disabled={busy} onClick={close}>取消</button>
       <button type="submit" className={action === "delete" ? "st-danger" : undefined} disabled={busy || !data.canWrite || (action === "rename" && !title.trim())}>
@@ -371,7 +426,7 @@ function useWorkspace(ctx: OmniPluginContext, enabled: boolean) {
         if (!list.length) { setValue(null); retry = window.setTimeout(connect, 1500); return; }
         const all = list.flatMap(p => sessions.listByProject(p.id, { includeArchived: true }));
         all.sort((a, b) => timestamp(b.updatedAt) - timestamp(a.updatedAt));
-        setValue({ projects: list, sessions: all, router, sessionService: sessions, canWrite: ctx.hasPermission("workspace:write"), projectId: router.activeProjectId ?? projects.getActive()?.id ?? null,
+        setValue({ projects: list, sessions: all, router, sessionService: sessions, conversation: ctx.optional(OmniServices.Conversation), canWrite: ctx.hasPermission("workspace:write"), projectId: router.activeProjectId ?? projects.getActive()?.id ?? null,
           sessionId: router.activeSessionId });
       };
       const schedule = () => { cancelAnimationFrame(frame); frame = requestAnimationFrame(refresh); };
@@ -443,22 +498,143 @@ function ProjectPicker({ projects, current, pins, select, pin, close }: {
   </div>;
 }
 
-function SessionList({ island, project, data, stars, toggleStar, scope, chooseScope, host }: {
+type MenuAnchor = { id: string; trigger: HTMLButtonElement; point?: { x: number; y: number } };
+// Older SDKs accept unknown create options and would silently create a blank chat.
+// Require the host to explicitly advertise fork support before calling create.
+type ForkService = {
+  readonly supportsFork?: boolean;
+  create(projectId: string, options: NonNullable<Parameters<OmniSessionsService["create"]>[1]> & { forkFromSessionId: string }): Promise<Session>;
+};
+export function forkSession(service: ForkService, session: Session) {
+  if (!service.supportsFork) throw new Error("请在原版菜单中分叉对话");
+  return service.create(session.projectId, { forkFromSessionId: session.id });
+}
+
+type CopyAction = "id" | "copy";
+
+function conversationText(events: OmniTimelineEvent[]) {
+  const labels = { user: "用户", assistant: "助手", reasoning: "推理" };
+  return events.flatMap(({ kind, content }) => {
+    if (!content.trim() || (kind !== "user" && kind !== "assistant" && kind !== "reasoning")) return [];
+    return ["## " + labels[kind] + "\n\n" + content.trim()];
+  }).join("\n\n");
+}
+
+async function copyText(text: string) {
+  try { await navigator.clipboard.writeText(text); }
+  catch {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.style.cssText = "position:fixed;inset:0;opacity:0";
+    const previous = document.activeElement;
+    document.body.appendChild(field);
+    try {
+      field.select();
+      if (!document.execCommand("copy")) throw new Error();
+    } catch { throw new Error("复制失败，请允许浏览器访问剪贴板后重试"); }
+    finally { field.remove(); if (previous instanceof HTMLElement) previous.focus({ preventScroll: true }); }
+  }
+}
+
+export async function copySessionContent(action: CopyAction, session: Session, conversation: Pick<OmniConversationService, "loadEvents" | "getEvents"> | undefined) {
+  if (action === "id") { await copyText(session.id); return "已复制 Session ID"; }
+  if (!conversation) throw new Error("当前工作区无法读取对话内容");
+  const events = conversation.loadEvents ? await conversation.loadEvents(session.id) : conversation.getEvents(session.id);
+  if (!events.length) throw new Error("没有可用的消息，请先打开对话再试");
+  const content = conversationText(events);
+  if (!content) throw new Error("这条对话没有可用的文本");
+  await copyText(content);
+  return "已复制对话（仅含已加载的消息）";
+}
+
+export function SessionMenu({ anchor, host, session, canWrite, starred, canReadContent, dismiss, start, toggleStar, copy, openNative, fork, supportsFork, forking }: {
+  fork: () => void; supportsFork: boolean; forking: boolean;
+  anchor: MenuAnchor; host: HTMLElement; session: Session; canWrite: boolean; starred: boolean; canReadContent: boolean;
+  dismiss: () => void; start: (action: SessionAction) => void; toggleStar: () => void; copy: (action: CopyAction) => void; openNative: () => void;
+}) {
+  const ref = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const menu = ref.current!;
+    const place = () => {
+      const bounds = host.getBoundingClientRect();
+      const rect = anchor.trigger.getBoundingClientRect();
+      const x = (anchor.point?.x ?? rect.right - menu.offsetWidth) - bounds.left;
+      const y = (anchor.point?.y ?? rect.bottom) - bounds.top + 4;
+      const above = (anchor.point?.y ?? rect.top) - bounds.top - menu.offsetHeight - 4;
+      const left = Math.max(0, -bounds.left) + 6;
+      const top = Math.max(0, -bounds.top) + 6;
+      const right = Math.min(host.clientWidth, window.innerWidth - bounds.left) - menu.offsetWidth - 6;
+      const bottom = Math.min(host.clientHeight, window.innerHeight - bounds.top) - menu.offsetHeight - 6;
+      menu.style.left = host.scrollLeft + Math.max(left, Math.min(x, right)) + "px";
+      menu.style.top = host.scrollTop + Math.max(top, y <= bottom ? y : above >= top ? above : bottom) + "px";
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(host);
+    observer.observe(menu);
+    window.addEventListener("resize", place);
+    menu.scrollTop = 0;
+    menu.querySelector<HTMLButtonElement>("button:enabled")?.focus({ preventScroll: true });
+    const outside = (event: Event) => {
+      if (event.target instanceof Node && !menu.contains(event.target) && !anchor.trigger.contains(event.target)) dismiss();
+    };
+    document.addEventListener("pointerdown", outside, true);
+    document.addEventListener("focusin", outside, true);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", place);
+      document.removeEventListener("pointerdown", outside, true);
+      document.removeEventListener("focusin", outside, true);
+    };
+  }, [anchor, host, dismiss]);
+  return <div className="st-pop st-session-menu" role="menu" aria-label={"对话操作 " + (session.title || "新对话")} ref={ref}
+    onKeyDown={e => {
+      e.stopPropagation();
+      if (e.key === "Escape" || e.key === "Tab") {
+        if (e.key === "Escape") e.preventDefault();
+        dismiss(); anchor.trigger.focus({ preventScroll: true });
+      } else if (["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
+        e.preventDefault();
+        const buttons = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button:enabled")];
+        const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
+        const target = e.key === "Home" ? 0 : e.key === "End" ? buttons.length - 1 : (index + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
+        buttons[target]?.focus();
+      }
+    }}>
+    <button role="menuitem" disabled={!canWrite || forking} onClick={fork}
+      title={supportsFork ? "保留原对话并打开新分叉" : "打开所选对话，在原版菜单中分叉"}>
+      <GitFork size={15}/>{forking ? "正在分叉…" : supportsFork ? "从此处分叉" : "从此处分叉…"}</button>
+    <button role="menuitem" disabled={!canWrite} onClick={() => start("rename")}><Pencil size={15}/>重命名</button>
+    <button role="menuitem" onClick={toggleStar}><Star size={15}/>{starred ? "取消星标" : "星标"}</button>
+    <div role="separator"/>
+    {canReadContent && <button role="menuitem" title="复制已加载的消息" onClick={() => copy("copy")}><Copy size={15}/>复制对话</button>}
+    <button role="menuitem" onClick={() => copy("id")}><Copy size={15}/>复制 Session ID</button>
+    <div role="separator"/>
+    <button role="menuitem" onClick={openNative} title="在原版侧栏中使用分叉、置顶、颜色、图标和标签"><ArrowUpRight size={15}/>在原版侧栏打开</button>
+    <div role="separator"/>
+    <button role="menuitem" className="st-danger" disabled={!canWrite} onClick={() => start("delete")}><Trash2 size={15}/>删除对话</button>
+    {!canWrite && <small>修改对话需要工作区写权限</small>}
+  </div>;
+}
+
+function SessionList({ island, project, data, stars, toggleStar, scope, chooseScope, host, showNative }: {
   island: boolean; project: Project; data: Workspace; stars: Set<string>; toggleStar: (id: string) => void;
-  scope: string; chooseScope: (id: string) => void; host: HTMLElement;
+  scope: string; chooseScope: (id: string) => void; host: HTMLElement; showNative: (forFork: boolean) => void;
 }) {
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState<Filter>("all");
   const [cursor, go] = useState(0);
   const [focused, setFocused] = useState(false);
   const [limit, setLimit] = useState(60);
-  const [menu, setMenu] = useState("");
+  const [menu, setMenu] = useState<MenuAnchor>();
+  const dismiss = React.useCallback(() => setMenu(undefined), []);
   const [managing, setManaging] = useState(false);
   const [selected, setSelected] = useState(new Set<string>());
   const [operation, setOperation] = useState<{ action: SessionAction; targets: Session[] }>();
   const [notice, setNotice] = useState("");
+  const [forking, setForking] = useState(false);
+  const supportsFork = data.sessionService.supportsFork === true;
   const actionTrigger = useRef<HTMLElement | null>(null);
-  const menuRef = useRef<HTMLDivElement>(null);
   const input = useRef<HTMLInputElement>(null);
   const scroll = useRef<HTMLDivElement>(null);
   const projects = new Map(data.projects.map(p => [p.id, p]));
@@ -472,24 +648,31 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
   const key = focused && results[index]?.id;
   const reset = () => { go(0); setLimit(60); scroll.current?.scrollTo(0, 0); };
   const open = (s: Session) => data.router.openSession(s.projectId, s.id);
+  function openInSidebar(session: Session, forFork = false) {
+    dismiss(); showNative(forFork);
+    if (session.id !== data.sessionId) open(session);
+  }
+  async function fork(session: Session) {
+    if (forking || !data.canWrite) return;
+    if (!supportsFork) { openInSidebar(session, true); return; }
+    dismiss(); setForking(true); setNotice("正在分叉对话…");
+    try {
+      await forkSession(data.sessionService, session);
+      setNotice("已创建分叉对话");
+    } catch (error) { setNotice(error instanceof Error ? error.message : "分叉失败，请重试"); }
+    finally { setForking(false); }
+  }
   function toggleSelected(id: string) {
     setSelected(previous => { const next = new Set(previous); if (next.has(id)) next.delete(id); else next.add(id); return next; });
   }
   function start(action: SessionAction, targets: Session[], trigger: HTMLElement) {
     if (!data.canWrite || !targets.length) return;
-    actionTrigger.current = trigger; setMenu(""); setNotice(""); setOperation({ action, targets });
+    actionTrigger.current = trigger; dismiss(); setNotice(""); setOperation({ action, targets });
   }
   const closeOperation = () => { setOperation(undefined); if (actionTrigger.current?.isConnected) actionTrigger.current.focus(); else input.current?.focus(); };
-  useEffect(() => { setSelected(new Set()); setMenu(""); }, [query, filter, scope, project.id]);
-  useEffect(() => {
-    if (!menu) return;
-    menuRef.current?.querySelector<HTMLButtonElement>("button")?.focus();
-    const outside = (event: PointerEvent) => {
-      if (event.target instanceof Element && !event.target.closest(".st-session-menu,.st-more-actions")) setMenu("");
-    };
-    document.addEventListener("pointerdown", outside, true);
-    return () => document.removeEventListener("pointerdown", outside, true);
-  }, [menu]);
+  useEffect(() => { setSelected(new Set()); dismiss(); }, [query, filter, scope, project.id, dismiss]);
+  const target = menu && results.find(session => session.id === menu.id);
+  useEffect(() => { if (menu && (!target || !menu.trigger.isConnected)) dismiss(); }, [menu, target, dismiss]);
   useEffect(() => {
     if (key) scroll.current?.querySelector("[data-cursor=true]")?.scrollIntoView({ block: "nearest" });
   }, [key]);
@@ -531,7 +714,7 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
       <button aria-label={filter === "archived" ? "隐藏归档对话" : "显示归档对话"} aria-pressed={filter === "archived"}
         onClick={() => { setFilter(filter === "archived" ? "all" : "archived"); reset(); }}><Archive size={13}/>归档 <small>{list.filter(s => s.archived).length}</small></button>
       <button aria-label={managing ? "退出批量管理" : "批量管理对话"} aria-pressed={managing} disabled={!data.canWrite}
-        title={data.canWrite ? "批量归档和删除对话" : "需要工作区写权限"} onClick={() => { setManaging(!managing); setSelected(new Set()); setMenu(""); }}>
+        title={data.canWrite ? "批量归档和删除对话" : "需要工作区写权限"} onClick={() => { setManaging(!managing); setSelected(new Set()); dismiss(); }}>
         {managing ? <X size={13}/> : <ListChecks size={13}/>}<span>{managing ? "完成" : "批量管理"}</span>
       </button>
     </div>
@@ -543,7 +726,7 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
         <button className="st-danger" disabled={!selectedSessions.length || !data.canWrite} onClick={e => start("delete", selectedSessions, e.currentTarget)}><Trash2 size={13}/>删除</button></div>
     </div>}
     {notice && <div className="st-action-notice" role="status">{notice}</div>}
-    <div className="st-scroll-list" ref={scroll}>
+    <div className="st-scroll-list" ref={scroll} onScroll={dismiss}>
       {groups.map(([label, items]) => {
         if (remaining <= 0) return null;
         const part = items.slice(0, remaining);
@@ -555,7 +738,12 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
             const name = s.title || "新对话";
             const other = projects.get(s.projectId);
             return <div className="st-line" key={s.id} data-cursor={s.id === key} data-selected={selected.has(s.id)} aria-current={s.id === data.sessionId ? "page" : undefined}
-              onContextMenu={e => { if (!managing) { e.preventDefault(); actionTrigger.current = e.currentTarget.querySelector(".st-more-actions"); setMenu(s.id); } }}>
+              onContextMenu={e => {
+                if (managing) return;
+                e.preventDefault(); e.stopPropagation();
+                const trigger = e.currentTarget.querySelector<HTMLButtonElement>(".st-more-actions");
+                if (trigger) setMenu({ id: s.id, trigger, ...(e.clientX || e.clientY ? { point: { x: e.clientX, y: e.clientY } } : {}) });
+              }}>
               {managing && <input className="st-select-session" type="checkbox" aria-label={"选择对话 " + name} checked={selected.has(s.id)} onChange={() => toggleSelected(s.id)}/>}
               <button className="st-open" title={name} onClick={() => open(s)}>
                 {!island && other ? <ProjectMark project={other}/> : <MessageSquare size={14}/>}
@@ -564,25 +752,8 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
               </button>
               <button className="st-star" aria-pressed={starred} title={(starred ? "取消星标 " : "星标 ") + name}
                 onClick={() => toggleStar(s.id)}><Star size={13}/></button>
-              {!managing && <button className="st-more-actions" aria-label={"更多操作 " + name} title="更多对话操作" aria-haspopup="menu" aria-expanded={menu === s.id}
-                onClick={e => { e.stopPropagation(); actionTrigger.current = e.currentTarget; setMenu(menu === s.id ? "" : s.id); }}><MoreHorizontal size={16}/></button>}
-              {menu === s.id && <div className="st-session-menu" role="menu" aria-label={"对话操作 " + name} ref={menuRef}
-                onKeyDown={e => {
-                  if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setMenu(""); actionTrigger.current?.focus(); }
-                  else if (["ArrowUp", "ArrowDown", "Home", "End"].includes(e.key)) {
-                    e.preventDefault(); e.stopPropagation();
-                    const buttons = [...e.currentTarget.querySelectorAll<HTMLButtonElement>("button:not(:disabled)")];
-                    const index = buttons.indexOf(document.activeElement as HTMLButtonElement);
-                    const target = e.key === "Home" ? 0 : e.key === "End" ? buttons.length - 1 : (index + (e.key === "ArrowDown" ? 1 : -1) + buttons.length) % buttons.length;
-                    buttons[target]?.focus();
-                  }
-                }}>
-                <button role="menuitem" disabled={!data.canWrite} onClick={() => start("rename", [s], actionTrigger.current!)}><Pencil size={13}/>重命名</button>
-                <button role="menuitem" disabled={!data.canWrite} onClick={() => start(s.archived ? "restore" : "archive", [s], actionTrigger.current!)}>
-                  {s.archived ? <ArchiveRestore size={13}/> : <Archive size={13}/>}{s.archived ? "恢复归档" : "归档"}</button>
-                <button role="menuitem" className="st-danger" disabled={!data.canWrite} onClick={() => start("delete", [s], actionTrigger.current!)}><Trash2 size={13}/>删除对话</button>
-                {!data.canWrite && <small>需要工作区写权限</small>}
-              </div>}
+              {!managing && <button className="st-more-actions" aria-label={"更多操作 " + name} title="更多对话操作" aria-haspopup="menu" aria-expanded={menu?.id === s.id}
+                onClick={e => { e.stopPropagation(); setMenu(menu?.id === s.id ? undefined : { id: s.id, trigger: e.currentTarget }); }}><MoreHorizontal size={16}/></button>}
             </div>;
           })}
         </section>;
@@ -590,12 +761,21 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
       {!results.length && <div className="st-empty">{query ? "没有匹配的会话" : filter !== "all" ? "没有符合条件的会话" : "暂无已加载的会话"}</div>}
       {results.length > limit && <button className="st-more" onClick={() => setLimit(limit + 60)}>显示更多 · 余 {results.length - limit} 条</button>}
     </div>
+    {menu && target && createPortal(<SessionMenu anchor={menu} host={host} session={target} canWrite={data.canWrite} starred={stars.has(target.id)}
+      canReadContent={!!data.conversation} dismiss={dismiss} start={action => start(action, [target], menu.trigger)}
+      openNative={() => openInSidebar(target)} supportsFork={supportsFork} forking={forking} fork={() => void fork(target)}
+      toggleStar={() => { dismiss(); menu.trigger.focus(); toggleStar(target.id); }}
+      copy={action => {
+        dismiss(); menu.trigger.focus(); setNotice(action === "id" ? "" : "正在读取对话…");
+        void copySessionContent(action, target, data.conversation).then(setNotice, error => setNotice(error instanceof Error ? error.message : "操作失败，请重试"));
+      }}/>, host)}
     {operation && createPortal(<SessionActionDialog key={operation.action + ":" + operation.targets.map(session => session.id).join(",")} {...operation} data={data} close={closeOperation}
-      complete={succeeded => {
+      complete={result => {
+        const { succeeded } = result;
         if (!succeeded.length) return;
         const ids = new Set(succeeded.map(session => session.id));
         setSelected(previous => new Set([...previous].filter(id => !ids.has(id))));
-        setNotice("已" + actionLabels[operation.action] + " " + succeeded.length + " 条对话");
+        setNotice(operation.action === "delete" ? deletionNotice(result) : "已" + actionLabels[operation.action] + " " + succeeded.length + " 条对话");
         if (operation.action === "delete") {
           succeeded.filter(session => stars.has(session.id)).forEach(session => toggleStar(session.id));
           navigateAfterDeletion(data, succeeded);
@@ -604,7 +784,9 @@ function SessionList({ island, project, data, stars, toggleStar, scope, chooseSc
   </div>;
 }
 
-function Navigation({ surface, data, layout, setLayout, favorites, favorite }: {
+type NativeView = false | "menu" | "fork";
+function Navigation({ surface, data, layout, setLayout, favorites, favorite, native, setNative }: {
+  native: NativeView; setNative: (view: NativeView) => void;
   surface: Surface; data: Workspace; layout: Layout; setLayout: (value: Layout) => void;
   favorites: Favorites; favorite: (key: FavoriteKey, id: string) => void;
 }) {
@@ -681,7 +863,10 @@ function Navigation({ surface, data, layout, setLayout, favorites, favorite }: {
   </>;
   return <>
     {split && createPortal(<section className="st-rail" role="navigation" aria-label="常用项目">{shortcuts(8)}</section>, aside)}
-    {createPortal(<nav className="st-nav" aria-label={active.name} data-layout={layout} data-drawer={surface.drawer}>
+    {native && !split ? createPortal(<nav className="st-nav st-native" aria-label="原版侧栏" data-layout="split">
+      <button autoFocus onClick={() => { setNative(false); scroll.scrollTop = 0; }}><RotateCcw size={14}/>返回{active.name}</button>
+      <small>{native === "fork" ? "此版本需点击所选对话旁的「…」→「从此处分叉」，或在对话输入框中执行 /fork。" : "点击对话旁的「…」可置顶或设置颜色、图标和标签。"}</small>
+    </nav>, scroll) : createPortal(<nav className="st-nav" aria-label={active.name} data-layout={layout} data-drawer={surface.drawer}>
       <div className="st-top">
         <button className="st-trigger" ref={trigger} aria-label="切换侧栏布局" aria-expanded={panel === "layouts"} onClick={() => show("layouts")}>
           {active.name}<ChevronsUpDown size={14}/>
@@ -703,7 +888,7 @@ function Navigation({ surface, data, layout, setLayout, favorites, favorite }: {
         <div className="st-strip">{shortcuts(4)}</div>
       </div>}
       {!split && <SessionList key={island ? current.id : "stream"} island={island} project={current} data={data}
-        host={aside}
+        host={aside} showNative={forFork => { scroll.scrollTop = 0; setNative(forFork ? "fork" : "menu"); }}
         scope={projects.some(p => p.id === scope) ? scope : ""} chooseScope={chooseScope}
         stars={new Set(favorites.stars)} toggleStar={id => favorite("stars", id)}/>}
     </nav>, scroll)}
@@ -737,7 +922,7 @@ export default defineClientPlugin({
     const theme = ctx.get(OmniServices.Theme);
     const storage = ctx.optional(OmniServices.Storage);
     theme.injectCss(sidebarCss);
-    let state = { style: defaultStyle, favorites: readFavorites(null), original: false, open: false, dark: theme.resolvedPolarity === "dark", failed: false };
+    let state = { style: defaultStyle, favorites: readFavorites(null), native: false as NativeView, original: false, open: false, dark: theme.resolvedPolarity === "dark", failed: false };
     const listeners = new Set<() => void>();
     const subscribe = (fn: () => void) => { listeners.add(fn); return () => { listeners.delete(fn); }; };
     const snapshot = () => state;
@@ -750,7 +935,7 @@ export default defineClientPlugin({
     let cancelSave: (() => void) | undefined;
     function change(style: Style) {
       edited = true;
-      update({ style, original: false });
+      update({ style, original: false, native: false });
       if (!storage) return;
       const store = storage;
       cancelSave?.();
@@ -795,7 +980,7 @@ export default defineClientPlugin({
     ctx.ui.registerMenu({ id: "sidebar-stylist-menu", menuId: "header/more", label: "侧栏美化大师", icon: "palette", command: "sidebar-stylist.toggle" });
 
     ctx.ui.wrapRegion("shell.sidebar", Inner => function StyledSidebar(props) {
-      const { style, dark, original, favorites } = useSyncExternalStore(subscribe, snapshot, snapshot);
+      const { style, dark, original, favorites, native } = useSyncExternalStore(subscribe, snapshot, snapshot);
       const root = useRef<HTMLDivElement>(null);
       const surface = useSurface(root, !original);
       const workspace = useWorkspace(ctx, !!surface);
@@ -803,7 +988,7 @@ export default defineClientPlugin({
         <Inner {...props} />
         {surface && workspace && <>
           <style>{navigationCss}</style>
-          <Navigation surface={surface} data={workspace} favorites={favorites} favorite={favorite} layout={style.layout}
+          <Navigation native={native} setNative={value => update({ native: value })} surface={surface} data={workspace} favorites={favorites} favorite={favorite} layout={style.layout}
             setLayout={layout => change({ ...style, layout })}/>
         </>}
       </div>;
@@ -985,6 +1170,8 @@ const navigationCss = `
 .omni-styled .st-nav { order:-1; position:relative; flex:none; margin:0 0 6px; container-type:inline-size }
 .omni-styled .st-nav:not([data-layout=split]) { flex:1; min-height:0; margin:0 }
 .omni-styled :where(:has(> .st-nav:not([data-layout=split]))) > :not(.st-nav,.st-pop) { display:none }
+.omni-styled .st-nav.st-native { padding:6px 10px 10px; gap:3px }
+.omni-styled .st-nav.st-native button { justify-content:start; color:var(--st-ink); font-weight:600 }
 .omni-styled .st-top,.omni-styled .st-title,.omni-styled .st-label,.omni-styled .st-strip,
 .omni-styled .st-query,.omni-styled .st-line,.omni-styled .st-choice { display:flex; align-items:center; gap:5px }
 .omni-styled .st-top { justify-content:space-between; flex:none; padding:0 2px 3px }
@@ -1105,13 +1292,20 @@ const navigationCss = `
 .omni-styled .st-batch-actions label,.omni-styled .st-batch-actions > div { display:flex; align-items:center; gap:5px }
 .omni-styled .st-select-session,.omni-styled .st-batch-actions input { accent-color:var(--st-ink); flex:none; width:14px; height:14px; margin:0 6px 0 0; cursor:pointer }
 .omni-styled .st-more-actions { width:26px; flex:none; color:var(--st-muted) }
-.omni-styled .st-session-menu { display:flex; flex-wrap:wrap; gap:3px; width:100%; padding:5px 0 3px; border-top:1px solid var(--st-edge); font-size:11px }
-.omni-styled .st-session-menu button { padding:0 6px; font-size:11px; min-height:30px }
+.omni-styled .st-pop.st-session-menu { inset:auto; width:min(196px,100% - 12px,100vw - 12px); max-height:min(100% - 12px,100dvh - 12px); padding:5px; border-radius:12px; z-index:24 }
+.omni-styled .st-pop.st-session-menu button { flex:none; justify-content:flex-start; gap:9px; padding:4px 9px; border-radius:7px; min-height:32px; text-align:left }
+.omni-styled .st-session-menu [role=separator] { flex:none; border-top:1px solid var(--st-edge); margin:4px 0 }
+.omni-styled .st-session-menu small { padding:0 8px 4px }
+.omni-styled .st-line:has(.st-more-actions[aria-expanded=true]) { background:var(--st-soft) }
+@media (pointer:coarse) { .omni-styled .st-pop.st-session-menu button { min-height:42px } }
 .omni-styled :is(.st-nav,.st-pop) button:disabled { opacity:.4; cursor:default }
 .omni-styled .st-action-notice { color:var(--st-ink); padding:3px 4px; font-size:11px; flex:none }
 .omni-styled :is(.st-nav,.st-pop) .st-danger { color:var(--destructive,#c44343) }
 .omni-styled .st-pop.st-manage { gap:8px; padding:14px; border-radius:14px; z-index:25 }
 .omni-styled .st-manage .st-title { margin:0; justify-content:space-between }
+.omni-styled .st-purge { display:flex; align-items:center; gap:7px; min-height:30px; font-size:13px; font-weight:550; cursor:pointer }
+.omni-styled .st-purge input { margin:0; width:16px; height:16px; accent-color:var(--st-ink) }
+.omni-styled .st-purge + .st-delete-note { color:var(--st-muted); margin-top:-5px }
 .omni-styled .st-action-targets { margin:0; padding:8px 10px; list-style:none; background:var(--st-soft); border-radius:9px; font-size:12px; max-height:180px; overflow:auto }
 .omni-styled .st-action-targets li { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; padding:3px 0 }
 .omni-styled .st-rename { display:flex; flex-direction:column; gap:5px; font-size:12px }
